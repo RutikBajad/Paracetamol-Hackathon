@@ -22,7 +22,7 @@ const navigationItems = [
   { label: 'Departments', to: '/departments', icon: Building2 },
   { label: 'AI Clinical Copilot', to: '/copilot', icon: BrainCircuit, accent: 'violet' },
   { label: 'Clinical Timeline', to: '/timeline', icon: Workflow },
-  { label: 'Clinical Alerts', to: '/alerts', icon: Siren, alertCount: 4 },
+  { label: 'Clinical Alerts', to: '/alerts', icon: Siren },
   { label: 'Audit & Evaluation', to: '/audit', icon: ClipboardCheck },
 ];
 
@@ -84,7 +84,7 @@ export default function Sidebar({ mobileOpen = false, onClose }) {
           </div>
 
           <nav className="flex flex-col gap-gutter-xs" aria-label="Primary clinical navigation">
-            {navigationItems.map(({ label, to, icon: Icon, accent, alertCount }) => (
+            {navigationItems.map(({ label, to, icon: Icon, accent }) => (
               <NavLink key={to} to={to} className={linkClasses} onClick={onClose}>
                 {({ isActive }) => (
                   <>
@@ -103,14 +103,7 @@ export default function Sidebar({ mobileOpen = false, onClose }) {
                       />
                       <span className="font-label text-label-lg">{label}</span>
                     </span>
-                    {alertCount ? (
-                      <span
-                        role="status"
-                        className="flex h-5 min-w-5 items-center justify-center rounded-full bg-error px-1.5 font-label text-label-sm text-on-error tabular-nums"
-                      >
-                        {alertCount}
-                      </span>
-                    ) : accent === 'violet' ? (
+                    {accent === 'violet' ? (
                       <span className="h-2 w-2 shrink-0 rounded-full bg-secondary" aria-hidden="true" />
                     ) : null}
                   </>

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { MessageSquareText, Send } from 'lucide-react';
 import CitationChip from './CitationChip';
 
-export default function ClinicalQA({ questionExamples, answers, initialQuestions, citations, onCitationClick }) {
+export default function ClinicalQA({ questionExamples, answers, initialQuestions, citations, onCitationClick, onQuerySubmitted }) {
   const [question, setQuestion] = useState('');
   const [messages, setMessages] = useState(initialQuestions);
   const [answerCount, setAnswerCount] = useState(initialQuestions.length);
@@ -19,6 +19,7 @@ export default function ClinicalQA({ questionExamples, answers, initialQuestions
       answer: 'Not documented in the supplied sample documents.',
       citationIds: [],
     };
+    onQuerySubmitted(trimmedQuestion, response);
 
     setMessages((current) => [
       ...current,

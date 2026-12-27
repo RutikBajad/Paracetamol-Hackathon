@@ -98,13 +98,12 @@ export default function Topbar({ onMenuClick }) {
             className="relative flex h-10 w-10 items-center justify-center rounded border border-outline-variant bg-surface-container text-on-surface-variant hover:border-primary/50 hover:text-primary"
           >
             <Bell size={18} aria-hidden="true" />
-            <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-surface-container-low bg-error" aria-hidden="true" />
           </button>
           {notificationsOpen && (
             <div className="absolute right-0 top-[calc(100%+8px)] w-72 rounded-md border border-outline-variant bg-surface-container p-gutter-md shadow-xl">
               <p className="font-title text-title-md text-on-surface">Clinical notifications</p>
               <p className="mt-gutter-xs font-body text-body-sm text-on-surface-variant">
-                4 alerts require clinician review.
+                Synthetic demo signals only · no live clinical notifications are connected.
               </p>
             </div>
           )}

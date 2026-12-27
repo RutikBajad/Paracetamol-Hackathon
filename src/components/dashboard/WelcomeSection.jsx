@@ -1,6 +1,7 @@
 import { Download, Plus } from 'lucide-react';
+import CampusDigitalTwin from './CampusDigitalTwin';
 
-export default function WelcomeSection() {
+export default function WelcomeSection({ departments }) {
   return (
     <section className="grid grid-cols-1 items-stretch gap-gutter-lg xl:grid-cols-12">
       <div className="flex flex-col justify-between gap-gutter-lg rounded-lg border border-outline-variant bg-surface-container p-gutter-xl xl:col-span-8">
@@ -30,21 +31,8 @@ export default function WelcomeSection() {
         </div>
       </div>
 
-      <div className="relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-lg border border-primary/30 bg-surface-container xl:col-span-4">
-        <img
-          src="/images/hospital-campus.png"
-          alt="Isometric architectural view of Metro General Hospital campus"
-          className="h-44 w-full object-cover"
-        />
-        <div className="flex items-center justify-between gap-gutter-sm border-t border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-md">
-          <div className="flex flex-col">
-            <span className="font-title text-title-md text-on-surface">Campus Digital Twin</span>
-            <span className="font-body text-body-sm text-on-surface-variant tabular-nums">6 Wings · 382 Total Beds</span>
-          </div>
-          <span className="rounded-full bg-primary-container px-2.5 py-1 font-label text-label-sm text-on-primary-container tabular-nums">
-            94.2% Live
-          </span>
-        </div>
+      <div className="xl:col-span-4">
+        <CampusDigitalTwin departments={departments} />
       </div>
     </section>
   );

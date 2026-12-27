@@ -6,6 +6,8 @@ import PatientDirectory from './pages/PatientDirectory';
 import PatientProfile from './pages/PatientProfile';
 import AiClinicalCopilot from './pages/AiClinicalCopilot';
 import ClinicalTimeline from './pages/ClinicalTimeline';
+import ClinicalAlerts from './pages/ClinicalAlerts';
+import AuditEvaluation from './pages/AuditEvaluation';
 
 export default function App() {
   const pages = [
@@ -32,8 +34,11 @@ export default function App() {
         <Route path="/copilot/:id" element={<AiClinicalCopilot />} />
         <Route path="/timeline" element={<ClinicalTimeline />} />
         <Route path="/timeline/:id" element={<ClinicalTimeline />} />
+        <Route path="/alerts" element={<ClinicalAlerts />} />
+        <Route path="/alerts/:id" element={<ClinicalAlerts />} />
+        <Route path="/audit" element={<AuditEvaluation />} />
         {pages.map(([path, title]) => (
-          path === '/dashboard' || path === '/patients' || path === '/copilot' || path === '/timeline' ? null : <Route key={path} path={path} element={<PlaceholderPage title={title} />} />
+          path === '/dashboard' || path === '/patients' || path === '/copilot' || path === '/timeline' || path === '/alerts' || path === '/audit' ? null : <Route key={path} path={path} element={<PlaceholderPage title={title} />} />
         ))}
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Route>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Activity, FileCheck2, ShieldCheck } from 'lucide-react';
 import CopilotAlerts from '../components/copilot/CopilotAlerts';
 import CopilotEmptyState from '../components/copilot/CopilotEmptyState';
@@ -10,6 +10,7 @@ import ClinicalSummary from '../components/copilot/ClinicalSummary';
 import SourceDocumentViewer from '../components/copilot/SourceDocumentViewer';
 import VerificationPanel from '../components/copilot/VerificationPanel';
 import { getCopilotData, getFallbackCopilotData, defaultCopilotPatientId } from '../data/copilot';
+import { recordCopilotQuery, recordSourceCitationOpened } from '../data/audit';
 import { patients } from '../data/patients';
 
 export default function AiClinicalCopilot() {
@@ -39,6 +40,7 @@ export default function AiClinicalCopilot() {
 }
 
 function CopilotWorkspace({ patient, patients: patientOptions, onPatientChange }) {
+  const location = useLocation();
   const data = getCopilotData(patient.id) ?? getFallbackCopilotData();
   const [selectedDocumentId, setSelectedDocumentId] = useState(data.documents[0]?.id ?? '');
   const [selectedCitationId, setSelectedCitationId] = useState('');
@@ -46,17 +48,20 @@ function CopilotWorkspace({ patient, patients: patientOptions, onPatientChange }
   const [uploadMessage, setUploadMessage] = useState('');
 
   useEffect(() => {
-    setSelectedDocumentId(data.documents[0]?.id ?? '');
-    setSelectedCitationId('');
+    const requestedCitationId = new URLSearchParams(location.search).get('citation');
+    const requestedCitation = data.citations[requestedCitationId];
+    setSelectedDocumentId(requestedCitation?.documentId ?? data.documents[0]?.id ?? '');
+    setSelectedCitationId(requestedCitation ? requestedCitationId : '');
     setSelectedSummarySectionId(data.summary[0]?.id ?? '');
     setUploadMessage('');
-  }, [patient.id, data.documents, data.summary]);
+  }, [patient.id, location.search, data.citations, data.documents, data.summary]);
 
   const selectCitation = (citationId) => {
     const citation = data.citations[citationId];
     if (!citation) return;
     setSelectedDocumentId(citation.documentId);
     setSelectedCitationId(citationId);
+    recordSourceCitationOpened({ patientId: patient.id, citationId });
   };
 
   const selectDocument = (documentId) => {
@@ -148,6 +153,12 @@ function CopilotWorkspace({ patient, patients: patientOptions, onPatientChange }
             initialQuestions={data.initialQuestions}
             citations={data.citations}
             onCitationClick={selectCitation}
+            onQuerySubmitted={(question, response) => recordCopilotQuery({
+              patientId: patient.id,
+              question,
+              questionExamples: data.questionExamples,
+              response,
+            })}
           />
         </div>
         <div className="min-w-0 lg:col-span-5">
