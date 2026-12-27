@@ -1,0 +1,973 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Directory — ClinixAI Clinical Intelligence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-canvas': '#101827',
+        'blue-grey-card': '#19283B',
+        'electric-teal': '#16D9CB',
+        'ai-violet': '#806BFF',
+        'warning-orange': '#FFAB55',
+        'critical-red': '#FF647C',
+        'surface': '#101827',
+        'on-surface': '#EAF1FF',
+        'surface-container-lowest': '#0D1522',
+        'surface-container-low': '#141C2B',
+        'surface-container': '#19283B',
+        'surface-container-high': '#223145',
+        'surface-container-highest': '#293041',
+        'on-surface-variant': '#9DACC4',
+        'outline': '#515F75',
+        'outline-variant': '#2C3B4F',
+        'primary': '#16D9CB',
+        'on-primary': '#00201D',
+        'primary-container': '#003733',
+        'on-primary-container': '#B2FFF5',
+        'secondary': '#806BFF',
+        'on-secondary': '#180061',
+        'secondary-container': '#2C009D',
+        'on-secondary-container': '#E5DEFF',
+        'warning': '#FFAB55',
+        'on-warning': '#2D1600',
+        'warning-container': '#4A2800',
+        'on-warning-container': '#FFDCBF',
+        'error': '#FF647C',
+        'on-error': '#40000F',
+        'error-container': '#67001E',
+        'on-error-container': '#FFDADC',
+        'success': '#2EE59D',
+        'on-success': '#002918',
+        'success-container': '#0B3B2A',
+        'on-success-container': '#A7F3D0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT SIDEBAR (Matches Hospital Overview shell verbatim; Patients active) -->
+    <aside class="w-64 shrink-0 bg-surface-container-low border-r border-outline-variant min-h-[1024px] flex flex-col justify-between p-gutter-lg gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- ClinixAI Logo -->
+        <a href="../hospital-overview/HospitalOverview.html" class="flex items-center gap-gutter-md px-2 py-1">
+          <div class="w-9 h-9 rounded-md bg-primary-container border border-primary/40 flex items-center justify-center shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3V7M12 17V21M3 12H7M17 12H21" stroke="#16D9CB" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M7.5 12H9.5L11 9L13 15L14.5 12H16.5" stroke="#806BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="12" cy="12" r="9" stroke="#16D9CB" stroke-opacity="0.35" stroke-width="1.5"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-none">ClinixAI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary mt-1">Connected Care</span>
+          </div>
+        </a>
+
+        <!-- Navigation -->
+        <nav aria-label="Primary clinical navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../hospital-overview/HospitalOverview.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Hospital Overview</span>
+          </a>
+          <a href="#patients" aria-current="page" class="flex items-center gap-gutter-md px-3 py-2.5 rounded bg-primary-container text-on-primary-container border border-primary/30 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">personal_injury</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Patients</span>
+          </a>
+          <a href="#doctors" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">stethoscope</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Doctors</span>
+          </a>
+          <a href="#appointments" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Appointments</span>
+          </a>
+          <a href="#departments" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">domain</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Departments</span>
+          </a>
+          <a href="#ai-copilot" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">neurology</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">AI Clinical Copilot</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+          </a>
+          <a href="#timeline" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">timeline</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Clinical Timeline</span>
+          </a>
+          <a href="#alerts" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Clinical Alerts</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-error text-on-error tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4</span>
+            </span>
+          </a>
+          <a href="#audit" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Audit &amp; Evaluation</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer Telemetry -->
+      <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">HL7 FHIR Sync</span>
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">All 6 wings connected · 14ms</p>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOPBAR (Matches Hospital Overview verbatim) -->
+      <header class="h-16 px-page-margin border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+        <!-- Global Patient Search -->
+        <!-- COMPONENT: searchbar-standard -->
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-96 max-w-full bg-surface-container border border-outline-variant rounded px-3 py-2 focus-within:border-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-on-surface-variant text-title-md mr-2" aria-hidden="true">search</span>
+          <input id="global-patient-search" type="search" aria-label="Global patient search" placeholder="Search patient, MRN, or ward bed..." class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder-on-surface-variant focus:ring-0 focus:outline-none">
+          <button type="submit" aria-label="Submit search" class="text-on-surface-variant hover:text-primary ml-2">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <!-- Right Controls: Hospital Selector, Notifications, User Profile -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <div class="relative">
+            <button type="button" id="hospital-selector-btn" class="inline-flex items-center gap-gutter-sm px-3 py-2 rounded bg-surface-container border border-outline-variant hover:border-primary/50 text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">local_hospital</span>
+              <span id="hospital-selector-label" data-design-text-token="label-md" class="font-label text-label-md">Metro General — North</span>
+              <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+
+          <!-- Notifications -->
+          <div class="relative">
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open clinical notifications" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-primary hover:border-primary/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+            </button>
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-error border-2 border-surface-container-low" aria-hidden="true"></span>
+          </div>
+
+          <!-- User Profile -->
+          <div class="flex items-center gap-gutter-md pl-gutter-sm border-l border-outline-variant">
+            <img src="images/image_1.png" alt="Dr. Maya Lin" class="w-9 h-9 rounded-full object-cover border border-primary/40 shrink-0">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface leading-tight">Dr. Maya Lin</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant leading-tight">Chief Medical Officer</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="p-page-margin flex flex-col gap-gutter-lg max-w-[1600px] w-full mx-auto">
+
+        <!-- PAGE HEADER -->
+        <section class="flex flex-wrap items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Patient Directory</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Manage and access hospital patient records.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label hover:border-primary/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Export Records</span>
+            </button>
+
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-primary text-on-primary font-label hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Patient</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- PATIENT STATISTICS (4 KPI CARDS) -->
+        <section aria-label="Patient directory statistics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Total Patients -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Total Patients</h2>
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">personal_injury</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">1,482</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container bg-success-container px-2.5 py-1 rounded-full tabular-nums">+4.2%</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Active directory records</p>
+          </article>
+
+          <!-- Currently Admitted -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Currently Admitted</h2>
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">local_hospital</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">318</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-2.5 py-1 rounded-full tabular-nums">83.2% beds</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Across 6 inpatient wings</p>
+          </article>
+
+          <!-- Outpatients -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Outpatients</h2>
+              <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">directions_walk</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">1,164</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary-container bg-secondary-container px-2.5 py-1 rounded-full tabular-nums">48 today</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Scheduled clinic visits</p>
+          </article>
+
+          <!-- Critical Patients -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Critical Patients</h2>
+              <span class="material-symbols-outlined text-error text-headline-md" aria-hidden="true">error</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">14</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-error-container bg-error-container px-2.5 py-1 rounded-full tabular-nums">ICU Watch</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Continuous telemetry active</p>
+          </article>
+        </section>
+
+        <!-- SEARCH AND FILTERING TOOLBAR -->
+        <section aria-label="Search and filter patient records" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-gutter-sm items-center">
+            <!-- Search by patient name or ID -->
+            <div class="xl:col-span-3 relative flex items-center bg-surface-container-low border border-outline-variant rounded px-3 py-2 focus-within:border-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-on-surface-variant text-title-md mr-2" aria-hidden="true">search</span>
+              <input id="directory-search-input" type="search" aria-label="Search by patient name or patient ID" placeholder="Search name or ID..." class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder-on-surface-variant focus:ring-0 focus:outline-none">
+            </div>
+
+            <!-- Department Filter -->
+            <div class="xl:col-span-2">
+              <label for="filter-department" class="sr-only">Filter by department</label>
+              <select id="filter-department" class="w-full bg-surface-container-low border border-outline-variant rounded px-2.5 py-2 text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+                <option value="all">All Departments</option>
+                <option value="Cardiac ICU">Cardiac ICU</option>
+                <option value="Neurology">Neurology</option>
+                <option value="Trauma Bay">Trauma Bay</option>
+                <option value="Oncology">Oncology</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="General Medicine">General Medicine</option>
+              </select>
+            </div>
+
+            <!-- Admission Status Filter -->
+            <div class="xl:col-span-2">
+              <label for="filter-status" class="sr-only">Filter by admission status</label>
+              <select id="filter-status" class="w-full bg-surface-container-low border border-outline-variant rounded px-2.5 py-2 text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+                <option value="all">All Statuses</option>
+                <option value="Admitted">Admitted</option>
+                <option value="Critical">Critical</option>
+                <option value="Under Observation">Under Observation</option>
+                <option value="Outpatient">Outpatient</option>
+                <option value="Discharged">Discharged</option>
+              </select>
+            </div>
+
+            <!-- Gender Filter -->
+            <div class="xl:col-span-2">
+              <label for="filter-gender" class="sr-only">Filter by gender</label>
+              <select id="filter-gender" class="w-full bg-surface-container-low border border-outline-variant rounded px-2.5 py-2 text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+                <option value="all">All Genders</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Non-binary">Non-binary</option>
+              </select>
+            </div>
+
+            <!-- Date Range Filter -->
+            <div class="xl:col-span-2">
+              <label for="filter-date" class="sr-only">Filter by admission date range</label>
+              <select id="filter-date" class="w-full bg-surface-container-low border border-outline-variant rounded px-2.5 py-2 text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+                <option value="30d">Last 30 Days</option>
+                <option value="7d">Last 7 Days</option>
+                <option value="90d">Last 90 Days</option>
+                <option value="all">All Dates</option>
+              </select>
+            </div>
+
+            <!-- Clear Filters -->
+            <div class="xl:col-span-1 flex justify-end">
+              <button id="clear-filters-btn" type="button" class="w-full px-2.5 py-2 rounded bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary/50 font-label text-label-md transition-colors duration-state-change ease-state-change">
+                Clear
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PATIENT DATA TABLE -->
+        <section class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+          <div class="w-full overflow-x-auto">
+            <!-- COMPONENT: table-interactive -->
+            <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant bg-surface-container-low">
+                    <th scope="col" class="py-3.5 px-2 text-on-surface-variant font-label">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Patient</span>
+                    </th>
+                    <th scope="col" class="py-3.5 px-2 text-on-surface-variant font-label">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Patient ID</span>
+                    </th>
+                    <th scope="col" class="py-3.5 px-2 text-on-surface-variant font-label">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Age / Gender</span>
+                    </th>
+                    <th scope="col" class="py-3.5 px-2 text-on-surface-variant font-label">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Department</span>
+                    </th>
+                    <th scope="col" class="py-3.5 px-2 text-on-surface-variant font-label">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Assigned Doctor</span>
+                    </th>
+                    <th scope="col" class="py-3.5 px-2 text-on-surface-variant font-label">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Admission Date</span>
+                    </th>
+                    <th scope="col" class="py-3.5 px-2 text-on-surface-variant font-label">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Status</span>
+                    </th>
+                    <th scope="col" class="py-3.5 px-2 text-on-surface-variant font-label text-right">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="patient-table-body" class="divide-y divide-outline-variant">
+
+                  <!-- Row 1: Critical -->
+                  <tr class="patient-row hover:bg-surface-container-high transition-colors duration-state-change ease-state-change" data-name="elena rostova" data-id="pt-48291" data-department="Cardiac ICU" data-status="Critical" data-gender="Female" data-days="1">
+                    <td class="py-4 px-4">
+                      <div class="flex items-center gap-gutter-md">
+                        <div class="w-9 h-9 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+                          <span data-design-text-token="label-md" class="font-label text-label-md">ER</span>
+                        </div>
+                        <div class="flex flex-col">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap">Elena Rostova</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant whitespace-nowrap">Wing A · Bed ICU-04</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-4 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">PT-48291</span>
+                    </td>
+                    <td class="py-4 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">64 yrs · Female</span>
+                    </td>
+                    <td class="py-4 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface whitespace-nowrap">Cardiac ICU</span>
+                    </td>
+                    <td class="py-4 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant whitespace-nowrap">Dr. A. Patel</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">Dec 26, 2026</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-error-container text-on-error-container px-2 py-1 rounded-full whitespace-nowrap">Critical</span>
+                    </td>
+                    <td class="py-3.5 px-2 text-right">
+                      <div class="inline-flex items-center justify-end gap-gutter-sm relative">
+                        <button type="button" class="px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant text-primary hover:border-primary/60 font-label text-label-md whitespace-nowrap transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-md">Profile</span>
+                        </button>
+                        <button type="button" aria-label="More actions for Elena Rostova" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary/50">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_vert</span>
+                        </button>
+                        <div class="row-menu-dropdown hidden absolute right-0 top-10 w-48 bg-surface-container-high border border-outline-variant rounded-md py-1 z-30 text-left">
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">View Clinical Chart</button>
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">Update Ward Bed</button>
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">Export Summary</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 2: Under Observation -->
+                  <tr class="patient-row hover:bg-surface-container-high transition-colors duration-state-change ease-state-change" data-name="marcus vance" data-id="pt-48288" data-department="Neurology" data-status="Under Observation" data-gender="Male" data-days="2">
+                    <td class="py-3.5 px-2">
+                      <div class="flex items-center gap-gutter-md">
+                        <div class="w-9 h-9 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                          <span data-design-text-token="label-md" class="font-label text-label-md">MV</span>
+                        </div>
+                        <div class="flex flex-col">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap">Marcus Vance</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant whitespace-nowrap">Wing B · Ward 3A-12</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">PT-48288</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">51 yrs · Male</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface whitespace-nowrap">Neurology</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant whitespace-nowrap">Dr. S. Chen</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">Dec 25, 2026</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-warning-container text-on-warning-container px-2 py-1 rounded-full whitespace-nowrap">Under Observation</span>
+                    </td>
+                    <td class="py-3.5 px-2 text-right">
+                      <div class="inline-flex items-center justify-end gap-gutter-sm relative">
+                        <button type="button" class="px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant text-primary hover:border-primary/60 font-label text-label-md whitespace-nowrap transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-md">Profile</span>
+                        </button>
+                        <button type="button" aria-label="More actions for Marcus Vance" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary/50">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_vert</span>
+                        </button>
+                        <div class="row-menu-dropdown hidden absolute right-0 top-10 w-48 bg-surface-container-high border border-outline-variant rounded-md py-1 z-30 text-left">
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">View Clinical Chart</button>
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">Update Ward Bed</button>
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">Export Summary</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 3: Admitted -->
+                  <tr class="patient-row hover:bg-surface-container-high transition-colors duration-state-change ease-state-change" data-name="nadia al-mansoor" data-id="pt-48274" data-department="Trauma Bay" data-status="Admitted" data-gender="Female" data-days="3">
+                    <td class="py-3.5 px-2">
+                      <div class="flex items-center gap-gutter-md">
+                        <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                          <span data-design-text-token="label-md" class="font-label text-label-md">NA</span>
+                        </div>
+                        <div class="flex flex-col">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap">Nadia Al-Mansoor</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant whitespace-nowrap">Wing C · Bay ER-09</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">PT-48274</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">38 yrs · Female</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface whitespace-nowrap">Trauma Bay</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant whitespace-nowrap">Dr. K. Brooks</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">Dec 24, 2026</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-primary-container text-on-primary-container px-2 py-1 rounded-full whitespace-nowrap">Admitted</span>
+                    </td>
+                    <td class="py-3.5 px-2 text-right">
+                      <div class="inline-flex items-center justify-end gap-gutter-sm relative">
+                        <button type="button" class="px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant text-primary hover:border-primary/60 font-label text-label-md whitespace-nowrap transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-md">Profile</span>
+                        </button>
+                        <button type="button" aria-label="More actions for Nadia Al-Mansoor" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary/50">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_vert</span>
+                        </button>
+                        <div class="row-menu-dropdown hidden absolute right-0 top-10 w-48 bg-surface-container-high border border-outline-variant rounded-md py-1 z-30 text-left">
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">View Clinical Chart</button>
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">Update Ward Bed</button>
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">Export Summary</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 4: Outpatient -->
+                  <tr class="patient-row hover:bg-surface-container-high transition-colors duration-state-change ease-state-change" data-name="liam takahashi" data-id="pt-48261" data-department="Oncology" data-status="Outpatient" data-gender="Male" data-days="4">
+                    <td class="py-3.5 px-2">
+                      <div class="flex items-center gap-gutter-md">
+                        <div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                          <span data-design-text-token="label-md" class="font-label text-label-md">LT</span>
+                        </div>
+                        <div class="flex flex-col">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap">Liam Takahashi</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant whitespace-nowrap">Outpatient Clinic · Suite 4</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">PT-48261</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">44 yrs · Male</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface whitespace-nowrap">Oncology</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant whitespace-nowrap">Dr. M. Silva</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">Dec 23, 2026</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-secondary-container text-on-secondary-container px-2 py-1 rounded-full whitespace-nowrap">Outpatient</span>
+                    </td>
+                    <td class="py-3.5 px-2 text-right">
+                      <div class="inline-flex items-center justify-end gap-gutter-sm relative">
+                        <button type="button" class="px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant text-primary hover:border-primary/60 font-label text-label-md whitespace-nowrap transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-md">Profile</span>
+                        </button>
+                        <button type="button" aria-label="More actions for Liam Takahashi" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary/50">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_vert</span>
+                        </button>
+                        <div class="row-menu-dropdown hidden absolute right-0 top-10 w-48 bg-surface-container-high border border-outline-variant rounded-md py-1 z-30 text-left">
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">View Clinical Chart</button>
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">Schedule Follow-up</button>
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">Export Summary</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 5: Discharged -->
+                  <tr class="patient-row hover:bg-surface-container-high transition-colors duration-state-change ease-state-change" data-name="david kowalski" data-id="pt-48190" data-department="Orthopedics" data-status="Discharged" data-gender="Male" data-days="6">
+                    <td class="py-3.5 px-2">
+                      <div class="flex items-center gap-gutter-md">
+                        <div class="w-9 h-9 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                          <span data-design-text-token="label-md" class="font-label text-label-md">DK</span>
+                        </div>
+                        <div class="flex flex-col">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap">David Kowalski</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant whitespace-nowrap">Wing D · ORT-06</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">PT-48190</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">57 yrs · Male</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface whitespace-nowrap">Orthopedics</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant whitespace-nowrap">Dr. R. Gomez</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">Dec 21, 2026</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-success-container text-on-success-container px-2 py-1 rounded-full whitespace-nowrap">Discharged</span>
+                    </td>
+                    <td class="py-3.5 px-2 text-right">
+                      <div class="inline-flex items-center justify-end gap-gutter-sm relative">
+                        <button type="button" class="px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant text-primary hover:border-primary/60 font-label text-label-md whitespace-nowrap transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-md">Profile</span>
+                        </button>
+                        <button type="button" aria-label="More actions for David Kowalski" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary/50">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_vert</span>
+                        </button>
+                        <div class="row-menu-dropdown hidden absolute right-0 top-10 w-48 bg-surface-container-high border border-outline-variant rounded-md py-1 z-30 text-left">
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">View Clinical Chart</button>
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">Discharge Summary</button>
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">Export Summary</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 6: Admitted -->
+                  <tr class="patient-row hover:bg-surface-container-high transition-colors duration-state-change ease-state-change" data-name="chloe bennett" data-id="pt-48175" data-department="General Medicine" data-status="Admitted" data-gender="Female" data-days="8">
+                    <td class="py-3.5 px-2">
+                      <div class="flex items-center gap-gutter-md">
+                        <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                          <span data-design-text-token="label-md" class="font-label text-label-md">CB</span>
+                        </div>
+                        <div class="flex flex-col">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap">Chloe Bennett</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant whitespace-nowrap">Wing E · Ward 2B-08</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">PT-48175</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">29 yrs · Female</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface whitespace-nowrap">General Medicine</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant whitespace-nowrap">Dr. H. Osei</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">Dec 19, 2026</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-primary-container text-on-primary-container px-2 py-1 rounded-full whitespace-nowrap">Admitted</span>
+                    </td>
+                    <td class="py-3.5 px-2 text-right">
+                      <div class="inline-flex items-center justify-end gap-gutter-sm relative">
+                        <button type="button" class="px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant text-primary hover:border-primary/60 font-label text-label-md whitespace-nowrap transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-md">Profile</span>
+                        </button>
+                        <button type="button" aria-label="More actions for Chloe Bennett" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary/50">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_vert</span>
+                        </button>
+                        <div class="row-menu-dropdown hidden absolute right-0 top-10 w-48 bg-surface-container-high border border-outline-variant rounded-md py-1 z-30 text-left">
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">View Clinical Chart</button>
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">Update Ward Bed</button>
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">Export Summary</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 7: Under Observation -->
+                  <tr class="patient-row hover:bg-surface-container-high transition-colors duration-state-change ease-state-change" data-name="alex rivera" data-id="pt-48162" data-department="Cardiac ICU" data-status="Under Observation" data-gender="Non-binary" data-days="12">
+                    <td class="py-3.5 px-2">
+                      <div class="flex items-center gap-gutter-md">
+                        <div class="w-9 h-9 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                          <span data-design-text-token="label-md" class="font-label text-label-md">AR</span>
+                        </div>
+                        <div class="flex flex-col">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap">Alex Rivera</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant whitespace-nowrap">Wing A · Step-Down 07</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">PT-48162</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">41 yrs · Non-binary</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface whitespace-nowrap">Cardiac ICU</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant whitespace-nowrap">Dr. A. Patel</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">Dec 15, 2026</span>
+                    </td>
+                    <td class="py-3.5 px-2">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-warning-container text-on-warning-container px-2 py-1 rounded-full whitespace-nowrap">Under Observation</span>
+                    </td>
+                    <td class="py-3.5 px-2 text-right">
+                      <div class="inline-flex items-center justify-end gap-gutter-sm relative">
+                        <button type="button" class="px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant text-primary hover:border-primary/60 font-label text-label-md whitespace-nowrap transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-md">Profile</span>
+                        </button>
+                        <button type="button" aria-label="More actions for Alex Rivera" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary/50">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_vert</span>
+                        </button>
+                        <div class="row-menu-dropdown hidden absolute right-0 top-10 w-48 bg-surface-container-high border border-outline-variant rounded-md py-1 z-30 text-left">
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">View Clinical Chart</button>
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">Update Ward Bed</button>
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">Export Summary</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 8: Outpatient -->
+                  <tr class="patient-row hover:bg-surface-container-high transition-colors duration-state-change ease-state-change" data-name="fatima zahra" data-id="pt-48149" data-department="Neurology" data-status="Outpatient" data-gender="Female" data-days="18">
+                    <td class="py-3.5 px-2">
+                      <div class="flex items-center gap-gutter-md">
+                        <div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                          <span data-design-text-token="label-md" class="font-label text-label-md">FZ</span>
+                        </div>
+                        <div class="flex flex-col">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap">Fatima Zahra</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant whitespace-nowrap">Neuro Clinic · Room 2B</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-4 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">PT-48149</span>
+                    </td>
+                    <td class="py-4 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">35 yrs · Female</span>
+                    </td>
+                    <td class="py-4 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface whitespace-nowrap">Neurology</span>
+                    </td>
+                    <td class="py-4 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant whitespace-nowrap">Dr. Samuel Chen</span>
+                    </td>
+                    <td class="py-4 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">Dec 09, 2026</span>
+                    </td>
+                    <td class="py-4 px-4">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full whitespace-nowrap">Outpatient</span>
+                    </td>
+                    <td class="py-4 px-4 text-right">
+                      <div class="inline-flex items-center justify-end gap-gutter-sm relative">
+                        <button type="button" class="px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant text-primary hover:border-primary/60 font-label text-label-md whitespace-nowrap transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-md">View Profile</span>
+                        </button>
+                        <button type="button" aria-label="More actions for Fatima Zahra" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary/50">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_vert</span>
+                        </button>
+                        <div class="row-menu-dropdown hidden absolute right-0 top-10 w-48 bg-surface-container-high border border-outline-variant rounded-md py-1 z-30 text-left">
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">View Clinical Chart</button>
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">Schedule Follow-up</button>
+                          <button type="button" class="w-full px-3 py-2 text-left text-body-md text-on-surface hover:bg-surface-container">Export Summary</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Empty Search State (hidden by default; shown when filters match 0 rows) -->
+          <div id="empty-search-state" class="hidden py-14 px-6 flex flex-col items-center justify-center text-center gap-gutter-md border-t border-outline-variant">
+            <div class="w-12 h-12 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md text-on-surface-variant" aria-hidden="true">person_search</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs max-w-md">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">No matching patient records</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                No patients match your current search or filter criteria. Try adjusting the filters or resetting the directory view.
+              </p>
+            </div>
+            <button id="empty-clear-btn" type="button" class="px-4 py-2 rounded bg-primary-container text-on-primary-container border border-primary/30 font-label text-label-lg hover:opacity-90">
+              Clear all filters
+            </button>
+          </div>
+
+          <!-- Pagination & Rows-per-page Footer -->
+          <footer class="px-gutter-lg py-3.5 bg-surface-container-low border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-lg">
+              <div class="flex items-center gap-gutter-sm">
+                <label for="rows-per-page" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Rows per page:</label>
+                <select id="rows-per-page" class="bg-surface-container border border-outline-variant rounded px-2.5 py-1 text-body-sm text-on-surface focus:border-primary focus:ring-0 focus:outline-none tabular-nums">
+                  <option value="8" selected>8</option>
+                  <option value="15">15</option>
+                  <option value="25">25</option>
+                </select>
+              </div>
+              <span id="records-count-label" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Showing 1–8 of 1,482 records</span>
+            </div>
+
+            <nav aria-label="Patient directory pagination" class="flex items-center gap-gutter-xs">
+              <button type="button" disabled class="px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-on-surface-variant opacity-50 cursor-not-allowed font-label text-label-md">
+                Previous
+              </button>
+              <button type="button" aria-current="page" class="w-8 h-8 rounded bg-primary-container text-on-primary-container border border-primary/30 font-label text-label-md tabular-nums">
+                1
+              </button>
+              <button type="button" class="w-8 h-8 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md tabular-nums">
+                2
+              </button>
+              <button type="button" class="w-8 h-8 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md tabular-nums">
+                3
+              </button>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant px-1">…</span>
+              <button type="button" class="w-9 h-8 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md tabular-nums">
+                186
+              </button>
+              <button type="button" class="px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-on-surface hover:border-primary/50 font-label text-label-md">
+                Next
+              </button>
+            </nav>
+          </footer>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('directory-search-input');
+      const deptFilter = document.getElementById('filter-department');
+      const statusFilter = document.getElementById('filter-status');
+      const genderFilter = document.getElementById('filter-gender');
+      const dateFilter = document.getElementById('filter-date');
+      const clearBtn = document.getElementById('clear-filters-btn');
+      const emptyClearBtn = document.getElementById('empty-clear-btn');
+      const emptyState = document.getElementById('empty-search-state');
+      const countLabel = document.getElementById('records-count-label');
+      const rows = Array.from(document.querySelectorAll('.patient-row'));
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const dept = deptFilter.value;
+        const status = statusFilter.value;
+        const gender = genderFilter.value;
+        const dateRange = dateFilter.value;
+
+        let visibleCount = 0;
+        rows.forEach(function (row) {
+          const name = row.getAttribute('data-name') || '';
+          const id = row.getAttribute('data-id') || '';
+          const rowDept = row.getAttribute('data-department') || '';
+          const rowStatus = row.getAttribute('data-status') || '';
+          const rowGender = row.getAttribute('data-gender') || '';
+          const rowDays = parseInt(row.getAttribute('data-days') || '0', 10);
+
+          const matchesSearch = !q || name.includes(q) || id.includes(q);
+          const matchesDept = dept === 'all' || rowDept === dept;
+          const matchesStatus = status === 'all' || rowStatus === status;
+          const matchesGender = gender === 'all' || rowGender === gender;
+          const matchesDate =
+            dateRange === 'all' ||
+            (dateRange === '7d' && rowDays <= 7) ||
+            (dateRange === '30d' && rowDays <= 30) ||
+            (dateRange === '90d' && rowDays <= 90);
+
+          const show = matchesSearch && matchesDept && matchesStatus && matchesGender && matchesDate;
+          row.classList.toggle('hidden', !show);
+          if (show) visibleCount += 1;
+        });
+
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+        if (visibleCount === 0) {
+          countLabel.textContent = 'Showing 0 matching records';
+        } else if (visibleCount === rows.length && !q && dept === 'all' && status === 'all' && gender === 'all') {
+          countLabel.textContent = 'Showing 1–8 of 1,482 records';
+        } else {
+          countLabel.textContent = 'Showing ' + visibleCount + ' matching ' + (visibleCount === 1 ? 'record' : 'records');
+        }
+      }
+
+      function resetFilters() {
+        searchInput.value = '';
+        deptFilter.value = 'all';
+        statusFilter.value = 'all';
+        genderFilter.value = 'all';
+        dateFilter.value = '30d';
+        applyFilters();
+      }
+
+      [searchInput, deptFilter, statusFilter, genderFilter, dateFilter].forEach(function (el) {
+        el.addEventListener('input', applyFilters);
+        el.addEventListener('change', applyFilters);
+      });
+      clearBtn.addEventListener('click', resetFilters);
+      emptyClearBtn.addEventListener('click', resetFilters);
+
+      // Compact row action menu toggle
+      document.addEventListener('click', function (e) {
+        const btn = e.target.closest('.row-menu-btn');
+        const allMenus = document.querySelectorAll('.row-menu-dropdown');
+        if (btn) {
+          const menu = btn.parentElement.querySelector('.row-menu-dropdown');
+          const isHidden = menu.classList.contains('hidden');
+          allMenus.forEach(function (m) { m.classList.add('hidden'); });
+          if (isHidden) menu.classList.remove('hidden');
+        } else if (!e.target.closest('.row-menu-dropdown')) {
+          allMenus.forEach(function (m) { m.classList.add('hidden'); });
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

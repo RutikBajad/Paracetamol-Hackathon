@@ -1,0 +1,826 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Profile — Marcus Vance — ClinixAI Clinical Intelligence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-canvas': '#101827',
+        'blue-grey-card': '#19283B',
+        'electric-teal': '#16D9CB',
+        'ai-violet': '#806BFF',
+        'warning-orange': '#FFAB55',
+        'critical-red': '#FF647C',
+        'surface': '#101827',
+        'on-surface': '#EAF1FF',
+        'surface-container-lowest': '#0D1522',
+        'surface-container-low': '#141C2B',
+        'surface-container': '#19283B',
+        'surface-container-high': '#223145',
+        'surface-container-highest': '#293041',
+        'on-surface-variant': '#9DACC4',
+        'outline': '#515F75',
+        'outline-variant': '#2C3B4F',
+        'primary': '#16D9CB',
+        'on-primary': '#00201D',
+        'primary-container': '#003733',
+        'on-primary-container': '#B2FFF5',
+        'secondary': '#806BFF',
+        'on-secondary': '#180061',
+        'secondary-container': '#2C009D',
+        'on-secondary-container': '#E5DEFF',
+        'warning': '#FFAB55',
+        'on-warning': '#2D1600',
+        'warning-container': '#4A2800',
+        'on-warning-container': '#FFDCBF',
+        'error': '#FF647C',
+        'on-error': '#40000F',
+        'error-container': '#67001E',
+        'on-error-container': '#FFDADC',
+        'success': '#2EE59D',
+        'on-success': '#002918',
+        'success-container': '#0B3B2A',
+        'on-success-container': '#A7F3D0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .clinix-anatomy-stage {
+      background: radial-gradient(circle at 50% 42%, rgba(22, 217, 203, 0.14) 0%, rgba(128, 107, 255, 0.10) 38%, rgba(13, 21, 34, 1) 75%);
+    }
+    .clinix-glow-violet {
+      box-shadow: 0 0 36px -12px rgba(128, 107, 255, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT SIDEBAR (Matches Hospital Overview & Patient Directory verbatim; Patients active) -->
+    <aside class="w-64 shrink-0 bg-surface-container-low border-r border-outline-variant min-h-[1024px] flex flex-col justify-between p-gutter-lg gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- ClinixAI Logo -->
+        <a href="../hospital-overview/HospitalOverview.html" class="flex items-center gap-gutter-md px-2 py-1">
+          <div class="w-9 h-9 rounded-md bg-primary-container border border-primary/40 flex items-center justify-center shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3V7M12 17V21M3 12H7M17 12H21" stroke="#16D9CB" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M7.5 12H9.5L11 9L13 15L14.5 12H16.5" stroke="#806BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="12" cy="12" r="9" stroke="#16D9CB" stroke-opacity="0.35" stroke-width="1.5"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-none">ClinixAI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary mt-1">Connected Care</span>
+          </div>
+        </a>
+
+        <!-- Navigation -->
+        <nav aria-label="Primary clinical navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../hospital-overview/HospitalOverview.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Hospital Overview</span>
+          </a>
+          <a href="../patient-directory/PatientDirectory.html" aria-current="page" class="flex items-center gap-gutter-md px-3 py-2.5 rounded bg-primary-container text-on-primary-container border border-primary/30 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">personal_injury</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Patients</span>
+          </a>
+          <a href="#doctors" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">stethoscope</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Doctors</span>
+          </a>
+          <a href="#appointments" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Appointments</span>
+          </a>
+          <a href="#departments" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">domain</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Departments</span>
+          </a>
+          <a href="#ai-copilot" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">neurology</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">AI Clinical Copilot</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+          </a>
+          <a href="#timeline" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">timeline</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Clinical Timeline</span>
+          </a>
+          <a href="#alerts" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Clinical Alerts</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-error text-on-error tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4</span>
+            </span>
+          </a>
+          <a href="#audit" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Audit &amp; Evaluation</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer Telemetry -->
+      <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">HL7 FHIR Sync</span>
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">All 6 wings connected · 14ms</p>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOPBAR (Matches Hospital Overview & Patient Directory verbatim) -->
+      <header class="h-16 px-page-margin border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+        <!-- Global Patient Search -->
+        <!-- COMPONENT: searchbar-standard -->
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-96 max-w-full bg-surface-container border border-outline-variant rounded px-3 py-2 focus-within:border-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-on-surface-variant text-title-md mr-2" aria-hidden="true">search</span>
+          <input id="global-patient-search" type="search" aria-label="Global patient search" placeholder="Search patient, MRN, or ward bed..." class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder-on-surface-variant focus:ring-0 focus:outline-none">
+          <button type="submit" aria-label="Submit search" class="text-on-surface-variant hover:text-primary ml-2">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <!-- Right Controls: Hospital Selector, Notifications, User Profile -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <div class="relative">
+            <button type="button" id="hospital-selector-btn" class="inline-flex items-center gap-gutter-sm px-3 py-2 rounded bg-surface-container border border-outline-variant hover:border-primary/50 text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">local_hospital</span>
+              <span id="hospital-selector-label" data-design-text-token="label-md" class="font-label text-label-md">Metro General — North</span>
+              <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+
+          <!-- Notifications -->
+          <div class="relative">
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open clinical notifications" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-primary hover:border-primary/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+            </button>
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-error border-2 border-surface-container-low" aria-hidden="true"></span>
+          </div>
+
+          <!-- User Profile -->
+          <div class="flex items-center gap-gutter-md pl-gutter-sm border-l border-outline-variant">
+            <img src="images/image_1.png" alt="Dr. Maya Lin" class="w-9 h-9 rounded-full object-cover border border-primary/40 shrink-0">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface leading-tight">Dr. Maya Lin</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant leading-tight">Chief Medical Officer</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="p-page-margin flex flex-col gap-gutter-lg max-w-[1600px] w-full mx-auto">
+
+        <!-- PATIENT HEADER -->
+        <section aria-label="Patient header" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../patient-directory/PatientDirectory.html" class="inline-flex items-center gap-1 text-primary hover:underline font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md">Back to Patient Directory</span>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-start justify-between gap-gutter-lg">
+            <div class="flex items-center gap-gutter-lg">
+              <div class="w-16 h-16 rounded-full bg-warning-container text-on-warning-container border border-warning/40 flex items-center justify-center shrink-0">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg">MV</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex flex-wrap items-center gap-gutter-md">
+                  <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Marcus Vance</h1>
+                  <span data-design-text-token="label-md" class="font-label text-label-md bg-surface-container-low border border-outline-variant text-on-surface px-2.5 py-0.5 rounded tabular-nums">PT-48288</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-warning-container text-on-warning-container px-2.5 py-1 rounded-full">Under Observation</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">51 yrs · Male</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Neurology · Wing B, Ward 3A-12</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Attending: <strong class="text-on-surface font-medium">Dr. Samuel Chen</strong></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">Admitted: Dec 25, 2026</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label hover:border-primary/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Edit Profile</span>
+              </button>
+
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-primary text-on-primary font-label hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Download Report</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PATIENT OVERVIEW (5 COMPACT INFO CARDS) -->
+        <section aria-label="Patient quick overview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+          <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Blood Group</span>
+              <span class="material-symbols-outlined text-error text-title-md" aria-hidden="true">bloodtype</span>
+            </div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">O+</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Rh Positive · Verified</span>
+          </article>
+
+          <article class="bg-surface-container border border-error/40 rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Known Allergies</span>
+              <span class="material-symbols-outlined text-error text-title-md" aria-hidden="true">warning</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-error">Penicillin</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Moderate · Rash / hives</span>
+          </article>
+
+          <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Current Medications</span>
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">medication</span>
+            </div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">3 Active</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Lisinopril, Gabapentin, Albuterol</span>
+          </article>
+
+          <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Medical Conditions</span>
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">medical_information</span>
+            </div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">3 Logged</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">HTN, Radiculopathy, Asthma</span>
+          </article>
+
+          <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Last Visit</span>
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">event_available</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">Nov 14, 2026</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Neurology Outpatient Clinic</span>
+          </article>
+        </section>
+
+        <!-- MAIN CONTENT: TWO-COLUMN LAYOUT -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- LEFT SECTION: CLINICAL RECORDS (6 COLS) -->
+          <div class="xl:col-span-6 flex flex-col gap-gutter-lg">
+
+            <!-- Medical History & Current Problems -->
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-3">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Medical History &amp; Current Problems</h2>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-primary-container text-on-primary-container px-2.5 py-1 rounded-full">EHR Verified</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-md">
+                <div>
+                  <h3 data-design-text-token="label-md" class="font-label text-label-md text-primary mb-2">Current Problems (Active Chart)</h3>
+                  <div class="flex flex-col gap-gutter-sm">
+                    <div class="bg-surface-container-low border border-outline-variant rounded-md p-3 flex items-start justify-between gap-gutter-md">
+                      <div class="flex flex-col gap-0.5">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Cervical Radiculopathy (C5–C6)</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Under inpatient neurology observation · Onset Dec 24, 2026</span>
+                      </div>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-warning-container text-on-warning-container px-2 py-0.5 rounded-full shrink-0">Active</span>
+                    </div>
+
+                    <div class="bg-surface-container-low border border-outline-variant rounded-md p-3 flex items-start justify-between gap-gutter-md">
+                      <div class="flex flex-col gap-0.5">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Essential Hypertension</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Managed on maintenance antihypertensive therapy · BP 128/80 mmHg</span>
+                      </div>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full shrink-0">Controlled</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant mb-2">Past Medical History</h3>
+                  <ul class="flex flex-col gap-gutter-xs text-body-md text-on-surface-variant">
+                    <li class="flex items-center justify-between py-1.5 border-b border-outline-variant">
+                      <span data-design-text-token="body-md">Mild Intermittent Asthma (Childhood onset)</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Logged 2018</span>
+                    </li>
+                    <li class="flex items-center justify-between py-1.5">
+                      <span data-design-text-token="body-md">Appendectomy (Laparoscopic, uncomplicated)</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">2012</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- Medication List & Allergy Information -->
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-3">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Medications &amp; Allergy Profile</h2>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">MAR #RX-9012</span>
+              </header>
+
+              <!-- Allergy Callout -->
+              <div class="bg-error-container/60 border border-error/40 rounded-md p-3 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-error text-title-md" aria-hidden="true">warning</span>
+                  <div>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Allergy: Penicillin</span>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Documented reaction: Generalized cutaneous rash · Severity: Moderate</p>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-error-container text-on-error-container px-2.5 py-1 rounded-full shrink-0">Verified</span>
+              </div>
+
+              <!-- Medication List -->
+              <div class="flex flex-col divide-y divide-outline-variant">
+                <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Gabapentin 300 mg</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Oral capsule · Twice daily (BID)</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-primary-container text-on-primary-container px-2.5 py-1 rounded-full shrink-0">Active</span>
+                </div>
+
+                <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Lisinopril 10 mg</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Oral tablet · Once daily (08:00 AM)</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-primary-container text-on-primary-container px-2.5 py-1 rounded-full shrink-0">Active</span>
+                </div>
+
+                <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Albuterol Sulfate 90 mcg</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">HFA Inhaler · As needed (PRN)</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface-container-low border border-outline-variant text-on-surface-variant px-2.5 py-1 rounded-full shrink-0">PRN</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Previous Visits & Recent Clinical Documents -->
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-3">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Previous Visits &amp; Clinical Documents</h2>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary">4 Records</span>
+              </header>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Previous Visits</h3>
+                  <div class="bg-surface-container-low border border-outline-variant rounded-md p-3 flex flex-col gap-1">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Neurology Follow-up</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Nov 14, 2026 · Dr. S. Chen</span>
+                  </div>
+                  <div class="bg-surface-container-low border border-outline-variant rounded-md p-3 flex flex-col gap-1">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Annual Primary Care</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Aug 03, 2026 · Dr. H. Osei</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Recent Clinical Documents</h3>
+                  <button type="button" class="bg-surface-container-low border border-outline-variant hover:border-primary/50 rounded-md p-3 flex items-center justify-between gap-2 text-left transition-colors duration-state-change ease-state-change">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Cervical MRI Report</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">PDF · Dec 25, 2026</span>
+                    </div>
+                    <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">description</span>
+                  </button>
+                  <button type="button" class="bg-surface-container-low border border-outline-variant hover:border-primary/50 rounded-md p-3 flex items-center justify-between gap-2 text-left transition-colors duration-state-change ease-state-change">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Comprehensive Metabolic Panel</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Lab · Dec 25, 2026</span>
+                    </div>
+                    <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">lab_profile</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- RIGHT SECTION: INTERACTIVE 3D HUMAN ANATOMY VIEWER (6 COLS) -->
+          <div id="anatomy-viewer-card" class="xl:col-span-6 bg-surface-container border border-primary/40 rounded-lg overflow-hidden flex flex-col">
+            <!-- Viewer Header -->
+            <header class="px-gutter-lg py-gutter-md bg-surface-container-low border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">accessibility_new</span>
+                <div class="flex flex-col">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Interactive 3D Anatomy Viewer</h2>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Navigation aid · Documented chart regions only</span>
+                </div>
+              </div>
+
+              <!-- Rotate, Zoom & Fullscreen Controls -->
+              <div class="flex items-center gap-1.5">
+                <button id="anatomy-rot-left" type="button" aria-label="Rotate anatomy left" class="w-8 h-8 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary/50 inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">rotate_left</span>
+                </button>
+                <button id="anatomy-rot-right" type="button" aria-label="Rotate anatomy right" class="w-8 h-8 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary/50 inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">rotate_right</span>
+                </button>
+                <button id="anatomy-zoom-in" type="button" aria-label="Zoom in anatomy" class="w-8 h-8 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary/50 inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+                </button>
+                <button id="anatomy-zoom-out" type="button" aria-label="Zoom out anatomy" class="w-8 h-8 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary/50 inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_out</span>
+                </button>
+                <button id="anatomy-reset" type="button" aria-label="Reset 3D view" class="w-8 h-8 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary/50 inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+                </button>
+                <button id="anatomy-fullscreen-btn" type="button" aria-label="Expand 3D anatomy viewer to full screen" class="w-8 h-8 rounded bg-primary-container border border-primary/40 text-on-primary-container hover:opacity-90 inline-flex items-center justify-center ml-1">
+                  <span id="fullscreen-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">fullscreen</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- 3D Viewport Stage -->
+            <div class="clinix-anatomy-stage relative h-[470px] w-full overflow-hidden flex items-center justify-center select-none">
+              <!-- Subtle HUD Grid Lines -->
+              <div class="absolute inset-0 pointer-events-none opacity-20" style="background-image: linear-gradient(to right, #2C3B4F 1px, transparent 1px), linear-gradient(to bottom, #2C3B4F 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+              <!-- Transformable 3D Body Container -->
+              <div id="anatomy-stage-transform" class="relative h-[430px] w-[320px] flex items-center justify-center transition-transform duration-surface-enter ease-surface-enter" style="transform: perspective(900px) rotateY(0deg) scale(1);">
+                <img src="images/image_2.png" alt="Stylized 3D human anatomy visualization with subtle teal and violet lighting" class="h-full w-full object-contain rounded-md">
+
+                <!-- Hotspot 1: Cervical Spine / Neurological -->
+                <button type="button" data-region="cervical" aria-label="Select Cervical Spine region" class="anatomy-hotspot absolute top-[17%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-warning text-on-warning border-2 border-surface flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-state-change">
+                  <span class="w-2 h-2 rounded-full bg-on-warning"></span>
+                </button>
+
+                <!-- Hotspot 2: Cardiovascular / Thorax -->
+                <button type="button" data-region="cardiac" aria-label="Select Cardiovascular Thorax region" class="anatomy-hotspot absolute top-[29%] left-[53%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-primary text-on-primary border-2 border-surface flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-state-change">
+                  <span class="w-2 h-2 rounded-full bg-on-primary"></span>
+                </button>
+
+                <!-- Hotspot 3: Respiratory / Airways -->
+                <button type="button" data-region="respiratory" aria-label="Select Respiratory Airways region" class="anatomy-hotspot absolute top-[27%] left-[44%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-secondary text-on-secondary border-2 border-surface flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-state-change">
+                  <span class="w-2 h-2 rounded-full bg-on-secondary"></span>
+                </button>
+              </div>
+
+              <!-- Quick Region Pills Overlay (Bottom-Left) -->
+              <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" data-region="cervical" class="region-pill px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container border border-warning/40 font-label text-label-sm">
+                    Cervical (C5–C6)
+                  </button>
+                  <button type="button" data-region="cardiac" class="region-pill px-2.5 py-1 rounded-full bg-surface-container/90 text-on-surface-variant border border-outline-variant hover:border-primary/50 font-label text-label-sm">
+                    Cardiovascular
+                  </button>
+                  <button type="button" data-region="respiratory" class="region-pill px-2.5 py-1 rounded-full bg-surface-container/90 text-on-surface-variant border border-outline-variant hover:border-secondary/50 font-label text-label-sm">
+                    Respiratory
+                  </button>
+                </div>
+                <span id="anatomy-zoom-readout" data-design-text-token="label-sm" class="font-label text-label-sm bg-surface-container/90 border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded tabular-nums">100% · 0°</span>
+              </div>
+            </div>
+
+            <!-- Selected Region Information Panel -->
+            <div class="p-gutter-lg bg-surface-container-low border-t border-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span id="region-badge" data-design-text-token="label-sm" class="font-label text-label-sm bg-warning-container text-on-warning-container px-2.5 py-0.5 rounded-full">Active Record</span>
+                  <h3 id="region-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Cervical Spine (C5–C6) · Neurological</h3>
+                </div>
+                <span id="region-ref" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Ref: Neuro Consult #NC-8842</span>
+              </div>
+              <p id="region-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Documented Cervical Radiculopathy (C5–C6) under inpatient neurology observation. Managed with Gabapentin 300 mg BID; Cervical MRI completed Dec 25, 2026.
+              </p>
+              <div class="pt-2 border-t border-outline-variant flex items-center gap-2 text-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">info</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Anatomical navigation aid only — displays documented chart records; not a diagnostic tool.</span>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- AI PATIENT SUMMARY -->
+        <section aria-label="AI Patient Summary" class="bg-surface-container border border-secondary/40 rounded-lg p-gutter-lg clinix-glow-violet flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-3">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">neurology</span>
+              <div class="flex flex-col">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">AI-Generated Patient Summary</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Synthesized strictly from verified EHR records for Marcus Vance (PT-48288)</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-success-container text-on-success-container px-2.5 py-1 rounded-full inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+                <span>Verified by Dr. S. Chen · Dec 26, 2026</span>
+              </span>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+            <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-secondary-container">Key Medical History</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                51-year-old male with documented Essential Hypertension, Mild Intermittent Asthma (2018), and prior laparoscopic appendectomy (2012).
+              </p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary mt-auto pt-1">Source: EHR #PT-48288</span>
+            </div>
+
+            <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-warning">Current Problems</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Admitted Dec 25 for Cervical Radiculopathy (C5–C6) under Neurology observation; Blood Pressure controlled at 128/80 mmHg.
+              </p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary mt-auto pt-1">Source: Neuro Consult #NC-8842</span>
+            </div>
+
+            <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Relevant Medications</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Active MAR includes Gabapentin 300 mg BID, Lisinopril 10 mg daily, and Albuterol 90 mcg inhaler PRN.
+              </p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary mt-auto pt-1">Source: Pharmacy MAR #RX-9012</span>
+            </div>
+
+            <div class="bg-surface-container-low border border-error/40 rounded-md p-gutter-md flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-error">Known Allergies</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Documented moderate Penicillin allergy (cutaneous rash/hives). Avoid beta-lactam penicillin-class orders.
+              </p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary mt-auto pt-1">Source: Allergy Registry #AL-1104</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- RECENT CLINICAL ACTIVITY -->
+        <section aria-label="Recent Clinical Activity" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-3">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">timeline</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Recent Clinical Activity</h2>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Chronological patient log</span>
+          </header>
+
+          <div class="flex flex-col divide-y divide-outline-variant">
+            <div class="py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Morning Neurology Ward Rounds — Vitals Stable (BP 128/80)</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dr. Samuel Chen · Ref: Flowsheet #FS-9921</span>
+                </div>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Dec 27, 2026 · 07:45 AM</span>
+            </div>
+
+            <div class="py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">AI Clinical Summary Verified by Attending Physician</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dr. Samuel Chen · Ref: Audit Log #AU-3318</span>
+                </div>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Dec 26, 2026 · 04:20 PM</span>
+            </div>
+
+            <div class="py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-2.5 h-2.5 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Cervical Spine MRI &amp; Metabolic Lab Panel Logged</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Radiology &amp; Lab · Ref: Imaging #IMG-7741 / Lab #LP-4410</span>
+                </div>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Dec 25, 2026 · 02:10 PM</span>
+            </div>
+
+            <div class="py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Inpatient Admission — Wing B, Ward 3A-12</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Admissions Desk · Ref: Encounter #ENC-48288</span>
+                </div>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Dec 25, 2026 · 10:05 AM</span>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('anatomy-stage-transform');
+      const readout = document.getElementById('anatomy-zoom-readout');
+      const viewerCard = document.getElementById('anatomy-viewer-card');
+      const fullscreenBtn = document.getElementById('anatomy-fullscreen-btn');
+      const fullscreenIcon = document.getElementById('fullscreen-icon');
+
+      let angle = 0;
+      let scale = 1;
+      let isFullscreen = false;
+
+      function updateTransform() {
+        stage.style.transform = 'perspective(900px) rotateY(' + angle + 'deg) scale(' + scale.toFixed(2) + ')';
+        readout.textContent = Math.round(scale * 100) + '% · ' + angle + '°';
+      }
+
+      document.getElementById('anatomy-rot-left').addEventListener('click', function () {
+        angle = Math.max(-45, angle - 15);
+        updateTransform();
+      });
+      document.getElementById('anatomy-rot-right').addEventListener('click', function () {
+        angle = Math.min(45, angle + 15);
+        updateTransform();
+      });
+      document.getElementById('anatomy-zoom-in').addEventListener('click', function () {
+        scale = Math.min(1.6, scale + 0.15);
+        updateTransform();
+      });
+      document.getElementById('anatomy-zoom-out').addEventListener('click', function () {
+        scale = Math.max(0.85, scale - 0.15);
+        updateTransform();
+      });
+      document.getElementById('anatomy-reset').addEventListener('click', function () {
+        angle = 0;
+        scale = 1;
+        updateTransform();
+      });
+
+      fullscreenBtn.addEventListener('click', function () {
+        isFullscreen = !isFullscreen;
+        if (isFullscreen) {
+          viewerCard.classList.add('fixed', 'inset-4', 'z-50', 'shadow-2xl');
+          fullscreenIcon.textContent = 'close_fullscreen';
+        } else {
+          viewerCard.classList.remove('fixed', 'inset-4', 'z-50', 'shadow-2xl');
+          fullscreenIcon.textContent = 'fullscreen';
+        }
+      });
+
+      // Region Selection (Strictly documented chart records only)
+      const regions = {
+        cervical: {
+          badge: 'Active Record',
+          badgeClass: 'font-label text-label-sm bg-warning-container text-on-warning-container px-2.5 py-0.5 rounded-full',
+          title: 'Cervical Spine (C5–C6) · Neurological',
+          ref: 'Ref: Neuro Consult #NC-8842',
+          desc: 'Documented Cervical Radiculopathy (C5–C6) under inpatient neurology observation. Managed with Gabapentin 300 mg BID; Cervical MRI completed Dec 25, 2026.'
+        },
+        cardiac: {
+          badge: 'Controlled',
+          badgeClass: 'font-label text-label-sm bg-primary-container text-on-primary-container px-2.5 py-0.5 rounded-full',
+          title: 'Cardiovascular · Thorax',
+          ref: 'Ref: Flowsheet #FS-9921',
+          desc: 'Documented Essential Hypertension, controlled on Lisinopril 10 mg daily. Morning vitals logged Dec 27, 2026 at 128/80 mmHg.'
+        },
+        respiratory: {
+          badge: 'History Logged',
+          badgeClass: 'font-label text-label-sm bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full',
+          title: 'Respiratory · Airways',
+          ref: 'Ref: EHR #PT-48288',
+          desc: 'Documented Mild Intermittent Asthma (logged 2018). Albuterol Sulfate 90 mcg HFA inhaler listed as PRN on active MAR.'
+        }
+      };
+
+      const regionBadge = document.getElementById('region-badge');
+      const regionTitle = document.getElementById('region-title');
+      const regionRef = document.getElementById('region-ref');
+      const regionDesc = document.getElementById('region-desc');
+      const pills = document.querySelectorAll('.region-pill');
+
+      function selectRegion(key) {
+        const info = regions[key];
+        if (!info) return;
+        regionBadge.textContent = info.badge;
+        regionBadge.className = info.badgeClass;
+        regionTitle.textContent = info.title;
+        regionRef.textContent = info.ref;
+        regionDesc.textContent = info.desc;
+
+        pills.forEach(function (p) {
+          const isMatch = p.getAttribute('data-region') === key;
+          p.classList.toggle('bg-primary-container', isMatch && key === 'cardiac');
+          p.classList.toggle('text-on-primary-container', isMatch && key === 'cardiac');
+          p.classList.toggle('bg-warning-container', isMatch && key === 'cervical');
+          p.classList.toggle('text-on-warning-container', isMatch && key === 'cervical');
+          p.classList.toggle('bg-secondary-container', isMatch && key === 'respiratory');
+          p.classList.toggle('text-on-secondary-container', isMatch && key === 'respiratory');
+          if (!isMatch) {
+            p.classList.remove('bg-primary-container', 'text-on-primary-container', 'bg-warning-container', 'text-on-warning-container', 'bg-secondary-container', 'text-on-secondary-container');
+            p.classList.add('bg-surface-container/90', 'text-on-surface-variant');
+          } else {
+            p.classList.remove('bg-surface-container/90', 'text-on-surface-variant');
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-region]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          selectRegion(el.getAttribute('data-region'));
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

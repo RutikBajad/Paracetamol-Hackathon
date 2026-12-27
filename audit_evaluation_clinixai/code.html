@@ -1,0 +1,818 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit &amp; Evaluation — ClinixAI Clinical Intelligence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-canvas': '#101827',
+        'blue-grey-card': '#19283B',
+        'electric-teal': '#16D9CB',
+        'ai-violet': '#806BFF',
+        'warning-orange': '#FFAB55',
+        'critical-red': '#FF647C',
+        'surface': '#101827',
+        'on-surface': '#EAF1FF',
+        'surface-container-lowest': '#0D1522',
+        'surface-container-low': '#141C2B',
+        'surface-container': '#19283B',
+        'surface-container-high': '#223145',
+        'surface-container-highest': '#293041',
+        'on-surface-variant': '#9DACC4',
+        'outline': '#515F75',
+        'outline-variant': '#2C3B4F',
+        'primary': '#16D9CB',
+        'on-primary': '#00201D',
+        'primary-container': '#003733',
+        'on-primary-container': '#B2FFF5',
+        'secondary': '#806BFF',
+        'on-secondary': '#180061',
+        'secondary-container': '#2C009D',
+        'on-secondary-container': '#E5DEFF',
+        'warning': '#FFAB55',
+        'on-warning': '#2D1600',
+        'warning-container': '#4A2800',
+        'on-warning-container': '#FFDCBF',
+        'error': '#FF647C',
+        'on-error': '#40000F',
+        'error-container': '#67001E',
+        'on-error-container': '#FFDADC',
+        'success': '#2EE59D',
+        'on-success': '#002918',
+        'success-container': '#0B3B2A',
+        'on-success-container': '#A7F3D0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT SIDEBAR (Matches sibling screens verbatim; Audit & Evaluation active) -->
+    <aside class="w-64 shrink-0 bg-surface-container-low border-r border-outline-variant min-h-[1024px] flex flex-col justify-between p-gutter-lg gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- ClinixAI Logo -->
+        <a href="../hospital-overview/HospitalOverview.html" class="flex items-center gap-gutter-md px-2 py-1">
+          <div class="w-9 h-9 rounded-md bg-primary-container border border-primary/40 flex items-center justify-center shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3V7M12 17V21M3 12H7M17 12H21" stroke="#16D9CB" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M7.5 12H9.5L11 9L13 15L14.5 12H16.5" stroke="#806BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="12" cy="12" r="9" stroke="#16D9CB" stroke-opacity="0.35" stroke-width="1.5"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-none">ClinixAI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary mt-1">Connected Care</span>
+          </div>
+        </a>
+
+        <!-- Navigation -->
+        <nav aria-label="Primary clinical navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../hospital-overview/HospitalOverview.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Hospital Overview</span>
+          </a>
+          <a href="../patient-directory/PatientDirectory.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">personal_injury</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Patients</span>
+          </a>
+          <a href="#doctors" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">stethoscope</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Doctors</span>
+          </a>
+          <a href="#appointments" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Appointments</span>
+          </a>
+          <a href="#departments" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">domain</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Departments</span>
+          </a>
+          <a href="../ai-clinical-copilot/AIClinicalCopilot.html" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">neurology</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">AI Clinical Copilot</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+          </a>
+          <a href="../clinical-timeline/ClinicalTimeline.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">timeline</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Clinical Timeline</span>
+          </a>
+          <a href="../clinical-alerts/ClinicalAlerts.html" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Clinical Alerts</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-error text-on-error tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4</span>
+            </span>
+          </a>
+          <a href="AuditEvaluation.html" aria-current="page" class="flex items-center gap-gutter-md px-3 py-2.5 rounded bg-primary-container text-on-primary-container border border-primary/30 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Audit &amp; Evaluation</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer Telemetry -->
+      <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">HL7 FHIR Sync</span>
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">All 6 wings connected · 14ms</p>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOPBAR (Matches sibling screens verbatim) -->
+      <header class="h-16 px-page-margin border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+        <!-- Global Patient Search -->
+        <!-- COMPONENT: searchbar-standard -->
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-96 max-w-full bg-surface-container border border-outline-variant rounded px-3 py-2 focus-within:border-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-on-surface-variant text-title-md mr-2" aria-hidden="true">search</span>
+          <input id="global-patient-search" type="search" aria-label="Global patient search" placeholder="Search patient, MRN, or ward bed..." class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder-on-surface-variant focus:ring-0 focus:outline-none">
+          <button type="submit" aria-label="Submit search" class="text-on-surface-variant hover:text-primary ml-2">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <!-- Right Controls: Hospital Selector, Notifications, User Profile -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <div class="relative">
+            <button type="button" id="hospital-selector-btn" class="inline-flex items-center gap-gutter-sm px-3 py-2 rounded bg-surface-container border border-outline-variant hover:border-primary/50 text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">local_hospital</span>
+              <span id="hospital-selector-label" data-design-text-token="label-md" class="font-label text-label-md">Metro General — North</span>
+              <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+
+          <!-- Notifications -->
+          <div class="relative">
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open clinical notifications" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-primary hover:border-primary/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+            </button>
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-error border-2 border-surface-container-low" aria-hidden="true"></span>
+          </div>
+
+          <!-- User Profile -->
+          <div class="flex items-center gap-gutter-md pl-gutter-sm border-l border-outline-variant">
+            <img src="images/image_1.png" alt="Dr. Maya Lin" class="w-9 h-9 rounded-full object-cover border border-primary/40 shrink-0">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface leading-tight">Dr. Maya Lin</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant leading-tight">Chief Medical Officer</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="p-page-margin flex flex-col gap-gutter-lg max-w-[1600px] w-full mx-auto">
+
+        <!-- 1. PAGE HEADER & FILTERS -->
+        <section aria-label="Audit and evaluation header" class="flex flex-wrap items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Audit &amp; Evaluation</h1>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full">Illustrative Demo Metrics</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Monitor AI accuracy, evidence traceability, verification, and system performance.</p>
+          </div>
+
+          <!-- Date-Range & Filters -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs bg-surface-container border border-outline-variant rounded px-3 py-2">
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">date_range</span>
+              <label for="audit-date-range" class="sr-only">Date range</label>
+              <select id="audit-date-range" class="bg-transparent border-0 p-0 pr-5 text-label-md font-label text-on-surface focus:ring-0 focus:outline-none">
+                <option value="7d" class="bg-surface-container">Last 7 Days</option>
+                <option value="30d" class="bg-surface-container">Last 30 Days</option>
+                <option value="q4" class="bg-surface-container">Q4 2026</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-gutter-xs bg-surface-container border border-outline-variant rounded px-3 py-2">
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">neurology</span>
+              <label for="audit-model-filter" class="sr-only">Model version filter</label>
+              <select id="audit-model-filter" class="bg-transparent border-0 p-0 pr-5 text-label-md font-label text-on-surface focus:ring-0 focus:outline-none">
+                <option value="all" class="bg-surface-container">All Models</option>
+                <option value="v2.4.1" class="bg-surface-container">ClinixAI v2.4.1</option>
+                <option value="v2.3.8" class="bg-surface-container">ClinixAI v2.3.8</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-gutter-xs bg-surface-container border border-outline-variant rounded px-3 py-2">
+              <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">filter_list</span>
+              <label for="audit-result-filter" class="sr-only">Verification result filter</label>
+              <select id="audit-result-filter" class="bg-transparent border-0 p-0 pr-5 text-label-md font-label text-on-surface focus:ring-0 focus:outline-none">
+                <option value="all" class="bg-surface-container">All Outcomes</option>
+                <option value="passed" class="bg-surface-container">Passed / Verified</option>
+                <option value="warning" class="bg-surface-container">Warnings</option>
+                <option value="rejected" class="bg-surface-container">Rejected / Removed</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. PERFORMANCE OVERVIEW (6 DEMO METRIC CARDS) -->
+        <section aria-label="Illustrative AI performance overview" class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Synthetic benchmark &amp; demo telemetry — not real clinical performance</span>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-gutter-md">
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Extraction Precision</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">97.4%</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Demo · +0.6%</span>
+            </div>
+
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Extraction Recall</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">95.8%</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Demo · +0.4%</span>
+            </div>
+
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Citation Validity</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-success tabular-nums">99.1%</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Demo · Grounded</span>
+            </div>
+
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Hallucination Rate</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-warning tabular-nums">0.4%</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Demo · Guarded</span>
+            </div>
+
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Avg Processing Time</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">1.8s</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Demo · Per document</span>
+            </div>
+
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Claims Verified</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-secondary-container tabular-nums">1,428</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Demo · 19 filtered</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. AI EVALUATION DASHBOARD (COMPACT VISUALIZATIONS) -->
+        <section aria-label="AI evaluation visualizations" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md">
+          <!-- Chart 1: Precision, Recall, F1 -->
+          <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Precision, Recall &amp; F1 Score</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full">v2.4.1</span>
+            </header>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-label-sm font-label">
+                  <span class="text-on-surface-variant">Extraction Precision</span>
+                  <span class="text-primary tabular-nums">97.4%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 97.4%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-label-sm font-label">
+                  <span class="text-on-surface-variant">Extraction Recall</span>
+                  <span class="text-primary tabular-nums">95.8%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 95.8%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-label-sm font-label">
+                  <span class="text-on-surface-variant">Composite F1 Score</span>
+                  <span class="text-on-secondary-container tabular-nums">96.6%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+                  <div class="h-full bg-secondary rounded-full" style="width: 96.6%;"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chart 2: Citation Verification & Supported vs Unsupported Claims -->
+          <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Citation &amp; Claim Grounding</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">1,447 Total</span>
+            </header>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-label-sm font-label">
+                  <span class="text-on-surface-variant">Citation Success vs Failure</span>
+                  <span class="text-success tabular-nums">99.1% / 0.9%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-error flex overflow-hidden">
+                  <div class="h-full bg-primary" style="width: 99.1%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-label-sm font-label">
+                  <span class="text-on-surface-variant">Supported vs Unsupported Claims</span>
+                  <span class="text-on-surface tabular-nums">1,428 / 19</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-warning flex overflow-hidden">
+                  <div class="h-full bg-primary" style="width: 98.7%;"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-1 text-label-sm font-label text-on-surface-variant">
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span>Verified</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-warning"></span>Unsupported</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-error"></span>Invalid Cite</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chart 3: Processing Time & Hallucination / Omission Trends -->
+          <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Hallucination &amp; Latency Trend</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">1.8s avg/doc</span>
+            </header>
+            <svg viewBox="0 0 280 86" class="w-full h-20" role="img" aria-label="7-day hallucination and omission trend">
+              <line x1="0" y1="20" x2="280" y2="20" stroke="#2C3B4F" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line x1="0" y1="50" x2="280" y2="50" stroke="#2C3B4F" stroke-width="1" stroke-dasharray="3 3"></line>
+              <!-- Omission Trend (Orange) -->
+              <polyline fill="none" stroke="#FFAB55" stroke-width="2" points="10,24 55,28 100,26 145,34 190,38 235,40 270,44"></polyline>
+              <!-- Hallucination Trend (Violet) -->
+              <polyline fill="none" stroke="#806BFF" stroke-width="2.5" points="10,46 55,48 100,52 145,58 190,62 235,66 270,70"></polyline>
+              <circle cx="270" cy="44" r="3" fill="#FFAB55"></circle>
+              <circle cx="270" cy="70" r="3.5" fill="#806BFF"></circle>
+            </svg>
+            <div class="flex items-center justify-between text-label-sm font-label text-on-surface-variant tabular-nums">
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary"></span>Hallucination: 0.4%</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-warning"></span>Omission: 1.2%</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- 4. AUDIT LOG TABLE -->
+        <section aria-label="Audit log table" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Verification &amp; Audit Log</h2>
+              <span id="audit-row-count" data-design-text-token="label-sm" class="font-label text-label-sm bg-surface-container-low border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded-full tabular-nums">7 events</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Select any row to inspect source traceability and verification metadata</span>
+          </header>
+
+          <div class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant text-label-sm font-label text-on-surface-variant">
+                  <th class="py-2.5 px-2">Timestamp</th>
+                  <th class="py-2.5 px-2">Patient ID</th>
+                  <th class="py-2.5 px-2">Document ID</th>
+                  <th class="py-2.5 px-2">Action / Event</th>
+                  <th class="py-2.5 px-2">AI Model</th>
+                  <th class="py-2.5 px-2">Verification</th>
+                  <th class="py-2.5 px-2">User / Reviewer</th>
+                  <th class="py-2.5 px-2">Status</th>
+                  <th class="py-2.5 px-2 text-right">Details</th>
+                </tr>
+              </thead>
+              <tbody id="audit-table-body" class="divide-y divide-outline-variant/60 text-body-sm font-body">
+                <tr data-audit-id="AUD-907" data-model="v2.4.1" data-result="passed" class="audit-row hover:bg-surface-container-low cursor-pointer transition-colors">
+                  <td class="py-3 px-2 tabular-nums text-on-surface-variant">Dec 27 · 08:12</td>
+                  <td class="py-3 px-2 tabular-nums text-on-surface">PT-48288</td>
+                  <td class="py-3 px-2 tabular-nums text-primary">NC-8842</td>
+                  <td class="py-3 px-2 text-on-surface font-medium">Clinician sign-off recorded</td>
+                  <td class="py-3 px-2 tabular-nums text-on-secondary-container">v2.4.1</td>
+                  <td class="py-3 px-2"><span class="bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full text-label-sm font-label">Passed</span></td>
+                  <td class="py-3 px-2 text-on-surface">Dr. Maya Lin</td>
+                  <td class="py-3 px-2 text-success font-label text-label-sm">Attested</td>
+                  <td class="py-3 px-2 text-right"><button type="button" class="text-primary hover:underline font-label text-label-sm">View</button></td>
+                </tr>
+
+                <tr data-audit-id="AUD-906" data-model="v2.4.1" data-result="passed" class="audit-row hover:bg-surface-container-low cursor-pointer transition-colors">
+                  <td class="py-3 px-2 tabular-nums text-on-surface-variant">Dec 27 · 07:55</td>
+                  <td class="py-3 px-2 tabular-nums text-on-surface">PT-48288</td>
+                  <td class="py-3 px-2 tabular-nums text-primary">RX-9012</td>
+                  <td class="py-3 px-2 text-on-surface font-medium">Patient query answered</td>
+                  <td class="py-3 px-2 tabular-nums text-on-secondary-container">v2.4.1</td>
+                  <td class="py-3 px-2"><span class="bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full text-label-sm font-label">Grounded</span></td>
+                  <td class="py-3 px-2 text-on-surface">Dr. S. Chen</td>
+                  <td class="py-3 px-2 text-success font-label text-label-sm">Logged</td>
+                  <td class="py-3 px-2 text-right"><button type="button" class="text-primary hover:underline font-label text-label-sm">View</button></td>
+                </tr>
+
+                <!-- Default Selected Row: Unsupported Claim Removed -->
+                <tr data-audit-id="AUD-905" data-model="v2.4.1" data-result="rejected" class="audit-row bg-surface-container-high/60 hover:bg-surface-container-high cursor-pointer transition-colors">
+                  <td class="py-3 px-2 tabular-nums text-on-surface-variant">Dec 26 · 16:40</td>
+                  <td class="py-3 px-2 tabular-nums text-on-surface">PT-48288</td>
+                  <td class="py-3 px-2 tabular-nums text-primary">NC-8842</td>
+                  <td class="py-3 px-2 text-on-surface font-medium">Unsupported claim removed</td>
+                  <td class="py-3 px-2 tabular-nums text-on-secondary-container">v2.4.1</td>
+                  <td class="py-3 px-2"><span class="bg-error-container text-on-error-container px-2 py-0.5 rounded-full text-label-sm font-label">Rejected</span></td>
+                  <td class="py-3 px-2 text-on-surface">System Guard</td>
+                  <td class="py-3 px-2 text-error font-label text-label-sm">Filtered</td>
+                  <td class="py-3 px-2 text-right"><button type="button" class="text-primary hover:underline font-label text-label-sm">View</button></td>
+                </tr>
+
+                <tr data-audit-id="AUD-904" data-model="v2.4.1" data-result="passed" class="audit-row hover:bg-surface-container-low cursor-pointer transition-colors">
+                  <td class="py-3 px-2 tabular-nums text-on-surface-variant">Dec 26 · 16:39</td>
+                  <td class="py-3 px-2 tabular-nums text-on-surface">PT-48288</td>
+                  <td class="py-3 px-2 tabular-nums text-primary">RX-9012</td>
+                  <td class="py-3 px-2 text-on-surface font-medium">Citation verified</td>
+                  <td class="py-3 px-2 tabular-nums text-on-secondary-container">v2.4.1</td>
+                  <td class="py-3 px-2"><span class="bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full text-label-sm font-label">Passed</span></td>
+                  <td class="py-3 px-2 text-on-surface">Verifier Engine</td>
+                  <td class="py-3 px-2 text-success font-label text-label-sm">Verified</td>
+                  <td class="py-3 px-2 text-right"><button type="button" class="text-primary hover:underline font-label text-label-sm">View</button></td>
+                </tr>
+
+                <tr data-audit-id="AUD-903" data-model="v2.4.1" data-result="passed" class="audit-row hover:bg-surface-container-low cursor-pointer transition-colors">
+                  <td class="py-3 px-2 tabular-nums text-on-surface-variant">Dec 26 · 16:38</td>
+                  <td class="py-3 px-2 tabular-nums text-on-surface">PT-48288</td>
+                  <td class="py-3 px-2 tabular-nums text-primary">NC-8842</td>
+                  <td class="py-3 px-2 text-on-surface font-medium">Summary generated</td>
+                  <td class="py-3 px-2 tabular-nums text-on-secondary-container">v2.4.1</td>
+                  <td class="py-3 px-2"><span class="bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full text-label-sm font-label">Passed</span></td>
+                  <td class="py-3 px-2 text-on-surface">ClinixAI</td>
+                  <td class="py-3 px-2 text-success font-label text-label-sm">Complete</td>
+                  <td class="py-3 px-2 text-right"><button type="button" class="text-primary hover:underline font-label text-label-sm">View</button></td>
+                </tr>
+
+                <tr data-audit-id="AUD-902" data-model="v2.3.8" data-result="warning" class="audit-row hover:bg-surface-container-low cursor-pointer transition-colors">
+                  <td class="py-3 px-2 tabular-nums text-on-surface-variant">Dec 26 · 16:37</td>
+                  <td class="py-3 px-2 tabular-nums text-on-surface">PT-48288</td>
+                  <td class="py-3 px-2 tabular-nums text-primary">IMG-7741</td>
+                  <td class="py-3 px-2 text-on-surface font-medium">Clinical facts extracted</td>
+                  <td class="py-3 px-2 tabular-nums text-on-secondary-container">v2.3.8</td>
+                  <td class="py-3 px-2"><span class="bg-warning-container text-on-warning-container px-2 py-0.5 rounded-full text-label-sm font-label">Warning</span></td>
+                  <td class="py-3 px-2 text-on-surface">ClinixAI</td>
+                  <td class="py-3 px-2 text-warning font-label text-label-sm">Flagged</td>
+                  <td class="py-3 px-2 text-right"><button type="button" class="text-primary hover:underline font-label text-label-sm">View</button></td>
+                </tr>
+
+                <tr data-audit-id="AUD-901" data-model="v2.4.1" data-result="passed" class="audit-row hover:bg-surface-container-low cursor-pointer transition-colors">
+                  <td class="py-3 px-2 tabular-nums text-on-surface-variant">Dec 26 · 16:35</td>
+                  <td class="py-3 px-2 tabular-nums text-on-surface">PT-48288</td>
+                  <td class="py-3 px-2 tabular-nums text-primary">ED-4102</td>
+                  <td class="py-3 px-2 text-on-surface font-medium">Document uploaded</td>
+                  <td class="py-3 px-2 tabular-nums text-on-secondary-container">v2.4.1</td>
+                  <td class="py-3 px-2"><span class="bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full text-label-sm font-label">Ingested</span></td>
+                  <td class="py-3 px-2 text-on-surface">Dr. S. Chen</td>
+                  <td class="py-3 px-2 text-primary font-label text-label-sm">Indexed</td>
+                  <td class="py-3 px-2 text-right"><button type="button" class="text-primary hover:underline font-label text-label-sm">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. VERIFICATION DETAILS PANEL & 6. SAFETY AND ACCOUNTABILITY -->
+        <section aria-label="Verification details and safety accountability" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- 5. VERIFICATION DETAILS PANEL (7 COLS) -->
+          <article aria-label="Verification details panel" class="xl:col-span-7 bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">fact_check</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Verification Details</h2>
+                <span id="ver-id" data-design-text-token="label-sm" class="font-label text-label-sm bg-surface-container-low border border-outline-variant text-on-surface px-2 py-0.5 rounded tabular-nums">AUD-905</span>
+              </div>
+              <span id="ver-outcome-badge" data-design-text-token="label-sm" class="font-label text-label-sm bg-error-container text-on-error-container px-2.5 py-1 rounded-full">Rejected · Unsupported Claim Removed</span>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Original Source Document</span>
+                <span id="ver-doc" data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">Neurology Consult #NC-8842</span>
+                <span id="ver-location" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Page 1 of 3 · Paragraph 3</span>
+              </div>
+
+              <div class="bg-surface-container-low border border-secondary/35 rounded-md p-gutter-md flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary-container">Model &amp; Processing Metadata</span>
+                <span id="ver-model" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">ClinixAI-Med-v2.4.1 (Prompt P-18)</span>
+                <span id="ver-latency" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Latency: 1.42s · Guardrail Check: Strict</span>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Extracted Claim</span>
+              <p id="ver-claim" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                &#34;Patient is scheduled for C5–C6 surgical decompression.&#34;
+              </p>
+            </div>
+
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Exact Supporting Quotation</span>
+              <p class="text-body-sm font-body text-on-surface leading-relaxed">
+                <mark id="ver-quote" class="bg-primary-container/70 text-on-surface border-b border-primary px-1 py-0.5 rounded-sm">
+                  &#34;Inpatient plan initiated with Gabapentin 300 mg BID for neuropathic pain control and conservative physical therapy evaluation following cervical spine MRI.&#34;
+                </mark>
+              </p>
+            </div>
+
+            <div class="bg-error-container/30 border border-error/40 rounded-md p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-error-container">Reason for Rejection / Verification Outcome</span>
+              <p id="ver-reason" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Unsupported treatment inference: Consult #NC-8842 explicitly documents conservative physical therapy and Gabapentin, with no surgical decompression ordered. Claim removed prior to summary display.
+              </p>
+            </div>
+          </article>
+
+          <!-- 6. SAFETY AND ACCOUNTABILITY (5 COLS) -->
+          <article aria-label="Safety and accountability" class="xl:col-span-5 bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">policy</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Safety &amp; Accountability</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-primary-container text-on-primary-container px-2.5 py-1 rounded-full">Clinical Governance</span>
+            </header>
+
+            <!-- Required Visible Note -->
+            <div class="bg-primary-container/35 border border-primary/40 rounded-md p-gutter-md">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container font-medium">
+                AI-generated summaries support clinical review and do not replace clinician judgment.
+              </p>
+            </div>
+
+            <!-- 4 Accountability Counters -->
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Unsupported Removed</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-warning tabular-nums">19</span>
+              </div>
+              <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Invalid Citations</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-error tabular-nums">3</span>
+              </div>
+              <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Missing Info Flags</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-warning tabular-nums">12</span>
+              </div>
+              <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Clinician Review</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-success tabular-nums">98.2%</span>
+              </div>
+            </div>
+
+            <!-- Model and Prompt Version History -->
+            <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Model &amp; Prompt Version History</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="bg-surface-container-low border border-secondary/35 rounded-md px-gutter-md py-2 flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">ClinixAI-Med-v2.4.1 · Prompt P-18</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Strict sentence-level citation enforcement</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full">Active</span>
+                </div>
+
+                <div class="bg-surface-container-low border border-outline-variant rounded-md px-gutter-md py-2 flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">ClinixAI-Med-v2.3.8 · Prompt P-16</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Added PRN dose gap detection</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Archived</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const auditDetails = {
+        'AUD-907': {
+          badge: 'Passed · Clinician Attested',
+          badgeClass: 'bg-success-container text-on-success-container',
+          doc: 'Neurology Consult #NC-8842',
+          location: 'Summary Section · Signed Off',
+          model: 'ClinixAI-Med-v2.4.1 (Prompt P-18)',
+          latency: 'Latency: 1.65s · Attested by Dr. Maya Lin',
+          claim: 'Attending clinician reviewed and signed off on the 14-claim grounded patient summary for Marcus Vance (PT-48288).',
+          quote: '"Verified by Dr. Maya Lin · Dec 27, 2026 — All 14 summary claims traced to source documents."',
+          reason: 'Verification passed: 100% citation validity confirmed prior to clinician attestation.'
+        },
+        'AUD-906': {
+          badge: 'Grounded · Query Answered',
+          badgeClass: 'bg-primary-container text-on-primary-container',
+          doc: 'Pharmacy MAR #RX-9012',
+          location: 'Page 1 of 2 · Active Medications',
+          model: 'ClinixAI-Med-v2.4.1 (Prompt P-18)',
+          latency: 'Latency: 1.12s · Q&A Grounding: Strict',
+          claim: 'Patient has three active medications: Gabapentin 300 mg BID, Lisinopril 10 mg daily, Albuterol Sulfate 90 mcg PRN.',
+          quote: '"1) Gabapentin 300 mg oral capsule, twice daily (BID); 2) Lisinopril 10 mg oral tablet, once daily at 08:00 AM; 3) Albuterol Sulfate 90 mcg HFA inhaler, as needed (PRN)."',
+          reason: 'Verification passed: Answer directly grounded in MAR #RX-9012 with inline citation chip.'
+        },
+        'AUD-905': {
+          badge: 'Rejected · Unsupported Claim Removed',
+          badgeClass: 'bg-error-container text-on-error-container',
+          doc: 'Neurology Consult #NC-8842',
+          location: 'Page 1 of 3 · Paragraph 3',
+          model: 'ClinixAI-Med-v2.4.1 (Prompt P-18)',
+          latency: 'Latency: 1.42s · Guardrail Check: Strict',
+          claim: '"Patient is scheduled for C5–C6 surgical decompression."',
+          quote: '"Inpatient plan initiated with Gabapentin 300 mg BID for neuropathic pain control and conservative physical therapy evaluation following cervical spine MRI."',
+          reason: 'Unsupported treatment inference: Consult #NC-8842 explicitly documents conservative physical therapy and Gabapentin, with no surgical decompression ordered. Claim removed prior to summary display.'
+        },
+        'AUD-904': {
+          badge: 'Passed · Citation Verified',
+          badgeClass: 'bg-primary-container text-on-primary-container',
+          doc: 'Pharmacy MAR #RX-9012',
+          location: 'Page 1 of 2 · Allergy Registry #AL-1104',
+          model: 'ClinixAI-Med-v2.4.1 (Prompt P-18)',
+          latency: 'Latency: 0.94s · Exact Span Match',
+          claim: 'Documented moderate Penicillin allergy (generalized cutaneous rash and hives).',
+          quote: '"Penicillin (Moderate severity — generalized cutaneous rash and hives documented in Allergy Registry #AL-1104)."',
+          reason: 'Verification passed: Exact span match confirmed against Allergy Registry #AL-1104.'
+        },
+        'AUD-903': {
+          badge: 'Passed · Summary Generated',
+          badgeClass: 'bg-primary-container text-on-primary-container',
+          doc: 'Neurology Consult #NC-8842 (+3 linked docs)',
+          location: 'Full Chart Synthesis · 18 Pages',
+          model: 'ClinixAI-Med-v2.4.1 (Prompt P-18)',
+          latency: 'Latency: 1.88s · 14/14 Claims Grounded',
+          claim: 'Generated structured 6-section patient summary for Marcus Vance (PT-48288).',
+          quote: '"Marcus Vance is a 51-year-old male admitted to Neurology Wing B (Ward 3A-12) on Dec 25, 2026..."',
+          reason: 'Verification passed: All retained summary statements linked to clickable source citations.'
+        },
+        'AUD-902': {
+          badge: 'Warning · Missing Dose Flagged',
+          badgeClass: 'bg-warning-container text-on-warning-container',
+          doc: 'Radiology #IMG-7741 & MAR #RX-9012',
+          location: 'Page 1 of 1 · Impression & MAR',
+          model: 'ClinixAI-Med-v2.3.8 (Prompt P-16)',
+          latency: 'Latency: 2.05s · Safety Check: Flagged',
+          claim: 'Albuterol Sulfate 90 mcg HFA Inhaler PRN frequency lacks puff count per episode.',
+          quote: '"3) Albuterol Sulfate 90 mcg HFA inhaler, as needed (PRN) for dyspnea."',
+          reason: 'Warning raised: Omission detector flagged missing PRN puff count for clinician review.'
+        },
+        'AUD-901': {
+          badge: 'Ingested · Document Indexed',
+          badgeClass: 'bg-primary-container text-on-primary-container',
+          doc: 'ED Triage Note #ED-4102',
+          location: 'Page 1 of 2 · Intake',
+          model: 'ClinixAI-Med-v2.4.1 (Prompt P-18)',
+          latency: 'Latency: 0.78s · Pipeline Complete',
+          claim: 'Document ingested, OCR verified, and indexed into patient evidence store.',
+          quote: '"Intake nurse recorded mild neck stiffness starting Dec 23, 2026, escalating to radiating arm paresthesia prior to arrival."',
+          reason: 'Ingestion succeeded: 2 pages parsed and indexed without formatting errors.'
+        }
+      };
+
+      const rows = document.querySelectorAll('.audit-row');
+      const modelFilter = document.getElementById('audit-model-filter');
+      const resultFilter = document.getElementById('audit-result-filter');
+      const rowCount = document.getElementById('audit-row-count');
+
+      const vId = document.getElementById('ver-id');
+      const vBadge = document.getElementById('ver-outcome-badge');
+      const vDoc = document.getElementById('ver-doc');
+      const vLoc = document.getElementById('ver-location');
+      const vModel = document.getElementById('ver-model');
+      const vLat = document.getElementById('ver-latency');
+      const vClaim = document.getElementById('ver-claim');
+      const vQuote = document.getElementById('ver-quote');
+      const vReason = document.getElementById('ver-reason');
+
+      rows.forEach((row) => {
+        row.addEventListener('click', () => {
+          rows.forEach((r) => r.classList.remove('bg-surface-container-high/60'));
+          row.classList.add('bg-surface-container-high/60');
+          const id = row.getAttribute('data-audit-id');
+          const item = auditDetails[id];
+          if (!item) return;
+          vId.textContent = id;
+          vBadge.textContent = item.badge;
+          vBadge.className = 'font-label text-label-sm px-2.5 py-1 rounded-full ' + item.badgeClass;
+          vDoc.textContent = item.doc;
+          vLoc.textContent = item.location;
+          vModel.textContent = item.model;
+          vLat.textContent = item.latency;
+          vClaim.textContent = item.claim;
+          vQuote.textContent = item.quote;
+          vReason.textContent = item.reason;
+        });
+      });
+
+      function applyAuditFilters() {
+        const m = modelFilter.value;
+        const r = resultFilter.value;
+        let shown = 0;
+        rows.forEach((row) => {
+          const rm = row.getAttribute('data-model');
+          const rr = row.getAttribute('data-result');
+          const match = (m === 'all' || rm === m) && (r === 'all' || rr === r);
+          if (match) {
+            row.classList.remove('hidden');
+            shown++;
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+        rowCount.textContent = shown + ' events';
+      }
+
+      modelFilter.addEventListener('change', applyAuditFilters);
+      resultFilter.addEventListener('change', applyAuditFilters);
+    })();
+  </script>
+
+
+</body></html>

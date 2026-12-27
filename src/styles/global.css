@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-navy-canvas: #101827;
+  --color-blue-grey-card: #19283b;
+  --color-electric-teal: #16d9cb;
+  --color-ai-violet: #806bff;
+  --color-warning-orange: #ffab55;
+  --color-critical-red: #ff647c;
+
+  --color-surface: #101827;
+  --color-on-surface: #eaf1ff;
+  --color-surface-container-lowest: #0d1522;
+  --color-surface-container-low: #141c2b;
+  --color-surface-container: #19283b;
+  --color-surface-container-high: #223145;
+  --color-surface-container-highest: #293041;
+  --color-on-surface-variant: #9dacc4;
+  --color-outline: #515f75;
+  --color-outline-variant: #2c3b4f;
+  --color-primary: #16d9cb;
+  --color-on-primary: #00201d;
+  --color-primary-container: #003733;
+  --color-on-primary-container: #b2fff5;
+  --color-secondary: #806bff;
+  --color-on-secondary: #180061;
+  --color-secondary-container: #2c009d;
+  --color-on-secondary-container: #e5deff;
+  --color-warning: #ffab55;
+  --color-on-warning: #2d1600;
+  --color-warning-container: #4a2800;
+  --color-on-warning-container: #ffdcbf;
+  --color-error: #ff647c;
+  --color-on-error: #40000f;
+  --color-error-container: #67001e;
+  --color-on-error-container: #ffdadc;
+  --color-success: #2ee59d;
+  --color-on-success: #002918;
+  --color-success-container: #0b3b2a;
+  --color-on-success-container: #a7f3d0;
+
+  --font-display: "Manrope", sans-serif;
+  --font-headline: "Manrope", sans-serif;
+  --font-title: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 20px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 24px;
+
+  --text-headline-lg: 24px;
+  --text-headline-md: 18px;
+  --text-title-md: 15px;
+  --text-body-lg: 15px;
+  --text-body-md: 13px;
+  --text-body-sm: 12px;
+  --text-label-lg: 13px;
+  --text-label-md: 12px;
+  --text-label-sm: 12px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}
+
+:root {
+  font-family: "Inter", sans-serif;
+  color: #eaf1ff;
+  background: #101827;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}

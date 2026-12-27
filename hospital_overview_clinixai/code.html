@@ -1,0 +1,874 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Overview — ClinixAI Clinical Intelligence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-canvas': '#101827',
+        'blue-grey-card': '#19283B',
+        'electric-teal': '#16D9CB',
+        'ai-violet': '#806BFF',
+        'warning-orange': '#FFAB55',
+        'critical-red': '#FF647C',
+        'surface': '#101827',
+        'on-surface': '#EAF1FF',
+        'surface-container-lowest': '#0D1522',
+        'surface-container-low': '#141C2B',
+        'surface-container': '#19283B',
+        'surface-container-high': '#223145',
+        'surface-container-highest': '#293041',
+        'on-surface-variant': '#9DACC4',
+        'outline': '#515F75',
+        'outline-variant': '#2C3B4F',
+        'primary': '#16D9CB',
+        'on-primary': '#00201D',
+        'primary-container': '#003733',
+        'on-primary-container': '#B2FFF5',
+        'secondary': '#806BFF',
+        'on-secondary': '#180061',
+        'secondary-container': '#2C009D',
+        'on-secondary-container': '#E5DEFF',
+        'warning': '#FFAB55',
+        'on-warning': '#2D1600',
+        'warning-container': '#4A2800',
+        'on-warning-container': '#FFDCBF',
+        'error': '#FF647C',
+        'on-error': '#40000F',
+        'error-container': '#67001E',
+        'on-error-container': '#FFDADC',
+        'success': '#2EE59D',
+        'on-success': '#002918',
+        'success-container': '#0B3B2A',
+        'on-success-container': '#A7F3D0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .clinix-glow-teal {
+      box-shadow: 0 0 36px -12px rgba(22, 217, 203, 0.22);
+    }
+    .clinix-glow-violet {
+      box-shadow: 0 0 36px -12px rgba(128, 107, 255, 0.26);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="w-64 shrink-0 bg-surface-container-low border-r border-outline-variant min-h-[1024px] flex flex-col justify-between p-gutter-lg gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- ClinixAI Logo -->
+        <a href="#overview" class="flex items-center gap-gutter-md px-2 py-1">
+          <div class="w-9 h-9 rounded-md bg-primary-container border border-primary/40 flex items-center justify-center shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3V7M12 17V21M3 12H7M17 12H21" stroke="#16D9CB" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M7.5 12H9.5L11 9L13 15L14.5 12H16.5" stroke="#806BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="12" cy="12" r="9" stroke="#16D9CB" stroke-opacity="0.35" stroke-width="1.5"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-none">ClinixAI</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary mt-1">Connected Care</span>
+          </div>
+        </a>
+
+        <!-- Navigation -->
+        <nav aria-label="Primary clinical navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#overview" aria-current="page" class="flex items-center gap-gutter-md px-3 py-2.5 rounded bg-primary-container text-on-primary-container border border-primary/30 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Hospital Overview</span>
+          </a>
+          <a href="#patients" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">personal_injury</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Patients</span>
+          </a>
+          <a href="#doctors" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">stethoscope</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Doctors</span>
+          </a>
+          <a href="#appointments" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Appointments</span>
+          </a>
+          <a href="#departments" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">domain</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Departments</span>
+          </a>
+          <a href="#ai-copilot" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">neurology</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">AI Clinical Copilot</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+          </a>
+          <a href="#timeline" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">timeline</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Clinical Timeline</span>
+          </a>
+          <a href="#alerts" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Clinical Alerts</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-error text-on-error tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4</span>
+            </span>
+          </a>
+          <a href="#audit" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Audit &amp; Evaluation</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer Telemetry -->
+      <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">HL7 FHIR Sync</span>
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">All 6 wings connected · 14ms</p>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOPBAR -->
+      <header class="h-16 px-page-margin border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+        <!-- Global Patient Search -->
+        <!-- COMPONENT: searchbar-standard -->
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-96 max-w-full bg-surface-container border border-outline-variant rounded px-3 py-2 focus-within:border-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-on-surface-variant text-title-md mr-2" aria-hidden="true">search</span>
+          <input id="global-patient-search" type="search" aria-label="Global patient search" placeholder="Search patient, MRN, or ward bed..." class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder-on-surface-variant focus:ring-0 focus:outline-none">
+          <button type="submit" aria-label="Submit search" class="text-on-surface-variant hover:text-primary ml-2">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <!-- Right Controls: Hospital Selector, Notifications, User Profile -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <div class="relative">
+            <button type="button" id="hospital-selector-btn" class="inline-flex items-center gap-gutter-sm px-3 py-2 rounded bg-surface-container border border-outline-variant hover:border-primary/50 text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">local_hospital</span>
+              <span id="hospital-selector-label" data-design-text-token="label-md" class="font-label text-label-md">Metro General — North</span>
+              <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+
+          <!-- Notifications -->
+          <div class="relative">
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open clinical notifications" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-primary hover:border-primary/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+            </button>
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-error border-2 border-surface-container-low" aria-hidden="true"></span>
+          </div>
+
+          <!-- User Profile -->
+          <div class="flex items-center gap-gutter-md pl-gutter-sm border-l border-outline-variant">
+            <img src="images/image_1.png" alt="Dr. Maya Lin" class="w-9 h-9 rounded-full object-cover border border-primary/40 shrink-0">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface leading-tight">Dr. Maya Lin</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant leading-tight">Chief Medical Officer</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN DASHBOARD -->
+      <main class="p-page-margin flex flex-col gap-gutter-lg max-w-[1600px] w-full mx-auto">
+
+        <!-- ROW 1: WELCOME MESSAGE + COMPACT ISOMETRIC 3D HOSPITAL ILLUSTRATION -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+          <div class="xl:col-span-8 bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-primary-container text-on-primary-container px-2.5 py-1 rounded-full">Morning Shift · 07:00 – 19:00</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Dec 27, 2026 · 08:07 AM</span>
+              </div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+                Good morning, Dr. Lin — Hospital Operations Overview
+              </h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
+                All six inpatient wings are operating within safe staffing ratios. AI Clinical Copilot flagged 2 early-sepsis alerts and projected a 14:00 cardiac ICU surge.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-primary text-on-primary font-label hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Admit Patient</span>
+              </button>
+
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label hover:border-primary/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Export Shift Log</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Compact Isometric 3D Hospital Showcase -->
+          <div class="xl:col-span-4 bg-surface-container border border-primary/30 rounded-lg overflow-hidden relative clinix-glow-teal flex flex-col justify-between min-h-[210px]">
+            <img src="images/image_2.png" alt="Isometric 3D architectural view of Metro General Hospital campus with cyan telemetry lighting" class="w-full h-44 object-cover">
+            <div class="px-gutter-lg py-gutter-md bg-surface-container-low border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Campus Digital Twin</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">6 Wings · 382 Total Beds</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-primary-container text-on-primary-container px-2.5 py-1 rounded-full tabular-nums">94.2% Live</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROW 2: 4 KPI METRIC CARDS -->
+        <section aria-label="Key hospital metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Total Patients -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Total Patients</h2>
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">personal_injury</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">1,482</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container bg-success-container px-2.5 py-1 rounded-full tabular-nums">+4.2%</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Inpatient + outpatient census</p>
+          </article>
+
+          <!-- Active Admissions -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Active Admissions</h2>
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">local_hospital</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">318</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-2.5 py-1 rounded-full tabular-nums">+12 today</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">38 in ICU · 280 general wards</p>
+          </article>
+
+          <!-- Available Beds -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Available Beds</h2>
+              <span class="material-symbols-outlined text-warning text-headline-md" aria-hidden="true">bed</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">64</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container bg-warning-container px-2.5 py-1 rounded-full tabular-nums">16.8% free</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">8 ICU · 56 step-down &amp; ward</p>
+          </article>
+
+          <!-- Appointments Today -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Appointments Today</h2>
+              <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">calendar_month</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">246</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary-container bg-secondary-container px-2.5 py-1 rounded-full tabular-nums">80% checked</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">198 confirmed · 48 pending</p>
+          </article>
+        </section>
+
+        <!-- ROW 3: PATIENT ADMISSIONS TREND CHART + AI CLINICAL COPILOT PANEL -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Patient Admissions Trend Chart -->
+          <article class="xl:col-span-8 bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Patient Admissions Trend</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Daily admissions vs. AI-predicted intake volume</p>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <div class="flex items-center gap-gutter-md mr-2">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Actual</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">AI Forecast</span>
+                  </span>
+                </div>
+                <div class="inline-flex rounded bg-surface-container-low border border-outline-variant p-0.5" role="group" aria-label="Chart timeframe">
+                  <button type="button" data-range="7d" class="trend-range-btn px-2.5 py-1 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">7D</button>
+                  <button type="button" data-range="30d" class="trend-range-btn px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">30D</button>
+                  <button type="button" data-range="90d" class="trend-range-btn px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">90D</button>
+                </div>
+              </div>
+            </header>
+
+            <!-- Crisp SVG Area + Line Chart -->
+            <div class="w-full pt-2">
+              <svg id="admissions-trend-svg" viewBox="0 0 720 220" class="w-full h-56" role="img" aria-label="Patient Admissions Trend line chart">
+                <defs>
+                  <linearGradient id="tealAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#16D9CB" stop-opacity="0.28"></stop>
+                    <stop offset="100%" stop-color="#16D9CB" stop-opacity="0.0"></stop>
+                  </linearGradient>
+                </defs>
+                <!-- Horizontal Gridlines -->
+                <line x1="48" y1="24" x2="700" y2="24" stroke="#2C3B4F" stroke-dasharray="3 3"></line>
+                <line x1="48" y1="72" x2="700" y2="72" stroke="#2C3B4F" stroke-dasharray="3 3"></line>
+                <line x1="48" y1="120" x2="700" y2="120" stroke="#2C3B4F" stroke-dasharray="3 3"></line>
+                <line x1="48" y1="168" x2="700" y2="168" stroke="#2C3B4F"></line>
+
+                <!-- Y-Axis Labels -->
+                <text x="36" y="28" fill="#9DACC4" font-size="11" font-family="Inter, sans-serif" text-anchor="end">80</text>
+                <text x="36" y="76" fill="#9DACC4" font-size="11" font-family="Inter, sans-serif" text-anchor="end">60</text>
+                <text x="36" y="124" fill="#9DACC4" font-size="11" font-family="Inter, sans-serif" text-anchor="end">40</text>
+                <text x="36" y="172" fill="#9DACC4" font-size="11" font-family="Inter, sans-serif" text-anchor="end">20</text>
+
+                <!-- AI Forecast Dashed Curve -->
+                <path id="forecast-path" d="M 64 118 C 145 110, 195 86, 275 92 C 355 98, 415 62, 495 58 C 575 54, 635 42, 690 36" fill="none" stroke="#806BFF" stroke-width="2" stroke-dasharray="5 5"></path>
+
+                <!-- Actual Admissions Area & Line -->
+                <path id="actual-area" d="M 64 128 C 145 116, 195 94, 275 102 C 355 110, 415 70, 495 66 C 555 63, 585 52, 610 48 L 610 168 L 64 168 Z" fill="url(#tealAreaGrad)"></path>
+                <path id="actual-path" d="M 64 128 C 145 116, 195 94, 275 102 C 355 110, 415 70, 495 66 C 555 63, 585 52, 610 48" fill="none" stroke="#16D9CB" stroke-width="2.5" stroke-linecap="round"></path>
+
+                <!-- Data Nodes -->
+                <circle cx="64" cy="128" r="4" fill="#101827" stroke="#16D9CB" stroke-width="2"></circle>
+                <circle cx="170" cy="103" r="4" fill="#101827" stroke="#16D9CB" stroke-width="2"></circle>
+                <circle cx="275" cy="102" r="4" fill="#101827" stroke="#16D9CB" stroke-width="2"></circle>
+                <circle cx="385" cy="84" r="4" fill="#101827" stroke="#16D9CB" stroke-width="2"></circle>
+                <circle cx="495" cy="66" r="4" fill="#101827" stroke="#16D9CB" stroke-width="2"></circle>
+                <circle cx="610" cy="48" r="5" fill="#16D9CB" stroke="#101827" stroke-width="2"></circle>
+                <circle cx="690" cy="36" r="4" fill="#806BFF" stroke="#101827" stroke-width="2"></circle>
+
+                <!-- X-Axis Labels -->
+                <text x="64" y="196" fill="#9DACC4" font-size="11" font-family="Inter, sans-serif" text-anchor="middle">Mon</text>
+                <text x="170" y="196" fill="#9DACC4" font-size="11" font-family="Inter, sans-serif" text-anchor="middle">Tue</text>
+                <text x="275" y="196" fill="#9DACC4" font-size="11" font-family="Inter, sans-serif" text-anchor="middle">Wed</text>
+                <text x="385" y="196" fill="#9DACC4" font-size="11" font-family="Inter, sans-serif" text-anchor="middle">Thu</text>
+                <text x="495" y="196" fill="#9DACC4" font-size="11" font-family="Inter, sans-serif" text-anchor="middle">Fri</text>
+                <text x="610" y="196" fill="#EAF1FF" font-size="11" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">Today</text>
+                <text x="690" y="196" fill="#806BFF" font-size="11" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">Est.</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- AI Clinical Copilot Panel with Abstract Neural Network Visual -->
+          <article class="xl:col-span-4 bg-surface-container border border-secondary/40 rounded-lg overflow-hidden clinix-glow-violet flex flex-col justify-between">
+            <div class="relative h-32 w-full overflow-hidden border-b border-outline-variant">
+              <img src="images/image_3.png" alt="Abstract neural network visualization for AI Clinical Copilot" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/40 to-transparent"></div>
+              <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">neurology</span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">AI Clinical Copilot</h2>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full tabular-nums">98.4% Conf.</span>
+              </div>
+            </div>
+
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-secondary-container">ICU Surge Forecast</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">14:00 EST</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Projected 92% cardiac ICU occupancy. Pre-clear 3 step-down beds in Wing B.
+                  </p>
+                </div>
+
+                <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-warning">Early Sepsis Screen</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Ward 4C</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    2 patients show rising lactate trends; automated order set ready.
+                  </p>
+                </div>
+              </div>
+
+              <!-- COMPONENT: button-with-icon -->
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded bg-secondary text-on-secondary font-label hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Run AI Triage Synthesis</span>
+              </button>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- ROW 4: DEPARTMENT ACTIVITY + HOSPITAL BED OCCUPANCY VISUALIZATION -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Department Activity -->
+          <article class="xl:col-span-7 bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Department Activity</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Live clinical load and active staff allocation</p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">6 Active Wings</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Dept Row 1 -->
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Cardiology &amp; Cardiac ICU</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">68 patients · 18 clinicians · <strong class="text-warning">91%</strong></span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-warning" style="width: 91%;"></div>
+                </div>
+              </div>
+
+              <!-- Dept Row 2 -->
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Emergency &amp; Trauma</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">54 patients · 22 clinicians · <strong class="text-primary">84%</strong></span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 84%;"></div>
+                </div>
+              </div>
+
+              <!-- Dept Row 3 -->
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Neurology &amp; Stroke Unit</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">46 patients · 14 clinicians · <strong class="text-primary">78%</strong></span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 78%;"></div>
+                </div>
+              </div>
+
+              <!-- Dept Row 4 -->
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Oncology Inpatient</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">62 patients · 16 clinicians · <strong class="text-on-secondary-container">72%</strong></span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-secondary" style="width: 72%;"></div>
+                </div>
+              </div>
+
+              <!-- Dept Row 5 -->
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Orthopedics &amp; Rehab</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">48 patients · 11 clinicians · <strong class="text-primary">64%</strong></span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 64%;"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Hospital Bed Occupancy Visualization -->
+          <article class="xl:col-span-5 bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Hospital Bed Occupancy</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">318 occupied of 382 licensed beds</p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-primary-container text-on-primary-container px-2.5 py-1 rounded-full tabular-nums">64 Open</span>
+            </header>
+
+            <div class="flex flex-col sm:flex-row items-center justify-around gap-gutter-lg py-2">
+              <!-- SVG Donut Gauge -->
+              <div class="relative w-40 h-40 shrink-0 flex items-center justify-center">
+                <svg viewBox="0 0 140 140" class="w-full h-full -rotate-90" role="img" aria-label="83.2 percent hospital bed occupancy">
+                  <circle cx="70" cy="70" r="54" fill="none" stroke="#141C2B" stroke-width="14"></circle>
+                  <!-- General Ward (50% of ring) -->
+                  <circle cx="70" cy="70" r="54" fill="none" stroke="#16D9CB" stroke-width="14" stroke-dasharray="170 339.29" stroke-dashoffset="0" stroke-linecap="round"></circle>
+                  <!-- ICU (20% of ring) -->
+                  <circle cx="70" cy="70" r="54" fill="none" stroke="#FFAB55" stroke-width="14" stroke-dasharray="68 339.29" stroke-dashoffset="-176" stroke-linecap="round"></circle>
+                  <!-- Emergency / Obs (13% of ring) -->
+                  <circle cx="70" cy="70" r="54" fill="none" stroke="#806BFF" stroke-width="14" stroke-dasharray="44 339.29" stroke-dashoffset="-250" stroke-linecap="round"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">83.2%</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Occupied</span>
+                </div>
+              </div>
+
+              <!-- Legend Breakdown -->
+              <div class="flex flex-col gap-gutter-md w-full max-w-[200px]">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">General Wards</span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">214</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Intensive Care</span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-warning tabular-nums">62</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Emergency Bay</span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">42</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm pt-2 border-t border-outline-variant">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-surface-container-low border border-outline shrink-0" aria-hidden="true"></span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Available</span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">64</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- ROW 5: RECENT PATIENT ACTIVITY TABLE + PRIORITY CLINICAL ALERTS & UPCOMING APPOINTMENTS -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Recent Patient Activity Table -->
+          <article class="xl:col-span-7 bg-surface-container border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+            <header class="p-gutter-lg border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Recent Patient Activity</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Latest admissions, ICU transfers, and discharges</p>
+              </div>
+              <a href="#patients" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">View all</a>
+            </header>
+
+            <div class="w-full overflow-x-auto">
+              <!-- COMPONENT: table-standard -->
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-outline-variant bg-surface-container-low">
+                      <th scope="col" class="py-3 px-4 text-on-surface-variant font-label">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Patient</span>
+                      </th>
+                      <th scope="col" class="py-3 px-4 text-on-surface-variant font-label">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Department</span>
+                      </th>
+                      <th scope="col" class="py-3 px-4 text-on-surface-variant font-label">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Attending</span>
+                      </th>
+                      <th scope="col" class="py-3 px-4 text-on-surface-variant font-label">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Status</span>
+                      </th>
+                      <th scope="col" class="py-3 px-4 text-on-surface-variant font-label text-right">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Time</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant">
+                    <tr class="hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+                      <td class="py-3.5 px-4">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Elena Rostova</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">PT-48291 · ICU-04</span>
+                        </div>
+                      </td>
+                      <td class="py-3.5 px-4">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Cardiac ICU</span>
+                      </td>
+                      <td class="py-3.5 px-4">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Dr. A. Patel</span>
+                      </td>
+                      <td class="py-3.5 px-4">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm bg-error-container text-on-error-container px-2.5 py-1 rounded-full">Critical</span>
+                      </td>
+                      <td class="py-3.5 px-4 text-right">
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">08:04 AM</span>
+                      </td>
+                    </tr>
+
+                    <tr class="hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+                      <td class="py-3.5 px-4">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Marcus Vance</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">PT-48288 · W3A-12</span>
+                        </div>
+                      </td>
+                      <td class="py-3.5 px-4">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Neurology</span>
+                      </td>
+                      <td class="py-3.5 px-4">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Dr. S. Chen</span>
+                      </td>
+                      <td class="py-3.5 px-4">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm bg-warning-container text-on-warning-container px-2.5 py-1 rounded-full">Elevated</span>
+                      </td>
+                      <td class="py-3.5 px-4 text-right">
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">07:52 AM</span>
+                      </td>
+                    </tr>
+
+                    <tr class="hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+                      <td class="py-3.5 px-4">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Nadia Al-Mansoor</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">PT-48274 · ER-09</span>
+                        </div>
+                      </td>
+                      <td class="py-3.5 px-4">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Trauma Bay</span>
+                      </td>
+                      <td class="py-3.5 px-4">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Dr. K. Brooks</span>
+                      </td>
+                      <td class="py-3.5 px-4">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm bg-primary-container text-on-primary-container px-2.5 py-1 rounded-full">Stabilized</span>
+                      </td>
+                      <td class="py-3.5 px-4 text-right">
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">07:38 AM</span>
+                      </td>
+                    </tr>
+
+                    <tr class="hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+                      <td class="py-3.5 px-4">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">David Kowalski</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">PT-48190 · ORT-06</span>
+                        </div>
+                      </td>
+                      <td class="py-3.5 px-4">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Orthopedics</span>
+                      </td>
+                      <td class="py-3.5 px-4">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Dr. R. Gomez</span>
+                      </td>
+                      <td class="py-3.5 px-4">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm bg-success-container text-on-success-container px-2.5 py-1 rounded-full">Discharged</span>
+                      </td>
+                      <td class="py-3.5 px-4 text-right">
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">07:15 AM</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right Column: Priority Clinical Alerts + Upcoming Appointments -->
+          <div class="xl:col-span-5 flex flex-col gap-gutter-lg">
+
+            <!-- Priority Clinical Alerts -->
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-error text-headline-md" aria-hidden="true">error</span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Priority Clinical Alerts</h2>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-error-container text-on-error-container px-2.5 py-1 rounded-full tabular-nums">2 Critical</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="bg-surface-container-low border border-error/40 rounded-md p-gutter-md flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-1">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">SpO₂ &lt; 88% · Elena Rostova</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Cardiac ICU-04 · Telemetry triggered 3m ago</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-error-container text-on-error-container px-2 py-0.5 rounded-full shrink-0">Critical</span>
+                </div>
+
+                <div class="bg-surface-container-low border border-warning/40 rounded-md p-gutter-md flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-1">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Stat Lactate Pending &gt; 45m</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Ward 4C · Bed 14 · Sepsis protocol active</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-warning-container text-on-warning-container px-2 py-0.5 rounded-full shrink-0">Warning</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Upcoming Appointments -->
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">schedule</span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Upcoming Appointments</h2>
+                </div>
+                <a href="#appointments" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">Schedule</a>
+              </header>
+
+              <div class="flex flex-col divide-y divide-outline-variant">
+                <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">L. Takahashi — Echocardiogram</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dr. A. Patel · Cardiology Suite 2</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums shrink-0">08:30 AM</span>
+                </div>
+
+                <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">H. Okafor — Post-Op Neuro Review</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dr. S. Chen · Neuro Clinic B</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums shrink-0">09:15 AM</span>
+                </div>
+
+                <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">C. Morales — Oncology Infusion</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dr. M. Silva · Infusion Wing 1</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums shrink-0">10:00 AM</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const rangeButtons = document.querySelectorAll('.trend-range-btn');
+      const actualPath = document.getElementById('actual-path');
+      const actualArea = document.getElementById('actual-area');
+      const forecastPath = document.getElementById('forecast-path');
+
+      const datasets = {
+        '7d': {
+          actual: 'M 64 128 C 145 116, 195 94, 275 102 C 355 110, 415 70, 495 66 C 555 63, 585 52, 610 48',
+          area: 'M 64 128 C 145 116, 195 94, 275 102 C 355 110, 415 70, 495 66 C 555 63, 585 52, 610 48 L 610 168 L 64 168 Z',
+          forecast: 'M 64 118 C 145 110, 195 86, 275 92 C 355 98, 415 62, 495 58 C 575 54, 635 42, 690 36'
+        },
+        '30d': {
+          actual: 'M 64 140 C 145 130, 195 112, 275 88 C 355 72, 415 92, 495 76 C 555 68, 585 62, 610 54',
+          area: 'M 64 140 C 145 130, 195 112, 275 88 C 355 72, 415 92, 495 76 C 555 68, 585 62, 610 54 L 610 168 L 64 168 Z',
+          forecast: 'M 64 132 C 145 124, 195 104, 275 82 C 355 68, 415 84, 495 70 C 575 60, 635 50, 690 42'
+        },
+        '90d': {
+          actual: 'M 64 148 C 145 122, 195 118, 275 96 C 355 88, 415 76, 495 82 C 555 74, 585 66, 610 60',
+          area: 'M 64 148 C 145 122, 195 118, 275 96 C 355 88, 415 76, 495 82 C 555 74, 585 66, 610 60 L 610 168 L 64 168 Z',
+          forecast: 'M 64 142 C 145 118, 195 110, 275 90 C 355 82, 415 70, 495 74 C 575 64, 635 56, 690 46'
+        }
+      };
+
+      rangeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const range = btn.getAttribute('data-range');
+          const d = datasets[range];
+          if (!d) return;
+
+          rangeButtons.forEach(function (b) {
+            b.classList.remove('bg-primary-container', 'text-on-primary-container');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.remove('text-on-surface-variant');
+          btn.classList.add('bg-primary-container', 'text-on-primary-container');
+
+          actualPath.setAttribute('d', d.actual);
+          actualArea.setAttribute('d', d.area);
+          forecastPath.setAttribute('d', d.forecast);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
