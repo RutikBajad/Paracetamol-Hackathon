@@ -11,6 +11,7 @@ import AuditEvaluation from './pages/AuditEvaluation';
 import { lazy, Suspense } from 'react';
 
 const SmartHospital = lazy(() => import('./pages/SmartHospital'));
+const HumanAtlas = lazy(() => import('./features/human-atlas/HumanAtlasPage'));
 
 export default function App() {
   const pages = [
@@ -46,6 +47,14 @@ export default function App() {
           element={
             <Suspense fallback={<div className="smart-hospital-loading">Loading Smart Hospital…</div>}>
               <SmartHospital />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/human-atlas"
+          element={
+            <Suspense fallback={<div className="smart-hospital-loading">Loading Human Atlas…</div>}>
+              <HumanAtlas />
             </Suspense>
           }
         />

@@ -6,6 +6,8 @@ import Topbar from './Topbar';
 export default function AppShell() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  const isHumanAtlas = location.pathname === '/human-atlas';
+  const MainContent = isHumanAtlas ? 'div' : 'main';
 
   useEffect(() => {
     setMobileOpen(false);
@@ -16,11 +18,11 @@ export default function AppShell() {
       <Sidebar mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar onMenuClick={() => setMobileOpen(true)} />
-        <main className="min-h-0 flex-1 overflow-y-auto bg-surface">
-          <div className="mx-auto w-full max-w-[1600px] p-gutter-md md:p-page-margin">
+        <MainContent className={`min-h-0 flex-1 bg-surface ${isHumanAtlas ? 'overflow-hidden' : 'overflow-y-auto'}`}>
+          <div className={`mx-auto w-full ${isHumanAtlas ? 'h-full max-w-none p-0' : 'max-w-[1600px] p-gutter-md md:p-page-margin'}`}>
             <Outlet />
           </div>
-        </main>
+        </MainContent>
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import {
+  Accessibility,
   Activity,
   Building2,
   CalendarDays,
@@ -21,6 +22,7 @@ import { useLocation } from 'react-router-dom';
 const navigationItems = [
   { label: 'Hospital Overview', to: '/dashboard', icon: LayoutDashboard },
   { label: 'Patients', to: '/patients', icon: Users },
+  { label: 'Human Atlas', to: '/human-atlas', icon: Accessibility },
   { label: 'Doctors', to: '/doctors', icon: Stethoscope },
   { label: 'Appointments', to: '/appointments', icon: CalendarDays },
   { label: 'Departments', to: '/departments', icon: Building2 },
@@ -34,6 +36,7 @@ const navigationItems = [
 const dashboardNavigationItems = [
   { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
   { label: 'Patients', to: '/patients', icon: Users },
+  { label: 'Human Atlas', to: '/human-atlas', icon: Accessibility },
   { label: 'Doctors', to: '/doctors', icon: Stethoscope },
   { label: 'Hospitals', to: '/departments', icon: Building2 },
   { label: 'Smart Hospital', to: '/smart-hospital', icon: Map },

@@ -1,0 +1,37 @@
+.human-atlas-page,
+:root:has(.human-atlas-page) .detail-sheet,
+:root:has(.human-atlas-page) .about-sheet,
+:root:has(.human-atlas-page) .anatomy-search-results {
+  --scrollbar-track: #e9ecef;
+  --scrollbar-thumb: #aab4bd;
+  --scrollbar-thumb-hover: #263b48;
+  --color-background: #f3f4f4;
+  --color-foreground: #20242b;
+  --color-card: #ffffff;
+  --color-card-foreground: #20242b;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #20242b;
+  --color-primary: #263b48;
+  --color-primary-foreground: #f3f4f4;
+  --color-secondary: #e9ecef;
+  --color-secondary-foreground: #20242b;
+  --color-muted: #e9ecef;
+  --color-muted-foreground: #68727d;
+  --color-accent: #edf0f2;
+  --color-accent-foreground: #20242b;
+  --color-destructive: #a8574a;
+  --color-border: #18253618;
+  --color-input: #18253622;
+  --color-ring: #263b48;
+}
+
+.human-atlas-page {
+  height: 100%;
+  min-height: 340px;
+  overflow: hidden;
+}
+
+.human-atlas-page .studio {
+  height: 100%;
+  min-height: 340px;
+}
