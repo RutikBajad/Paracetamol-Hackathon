@@ -8,13 +8,14 @@ export default function AppShell() {
   const location = useLocation();
   const isHumanAtlas = location.pathname === '/human-atlas';
   const MainContent = isHumanAtlas ? 'div' : 'main';
+  const isDashboard = location.pathname === '/dashboard';
 
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname]);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-surface text-on-surface">
+    <div className={`app-shell flex h-screen overflow-hidden bg-surface text-on-surface${isDashboard ? ' spatial-shell' : ''}`}>
       <Sidebar mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar onMenuClick={() => setMobileOpen(true)} />

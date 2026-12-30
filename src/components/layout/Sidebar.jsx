@@ -13,38 +13,22 @@ import {
   Workflow,
   X,
   BrainCircuit,
-  FileText,
-  ChartNoAxesCombined,
   Map,
 } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 
 const navigationItems = [
-  { label: 'Hospital Overview', to: '/dashboard', icon: LayoutDashboard },
+  { label: 'Hospital Overview', dashboardLabel: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
   { label: 'Patients', to: '/patients', icon: Users },
   { label: 'Human Atlas', to: '/human-atlas', icon: Accessibility },
   { label: 'Doctors', to: '/doctors', icon: Stethoscope },
   { label: 'Appointments', to: '/appointments', icon: CalendarDays },
-  { label: 'Departments', to: '/departments', icon: Building2 },
+  { label: 'Departments', dashboardLabel: 'Hospitals', to: '/departments', icon: Building2 },
   { label: 'Smart Hospital', to: '/smart-hospital', icon: Map },
-  { label: 'AI Clinical Copilot', to: '/copilot', icon: BrainCircuit, accent: 'violet' },
-  { label: 'Clinical Timeline', to: '/timeline', icon: Workflow },
+  { label: 'AI Clinical Copilot', dashboardLabel: 'Predictions', to: '/copilot', icon: BrainCircuit, accent: 'violet' },
+  { label: 'Clinical Timeline', dashboardLabel: 'Clinical Documentation', to: '/timeline', icon: Workflow },
   { label: 'Clinical Alerts', to: '/alerts', icon: Siren },
-  { label: 'Audit & Evaluation', to: '/audit', icon: ClipboardCheck },
-];
-
-const dashboardNavigationItems = [
-  { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
-  { label: 'Patients', to: '/patients', icon: Users },
-  { label: 'Human Atlas', to: '/human-atlas', icon: Accessibility },
-  { label: 'Doctors', to: '/doctors', icon: Stethoscope },
-  { label: 'Hospitals', to: '/departments', icon: Building2 },
-  { label: 'Smart Hospital', to: '/smart-hospital', icon: Map },
-  { label: 'Appointments', to: '/appointments', icon: CalendarDays },
-  { label: 'Clinical Documentation', to: '/timeline', icon: FileText },
-  { label: 'Model Performance', to: '/audit', icon: ChartNoAxesCombined },
-  { label: 'Predictions', to: '/copilot', icon: BrainCircuit, accent: 'violet' },
-  { label: 'Clinical Alerts', to: '/alerts', icon: Siren },
+  { label: 'Audit & Evaluation', dashboardLabel: 'Model Performance', to: '/audit', icon: ClipboardCheck },
   { label: 'Settings', to: '/settings', icon: Settings },
 ];
 
@@ -69,7 +53,6 @@ function ClinixLogo() {
 export default function Sidebar({ mobileOpen = false, onClose }) {
   const { pathname } = useLocation();
   const isDashboard = pathname === '/dashboard';
-  const items = isDashboard ? dashboardNavigationItems : navigationItems;
   const linkClasses = ({ isActive }) =>
     `sidebar-link flex items-center justify-between gap-gutter-sm rounded px-3 py-2.5 transition-colors ${
       isActive
@@ -109,7 +92,7 @@ export default function Sidebar({ mobileOpen = false, onClose }) {
           </div>
 
           <nav className="flex flex-col gap-gutter-xs" aria-label="Primary clinical navigation">
-            {items.map(({ label, to, icon: Icon, accent }) => (
+            {navigationItems.map(({ label, dashboardLabel, to, icon: Icon, accent }) => (
               <NavLink key={to} to={to} className={linkClasses} onClick={onClose}>
                 {({ isActive }) => (
                   <>
@@ -126,7 +109,9 @@ export default function Sidebar({ mobileOpen = false, onClose }) {
                         }
                         aria-hidden="true"
                       />
-                      <span className="font-label text-label-lg">{label}</span>
+                      <span className="font-label text-label-lg">
+                        {isDashboard ? dashboardLabel ?? label : label}
+                      </span>
                     </span>
                     {accent === 'violet' ? (
                       <span className="h-2 w-2 shrink-0 rounded-full bg-secondary" aria-hidden="true" />
@@ -136,22 +121,6 @@ export default function Sidebar({ mobileOpen = false, onClose }) {
               </NavLink>
             ))}
 
-            {!isDashboard && <NavLink to="/settings" className={linkClasses} onClick={onClose}>
-              {({ isActive }) => (
-                <>
-                  <span className="flex items-center gap-gutter-md">
-                    <Settings
-                      size={15}
-                      strokeWidth={isActive ? 2.2 : 1.8}
-                      className={isActive ? 'text-primary' : 'text-on-surface-variant'}
-                      aria-hidden="true"
-                    />
-                    <span className="font-label text-label-lg">Settings</span>
-                  </span>
-                  {isActive && <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />}
-                </>
-              )}
-            </NavLink>}
           </nav>
         </div>
 

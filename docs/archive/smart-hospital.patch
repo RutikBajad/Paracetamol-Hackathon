@@ -1,0 +1,892 @@
+From def7a4c0d9140def117f44b92384fcf81900de22 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 30 Dec 2026 06:46:52 +0000
+Subject: [PATCH] Smart Hospital: 3D walk navigation, correct routing and floor
+ views, updated model
+
+---
+ 3d_navigation/clinixai-medical-center.glb     | Bin 19006580 -> 19006592 bytes
+ public/clinixai-walk.html                     | 348 ++++++++++++++++++
+ .../visualization/SmartHospital3D.jsx         | 306 ++++++---------
+ src/pages/SmartHospital.jsx                   |  67 +++-
+ 4 files changed, 522 insertions(+), 199 deletions(-)
+ create mode 100644 public/clinixai-walk.html
+
+diff --git a/3d_navigation/clinixai-medical-center.glb b/3d_navigation/clinixai-medical-center.glb
+index f81e93c9d45bb2e50f8fc6560b7042601ce810c7..8ebf4c232ef25329a2122614f6466bf7b2e78b9f 100644
+GIT binary patch
+delta 1448
+zcmY+?bx@OG9Ki7nF{TWLjR@i}K({%N3D{zHD|VuyV0R9Sft|Cva~87!ySo)k6ay8-
+z&hO9T4}9-F-+S)&ywBb9-n|(Xi^?2hQK@@Jw5sEvP$<lfT4idKdY@WpOL7X(1sH-&
+zy7K-8Q;@Z6s>;p!C`lRVqBj~$>;&rc|8}B7la+8lHaH?Xav&#iL51AN11G5A3>RqN
+zioD2&{3w8eD1^drLlL;6s68~<BV~(Qu+Gom=Wo&(JL$BM;r+E0JLrRTdS=#imDbxn
+zD#kNN>0#ogMni?5!2jNpDIZ~V9_~>xIxW@{#o&eF(83!fAp50I8b0tv8I*+%dKgd+
+zM)<)W<q-fADj*O+2u4LzLS<AzRa8TD)IbPoq84hS4(g&F>Z1V~q7fRS37VoAnxh3;
+zq7_=B4ca0U?a&?_&=H-`8C}p7-OwF9(9@n48<y_tt4UNSW>@3q;L+5`vX*&#mbrC6
+zqso=6ovViU_}UT_3S;IOTlFk!nP;B)H_trNb)k>d*&Y@fZH@~=FZ4zqgrhI|Ap();
+zj{z8nK^Tl77>Z#Sju9A%Q5cOe7>jWjj|ng%3KKC2lQ9KT5e*AsAorSv>6n3;n1$Jx
+zgSnW8`B;F3uwoGwV+odG8J1%OR$>)aV-40~9oAz5HewStV+*!o8@6KycEW~T*o{5d
+zi+zZL9s6+r2XP38aRf&Zj|3#*7>?rvPT~|!;|$K?9M0ncF5(g{;|i|g8m{98ZsHbh
+z;|}iP9`54-l8}stc!bAzf~R<f6g<ZZq~axB;WgeM4R7%d?~#rV_=pUA!e@NJSA4^F
+z{J>BA!f*VUW{y+Ng2X|RP2woYF3BOuDaj>KNpef_NSq{UiL=B-qLH{t@=Eea@=FRx
+h3Q7t|3QOE1MI`Q$q7n~@r=*y~OBrvDE3V9F{1=?V&949e
+
+delta 1234
+zcmY+?XK<8N0EOY*kN`_qN(c}j8$!fF{C3?9!UimW1+3VxMq)$}QNV^`Cs<C3(rjxN
+zyJEw_8!G{O?_CmOK~ZdIEV1E9h9B|HJTrIRdw$;Py4px<ZEYkvW7d?3S)ov9Zgxp{
+z?SkmaXm~|aPBIvo7?TOsM~X7}8zOm`)~0YpZbuB_W$DD|n#$&|Wmy-?wjAqf-K@Js
+ztcT@VPm5YF>ur6kujN@k%eVeEzy?}@4YI*D#0ncKn`7&i7o?IwDp58nNKOq(X3v~c
+zGPWY_6i;PRvDom2`E^C*;evFKOq8epw@C-_WFoV4UTk<xTYZrYwPG7)CANjNzinw-
+z+19p=jj&SN)&h%L!nU)drL4?G+V(ceMqAp-ZH$ez9c)M2$#%AJHr^)KF1D-fX1m)&
+zn`C>~p0=0mZTr~1Hre*G{p|od&<?UGcCZ~{huUFwxE)~?cBD<UN;}G`>}Z>2$JntA
+zZS~VPjwmf&6ACRG=MUjiJfYLQy*GC1jhX7gP18zSR)<1WoA)i_JKfv+=6y%+*jI_^
+z;y5uw94}^y6U2#PmY6N(h?B(0;uLYJI8DqIr;9VhJaMKtOPnpv5$B5Y#Q9>rs1^&v
+z1>!<+k+@h$)QDP9C+fu|;!?3tEE0>w60uZVCN39Oh%3caA|tLA*NAJyb>ez)gSb)L
+zB$kPr#Vz7iahteZ+#&81cZs{ja&eEiSKKG=7Y~RP;z99{cvw6lRtiLecvL(l9v4rD
+zC&g1@m1q>J#TxOnct$)co)gcD7sQL=CGoO&MZ79r6R(Rm#GB$R@wRwJyer-l?~4z_
+zhvFmgvG_!+6-}a9d@5SRXX115h4@me6JLq1#d`6L_*QHX--++V58_Ahlh`PJ7QcvA
+z@vHbv{4V|wZQ@Vym-t)!BmNbe>Ip9*Y+2UDvMtBDS~u%%5$j>O*3+Wa%X(WM>uY(|
+g&+@Im4X}Y$V1sP14Y5LtS&<F3;_xblg{vq32PuVbF8}}l
+
+diff --git a/public/clinixai-walk.html b/public/clinixai-walk.html
+new file mode 100644
+index 0000000..b7f8374
+--- /dev/null
++++ b/public/clinixai-walk.html
+@@ -0,0 +1,348 @@
++<!doctype html><html lang="en"><head><meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<title>ClinixAI Medical Center 3D model</title>
++<meta name="claude:search" content="Interactive 3D model of ClinixAI Medical Center, a multi-storey hospital. Orbit the exterior, isolate or explode floors, cut walls, walk inside, highlight departments and export a GLB file.">
++<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--b:#fff;--f:#10323d}
++@media(prefers-color-scheme:dark){:root{color-scheme:dark;--b:#14303b;--f:#e3f0f2}}
++html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:var(--b);color:var(--f);font:14px system-ui,sans-serif}
++div{display:flex;flex-wrap:wrap;gap:5px;padding:6px}button,select{font:inherit;padding:7px 10px;background:var(--b);color:var(--f);border:1px solid var(--f);border-radius:4px}
++[aria-pressed=true]{background:var(--f);color:var(--b)}canvas{flex:1;min-height:0;width:100%;touch-action:none}p{margin:4px 8px}[hidden]{display:none!important}#joy{position:absolute;left:10px;bottom:10px;width:104px;height:104px;border-radius:50%;background:#10323d66;border:2px solid #fff;touch-action:none}#joy i{position:absolute;left:30px;top:30px;width:44px;height:44px;border-radius:50%;background:#fff;pointer-events:none}#menu{display:none;margin:4px 6px;align-self:flex-start}body.walk #menu{display:block}body.walk:not(.open) .opt{display:none}</style></head><body>
++<button id="menu" aria-expanded="false">Menu</button><button id="stop" hidden style="margin:4px 6px;align-self:flex-start">Stop navigation</button><div id="fl" class="opt"></div><div class="opt"><button id="ex">Explode</button><button id="cut">Cut walls</button><button id="walk">Walk</button><select id="dp" aria-label="Department"></select><button id="glb" hidden>Export GLB</button></div>
++<div id="lift" hidden role="group" aria-label="Lift floor selection">Lift: <button onclick="go(0)" aria-label="Go to ground floor">G</button><button onclick="go(1)" aria-label="Go to floor 1">1</button><button onclick="go(2)" aria-label="Go to floor 2">2</button><button onclick="go(3)" aria-label="Go to floor 3">3</button><button onclick="go(4)" aria-label="Go to floor 4">4</button></div><div class="opt"><input id="to" list="dl" placeholder="Search destination" aria-label="Search destination"><datalist id="dl"></datalist><select id="dest" aria-label="Department"></select><select id="from" aria-label="Starting point"><option value="main">From main entrance</option><option value="here">From where I am</option></select><select id="mode" aria-label="Route type"><option value="lift">Step-free (lifts)</option><option value="stairs">Use stairs</option></select><button id="go">Start navigation</button><button id="navjson" hidden>Export graph JSON</button></div><input id="dname" type="hidden"><p id="next" aria-live="polite"></p><details id="ov" hidden><summary>Route overview</summary><ol id="list" style="max-height:20vh;overflow:auto"></ol></details><div id="mm" hidden style="position:relative;height:0;padding:0;z-index:2"><div style="position:absolute;right:6px;top:6px;display:block;padding:0;text-align:right"><canvas id="map" aria-label="Floor map, tap to resize" style="flex:none;border:2px solid #10323d;border-radius:6px;display:block"></canvas><button id="zi" aria-label="Zoom map in">+</button><button id="zo" aria-label="Zoom map out">−</button></div></div><canvas></canvas><div id="pad" hidden style="position:relative;height:0;padding:0"><div id="joy" role="application" aria-label="Movement joystick: push up to walk, sideways to turn"><i></i></div></div><p id="info">Drag to rotate, pinch to zoom, tap a room.</p>
++<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script><script>
++const C={P:'#cfe8f3',C:'#d6efd8',E:'#f7cfc9',R:'#e6d8f2',S:'#e4e4e4',V:'#ffe7a8'};
++// band rooms: [width,type,"rooms on outer wall/rooms on main corridor"]; mid: a,b,c,d,w1,w2,e1,e2
++const F=[
++['Ground','Public and emergency. Main entrance south, ambulance entrance north. Floor height 4.5 m.',
++[[30,'E','Resuscitation|Emergency bay 1|Emergency bay 2/Triage|Exam 1|Exam 2'],[9,'E','Ambulance lobby'],[36,'C','CT room|X-ray 1|X-ray 2|Ultrasound/Imaging reception|Control room|Reporting|Changing']],
++[[20,'C','Lab testing/Sample collection|Lab reception'],[34,'P','Main entrance lobby, reception and registration'],[21,'P','Pharmacy store/Pharmacy counter']],
++'E:Emergency observation|E:Emergency nurse station|S:Security and admin|P:Cafeteria|C:MRI (future)|S:Records|E:Decontamination|E:Emergency store|C:Imaging store|P:Imaging waiting'],
++['1 Medicine','General medicine. Wards along the north and south windows. 4.2 m.',
++[[25,'C','Ward A (4 beds)|Ward B (4 beds)/Toilets|Isolation bed'],[25,'C','Ward C (4 beds)|Ward D (4 beds)/Toilets|Treatment'],[25,'C','Ward E (4 beds)|Ward F (4 beds)/Toilets|Linen']],
++[[36,'C','Consult 1|Consult 2|Consult 3|Consult 4/Exam 1|Exam 2|Exam 3'],[20,'P','Outpatient waiting'],[19,'S','Doctors’ room 1|Doctors’ room 2/Office']],
++'C:Nursing station|P:Prayer and quiet room|C:Medication room|S:Clean utility|S:Pantry|S:Dirty utility|S:Staff room|S:Store'],
++['2 Specialist','Cardiology west, neurology east. 4.2 m.',
++[[38,'C','ECG|Echo|Stress test|Holter/Cardiac consult 1|Cardiac consult 2|Cardiac exam'],[37,'C','EEG|EMG|Sleep study|Neuro diagnostics/Neuro consult 1|Neuro consult 2|Neuro exam']],
++[[38,'C','Cardiac observation (6 beds)/Cardiac sister|Cardiac store'],[37,'C','Neuro observation (6 beds)/Neuro sister|Neuro store']],
++'C:Nursing station|P:Specialist waiting|C:Procedure room|P:Specialist reception|C:Cardiac rehab|S:Doctors’ room|C:Neuro rehab|S:Meeting room'],
++['3 Critical care','Restricted. Public reaches the family waiting room only. 4.2 m.',
++[[45,'R','ICU bed 1|ICU bed 2|ICU bed 3|ICU bed 4|ICU bed 5|ICU bed 6/ICU bed 7|ICU bed 8|ICU bed 9|ICU bed 10'],[30,'R','HDU bay 1|HDU bay 2|HDU bay 3/HDU nurse|HDU utility']],
++[[30,'R','Isolation 1|Isolation 2|Isolation 3/Anteroom 1|Anteroom 2|Anteroom 3'],[24,'P','Family waiting and counselling'],[21,'S','Male changing|Female changing/Staff lounge']],
++'R:ICU nursing control|R:Equipment storage|R:ICU medication|R:Blood gas lab|S:Clean utility|S:Dirty utility|S:Intensivist office|S:On-call room'],
++['4 Surgery','Sterile zone. Patients arrive by the north bed lifts. 4.2 m.',
++[[19,'R','Theatre 1/Scrub 1|Anaesthetic 1'],[19,'R','Theatre 2/Scrub 2|Anaesthetic 2'],[19,'R','Theatre 3/Scrub 3|Anaesthetic 3'],[18,'R','Theatre 4/Scrub 4|Anaesthetic 4']],
++[[40,'R','Recovery (10 bays)/Recovery nurse|Store'],[35,'R','Pre-op bays (8)/Pre-op reception|Changing']],
++'R:Sterilization (CSSD)|R:Sterile store|R:Theatre control|P:Relatives’ waiting|S:Surgeons’ lounge|S:Staff changing|S:Equipment room|S:Dirty utility and disposal'],
++['Roof','Plant level at about 21.3 m with 1.5 m parapet. Stairs and bed lifts reach the roof. Helipad omitted.',[],[],'']];
++function layout(i){const [name,note,N,S,M]=F[i];let R=[];
++const add=(n,t,x,y,w,h,door)=>R.push({n,t,x,y,w,h,door});
++if(i<5){
++for(const [band,top] of [[N,true],[S,false]]){let x=top?5:0;for(const [w,t,s] of band){const [a,b]=s.split('/'),A=a.split('|');
++if(!b)add(a,t,x,top?0:39,w,16,top?'b':'t');else{const B=b.split('|');
++A.forEach((n,k)=>add(n,t,x+k*w/A.length,top?0:47,w/A.length,8,top?'b':'t'));
++B.forEach((n,k)=>add(n,t,x+2+k*(w-2)/B.length,top?10:39,(w-2)/B.length,6,top?'t':'b'))}x+=w}}
++const P=[[19,19,13,8.5,'t'],[19,27.5,13,8.5,'b'],[48,19,13,8.5,'t'],[48,27.5,13,8.5,'b'],[0,19,16,8.5,'r'],[0,27.5,16,8.5,'r'],[64,19,16,8.5,'l'],[64,27.5,16,8.5,'l']];
++let m=M.split('|');if(i==0)m=[7,3,4,2,1,0,9,8].map(j=>m[j]);
++if(i==4)m=[1,5,2,3,0,7,6,4].map(j=>m[j]);
++m.forEach((s,k)=>{const [t,n]=s.split(':'),p=P[k];add(n,t,...p)});
++add('Stair A','V',0,0,5,16,'b');add('Stair B','V',75,39,5,16,'t');
++add('Bed lift L3','V',32,19,4,6,'t');add('Bed lift L4','V',36,19,4,6,'t');add('Stair C','V',40,19,8,6,'t');
++add('MEP and medical gas riser','S',32,25,16,3);
++add('Public lift L1','V',32,28,4,8,'b');add('Public lift L2','V',36,28,4,8,'b');add('Male washroom','P',40,28,2.5,8,'b');add('Female washroom','P',42.5,28,2.5,8,'b');add('Accessible WC','P',45,28,3,8,'b');
++}else{
++add('Chillers and air handling units','S',6,4,30,18);add('Solar panel array','C',44,4,32,22);add('Water tanks (domestic)','P',6,34,14,14);add('Fire water tank','P',22,34,10,14);add('Solar panel array 2','C',44,32,30,16);
++add('Stair A','V',0,0,5,16);add('Stair B','V',75,39,5,16);add('Bed lifts and lift overrun','V',32,19,8,6);add('Stair C','V',40,19,8,6);add('Public lift overrun','V',32,28,8,8);add('MEP riser and exhausts','S',32,25,16,3)}
++return R}
++
++const T=THREE,$=s=>document.querySelector(s),cv=$('canvas:not(#map)');
++const ren=new T.WebGLRenderer({canvas:cv,antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,1.5));
++const sc=new T.Scene();sc.background=new T.Color('#bcd9e8');
++sc.add(new T.HemisphereLight('#fff9f0','#80858c',.85));const sun=new T.DirectionalLight('#fff1dc',.35);sun.position.set(40,80,60);sc.add(sun);
++const cam=new T.PerspectiveCamera(50,1,.1,600);cam.position.set(75,65,95);const orb=new T.OrbitControls(cam,cv);orb.target.set(0,8,0);
++const box=new T.BoxGeometry(1,1,1),mats={};
++const mat=(c,o=1)=>mats[c+o]||(mats[c+o]=new T.MeshStandardMaterial({color:c,roughness:.8,transparent:o<1,opacity:o,name:'MAT_'+c.slice(1)+(o<1?'_glass':'')}));
++function B(g,c,x,y,z,w,h,d,o){const m=new T.Mesh(box,mat(c,o));m.position.set(x-40+w/2,y+h/2,z-27.5+d/2);m.scale.set(w,h,d);g.add(m);return m}
++const grp=(p,n)=>{let g=p.children.find(c=>c.name===n);if(!g){g=new T.Group();g.name=n;p.add(g)}return g};
++const fm={},FL={};
++function tex(c,n){const e=document.createElement('canvas');e.width=e.height=128;const k=e.getContext('2d');k.fillStyle=c;k.fillRect(0,0,128,128);for(let i=0;i<500;i++){k.fillStyle=i%2?'#ffffff33':'#00000018';k.fillRect((i*53)%128,(i*97+i*i)%128,2,2)}k.strokeStyle='#00000012';k.lineWidth=2;for(let a=0;a<128;a+=128/n)for(let b=0;b<128;b+=128/n)k.strokeRect(a,b,128/n,128/n);const t=new T.CanvasTexture(e);t.wrapS=t.wrapT=T.RepeatWrapping;return t}
++function sheet(g,key,c,n,x,z,w,h,y,down){const m=fm[key]||(fm[key]=new T.MeshStandardMaterial({map:tex(c,n),roughness:down?1:.8,emissive:down?'#555555':'#000000',name:'MAT_'+key}));const q=new T.PlaneGeometry(w,h),uv=q.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w/1.2,uv.getY(i)*h/1.2);const o=new T.Mesh(q,m);o.rotation.x=down?Math.PI/2:-Math.PI/2;o.position.set(x-40+w/2,y,z-27.5+h/2);g.add(o);return o}
++const HOLES=[[0,0,5,14.5],[75,40.5,5,14.5],[40,20.5,8,4.5]];
++function carve(x,z,w,h){let R=[[x,z,w,h]];for(const [a,b,c,d] of HOLES){const out=[];for(const [x,z,w,h] of R){const x1=Math.max(x,a),x2=Math.min(x+w,a+c),z1=Math.max(z,b),z2=Math.min(z+h,b+d);if(x1>=x2||z1>=z2){out.push([x,z,w,h]);continue}
++if(z1>z)out.push([x,z,w,z1-z]);if(z+h>z2)out.push([x,z2,w,z+h-z2]);if(x1>x)out.push([x,z1,x1-x,z2-z1]);if(x+w>x2)out.push([x2,z1,x+w-x2,z2-z1])}R=out}return R}
++function board(g,t,bg,x,y,z,w,ry){const c=document.createElement('canvas');c.width=512;c.height=96;const k=c.getContext('2d');k.fillStyle=bg;k.fillRect(0,0,512,96);k.fillStyle='#fff';k.font='bold 42px sans-serif';k.textAlign='center';k.fillText(t,256,62);const o=new T.Mesh(new T.PlaneGeometry(w,w*96/512),new T.MeshBasicMaterial({map:new T.CanvasTexture(c)}));o.position.set(x-40,y,z-27.5);o.rotation.y=ry;o.name='SIGN_'+t.replace(/\W+/g,'_');g.add(o)}
++const doors=[],ceil=[],orig=new WeakMap();
++const root=new T.Group();
++{const e=document.createElement('canvas');e.width=e.height=256;const k=e.getContext('2d');k.fillStyle='#d2a97b';k.fillRect(0,0,256,256);for(let i=0;i<260;i++){k.fillStyle=i%3?'#7a522f2e':'#e0b88a40';k.fillRect((i*71+i*i*3)%256,0,1+i%3,256)}k.fillStyle='#8a6440';for(let x=0;x<256;x+=64)k.fillRect(x,0,2,256);
++mats['#9c75521']=new T.MeshStandardMaterial({map:new T.CanvasTexture(e),roughness:.65,name:'MAT_wood'});mats['#aeb4b81']=new T.MeshStandardMaterial({color:'#aeb4b8',metalness:.55,roughness:.42,name:'MAT_brushed_metal'})}root.name='ClinixAI_Medical_Center';sc.add(root);
++const Y=[0,4.5,8.7,12.9,17.1,21.3],walls=[],floors=[];
++function dept(i,r){const n=r.n;if(i==5)return'DEPT_Utilities';if(r.t=='V')return'CORE_Circulation_F'+i;
++if(i==0)return /CT |X-ray|MRI|Ultra|Imaging|Control room|Reporting|Changing/.test(n)?'DEPT_Radiology':/Lab|Sample/.test(n)?'DEPT_Laboratory':/Pharmacy/.test(n)?'DEPT_Pharmacy':r.t=='E'?'DEPT_Emergency':'DEPT_PublicServices';
++if(i==1)return'DEPT_GeneralMedicine';if(i==2)return /Cardi|ECG|Echo|Stress|Holter/.test(n)?'DEPT_Cardiology':/Neuro|EEG|EMG|Sleep/.test(n)?'DEPT_Neurology':'DEPT_SpecialistShared';
++if(i==3)return /HDU/.test(n)?'DEPT_HDU':/Isolation|Anteroom/.test(n)?'DEPT_Isolation':'DEPT_ICU';return'DEPT_Surgery'}
++function wall(g,x,z,len,along,y,h,c,o){if(len<.05)return;const m=along?B(g,c,x,y,z,len,h,.16,o):B(g,c,x,y,z,.16,h,len,o);walls.push([m,y,h])}
++function addDoor(g,r,s,x,z,along,a,d,slide){const inn=(s=='t'||s=='l'?1:-1)*(/Stair|exit/i.test(r.n)?-1:1),two=d>=1.8||slide,w=two?d/2:d,door={s,g:[],t:0,force:0,slide,along,fl:r.fl,cx:(along?x+a+d/2:x+.08)-40,cz:(along?z+.08:z+a+d/2)-27.5,inn,id:r.id};
++for(const dir of two?[1,-1]:[1]){const p=new T.Group();p.name=`DOOR_${r.id}_${s}_${dir>0?'A':'B'}`;const h=a+(dir>0?0:d);p.position.set((along?x+h:x+.08)-40,0,(along?z+.08:z+h)-27.5);p.userData={...g.userData,door:r.id,doorType:slide?'sliding':'swing'};
++const part=(c,u,y,l,ht,th,o)=>{const m=new T.Mesh(box,mat(c,o));m.position.set(along?dir*u:0,y,along?0:dir*u);m.scale.set(along?l:th,ht,along?th:l);p.add(m)};
++const lf=/lift/i.test(r.n);part(lf?'#aeb4b8':slide?'#9fd0e0':'#9c7552',w/2,1.1,w-.03,2.2,.06,slide&&!lf?.45:1);part('#cfe9f2',w*.7,1.55,w*.22,.55,.08,.6);part('#d5d9dc',w-.15,1.05,.05,slide?.7:.14,.14);if(!slide)for(const y of[.3,1.1,1.9])part('#70787e',.02,y,.04,.16,.09);
++p.userData.d=door;g.add(p);door.g.push({p,dir,w,home:p.position.clone()})}doors.push(door)}
++function updateDoors(dt){for(const d of doors){const near=walk&&!ride&&d.fl==cur&&Math.hypot(cam.position.x-d.cx,cam.position.z-d.cz)<2.4;d.t+=((near||d.force?1:0)-d.t)*Math.min(1,dt*7);
++for(const l of d.g){if(d.slide){l.p.position.copy(l.home);l.p.position[d.along?'x':'z']-=l.dir*d.t*(l.w-.1)}else l.p.rotation.y=(d.along?-1:1)*l.dir*d.inn*d.t*Math.PI/2;l.p.scale.y=cut?.5:1}}}
++let stair=false,feet=0,ride=null,arrived=null,shown=-1;
++function ground(x,z){for(const [sx,sz,w,L,top] of[[0,0,5,16,1],[75,39,5,16,0],[40,19,8,6,0]]){if(x<sx||x>sx+w||z<sz||z>sz+L)continue;const d=top?sz+L-z:z-sz,near=a=>a.reduce((p,q)=>Math.abs(q-feet)<Math.abs(p-feet)?q:p);
++if(d<1.5)return near(Y.slice(0,5));const t=Math.min(1,(d-1.5)/(L-3)),lane=x-sx>=w/2;return near([0,1,2,3].map(f=>Y[f]+(Y[f+1]-Y[f])*(lane?1-t/2:t/2)))}return null}
++function go(to){const r=here();if(ride||!r||!/lift/i.test(r.n)||to==cur)return;const d=doors.find(o=>o.id==r.id&&o.fl==cur);
++if(Math.abs(cam.position.z-d.cz)<.8){$('#info').textContent='Step further into the lift, then choose a floor.';return}d.force=0;if(arrived)arrived.d.force=0;arrived=null;ride={to,from:cur,t:0,d,name:r.n,face:r.door=='b'?Math.PI:0}}
++function here(){const x=cam.position.x+40,z=cam.position.z+27.5;return rooms[cur].find(r=>x>r.x&&x<r.x+r.w&&z>r.y&&z<r.y+r.h)}
++function blocked(pos,v){const n=new T.Vector3(-v.z,0,v.x);ray.far=.55;for(const o of[-.25,0,.25]){for(const y of[1.15,.6]){ray.set(pos.clone().addScaledVector(n,o).setY(pos.y-y),v);if(ray.intersectObject(floors[cur],true).some(h=>!h.object.userData.noHit&&!/CEILING/.test(h.object.parent.name)))return true}}return false}
++const side_=(...a)=>side(...a);function side(g,r,s,H){if(s=='t'&&/Main entrance/.test(r.n)){for(const x of[r.x,r.x+r.w-6]){wall(g,x,r.y,6,true,0,H,'#e8e4da');const m=B(g,'#9c7552',x,0,r.y-.03,6,2.9,.03);walls.push([m,0,2.9])}walls.push([B(g,'#163a5c',r.x+6,3,r.y,r.w-12,H-3,.16),3,H-3]);return}const along=s=='t'||s=='b',len=along?r.w:r.h;
++const x=s=='r'?r.x+r.w-.16:r.x,z=s=='b'?r.y+r.h-.16:r.y;
++const ext=s=='t'&&r.y==0||s=='b'&&r.y+r.h==55||s=='l'&&r.x==0||s=='r'&&r.x+r.w==80;
++const P=(a,l,y,h,c,o)=>wall(g,along?x+a:x,along?z:z+a,l,along,y,h,c,o);
++const out=(a,l,y,h,c,dep)=>{const o=s=='t'||s=='l'?-dep:.16;const m=along?B(g,c,x+a,y,z+o,l,h,dep):B(g,c,x+o,y,z+a,dep,h,l);walls.push([m,y,h])};
++if(ext&&!/Main entrance|Ambulance lobby/.test(r.n)){out(0,len,H-.35,.65,'#7d868c',.14);out(0,len,.82,.1,'#eceae4',.2);out(0,len,2.45,.07,'#46525a',.06);for(let a=0;a<len-1;a+=len/Math.ceil(len/3))out(a,.1,.9,H-1.25,'#e8e4da',.45)}
++const main=ext&&/Main entrance|Ambulance lobby/.test(r.n),door=r.door==s;
++if(door||main){const d=main?5:/lift/i.test(r.n)?1.8:r.w>6?2:1.4,a=(len-d)/2;
++if(ext){P(0,a,0,H,'#d8d5cd');P(a+d,a,0,H,'#d8d5cd');P(a,d,3,H-3,'#d8d5cd');P(a,d,2.2,.8,'#7fc4d8',.35);addDoor(g,r,s,x,z,along,a,d,!/exit/.test(r.n))}
++else{P(0,a,0,H,'#e8e4da');P(a+d,a,0,H,'#e8e4da');P(a,d,2.2,H-2.2,'#e8e4da');for(const k of[a-.07,a+d])P(k,.07,0,2.27,'#56636b');P(a,d,2.2,.07,'#56636b');addDoor(g,r,s,x,z,along,a,d,r.t=='E'||/lift/i.test(r.n));
++const c=document.createElement('canvas');c.width=256;c.height=64;const k=c.getContext('2d');k.fillStyle=r.access=='restricted'?'#b91c1c':'#10323d';k.fillRect(0,0,256,64);k.fillStyle='#fff';k.textAlign='center';k.font='bold 24px sans-serif';k.fillText(r.id,128,26);k.font='19px sans-serif';k.fillText(r.n,128,52,248);
++const q=new T.Mesh(new T.PlaneGeometry(1.3,.325),new T.MeshBasicMaterial({map:new T.CanvasTexture(c)})),out=s=='t'||s=='l'?-1:1;q.name='SIGN_'+r.id;q.position.set((along?x+a+d/2:x+.08+out*.15)-40,2.5,(along?z+.08+out*.15:z+a+d/2)-27.5);q.rotation.y=along?(out>0?0:Math.PI):out*Math.PI/2;g.add(q)}
++if(!ext){for(const q of[0,a+d])if(a>.3){out(q,a,0,2.9,'#9c7552',.03);for(const y of[.95,2.1])out(q,a,y,.015,'#6e4c2e',.035);out(q,a,0,.1,'#aeb4b8',.05);if(a>1){out(q+a*.68,.22,0,2.9,['#4c6f8f','#2e8288','#7a5c9e','#b5683f','#4f7f52'][r.fl||0],.045);out(q,a,.9,.06,'#d5d9dc',.11)}}
++if(/lift/i.test(r.n)){for(const q of[a-.3,a+d])out(q,.3,0,2.9,'#aeb4b8',.13);out(a,d,2.2,.7,'#aeb4b8',.13);for(const u of[-.12,.04])out(a+d/2+u,.08,2.5,.08,'#ffffff',.15)}}}
++else if(ext){P(0,len,0,.9,'#d8d5cd');P(0,len,.9,2.2,'#7fc4d8',.35);P(0,len,3.1,H-3.1,'#d8d5cd');for(let a=0;a<=len-.2;a+=len/Math.ceil(len/3))P(a,.2,.9,2.2,'#5b6770');P(len-.2,.2,.9,2.2,'#5b6770')}
++else P(0,len,0,H,'#e8e4da')}
++const cyl=new T.CylinderGeometry(1,1,1,8),ring=new T.TorusGeometry(1,.035,4,20);
++function Cy(g,c,x,y,z,r,h){const m=new T.Mesh(cyl,mat(c));m.position.set(x-40,y+h/2,z-27.5);m.scale.set(r,h,r);g.add(m);return m}
++let zone=null;const clear=(x,z,w,d)=>!zone||x>zone[2]||x+w<zone[0]||z>zone[3]||z+d<zone[1];
++function chair(g,x,z,c,back=1){if(!clear(x,z,.52,.52))return;B(g,c,x,.42,z,.52,.1,.5);B(g,c,x,.52,back>0?z+.43:z,.52,.48,.08);for(const a of[.04,.44])B(g,'#aeb4b8',x+a,0,z+.08,.04,.42,.34)}
++function plant(g,x,z){Cy(g,'#d8d5cd',x,0,z,.32,.55);Cy(g,'#6b4a2f',x,.55,z,.04,.7);for(const [a,y,b,r] of[[0,1.1,0,.42],[.2,1.45,.1,.28],[-.18,1.4,-.12,.3]])Cy(g,'#3f7d52',x+a,y,z+b,r,.3)}
++function bed(g,x,z){if(!clear(x-.3,z-.1,1.85,2.25))return;B(g,'#aeb4b8',x,.4,z,1,.12,2.1);for(const a of[.05,.89])for(const b of[.1,1.94]){B(g,'#aeb4b8',x+a,.1,z+b,.06,.3,.06);Cy(g,'#30363b',x+a+.03,0,z+b+.03,.07,.1)}
++B(g,'#f7f7f4',x+.05,.52,z+.05,.9,.18,2);B(g,'#5f93a8',x+.03,.69,z+.75,.94,.05,1.25);B(g,'#ffffff',x+.2,.7,z+.12,.6,.11,.4);B(g,'#9c7552',x,.3,z-.06,1,.85,.06);B(g,'#9c7552',x,.3,z+2.1,1,.55,.05);
++for(const a of[-.03,1]){B(g,'#d5d9dc',x+a,.85,z+.5,.03,.04,.9);for(const b of[.5,1.37])B(g,'#d5d9dc',x+a,.52,z+b,.03,.36,.03)}
++B(g,'#9c7552',x+1.1,0,z,.4,.65,.4);Cy(g,'#aeb4b8',x-.2,0,z+.25,.018,1.75);B(g,'#cfe9f2',x-.27,1.5,z+.2,.14,.22,.07);B(g,'#222a30',x+1.14,.85,z+.05,.32,.24,.05);B(g,'#43d17a',x+1.17,.96,z+.1,.26,.02,.01)}
++function desk(g,x,z){if(!clear(x,z-.7,1.6,2.2))return;B(g,'#c69c70',x,.72,z,1.6,.06,.8);for(const a of[0,1.54])B(g,'#e8e4da',x+a,0,z+.05,.06,.72,.7);B(g,'#222a30',x+.55,.92,z+.2,.55,.34,.04);B(g,'#aeb4b8',x+.8,.78,z+.2,.06,.14,.06);B(g,'#30363b',x+.6,.78,z+.5,.45,.02,.16);chair(g,x+.55,z+1,'#2b4c6f');chair(g,x+.55,z-.7,'#2e8288',-1)}
++function lobby(g){B(g,'#5f7f95',27,.025,43,20,.01,8);
++for(const x of[20.17,53.8])for(let z=39.6;z<54;z+=1.5){walls.push([B(g,'#9c7552',x,0,z,.03,2.9,1.38),0,2.9]);if((z*2|0)%2)walls.push([B(g,'#4c6f8f',x-.005,0,z+1.38,.045,2.9,.12),0,2.9])}
++for(const [x,z] of[[43,45],[49,45],[43,50],[49,50]]){Cy(g,'#c69c70',x,0,z,.45,.45);for(const [a,b,w,d] of[[-1.3,-.35,.7,.7],[.6,-.35,.7,.7],[-.35,-1.3,.7,.7],[-.35,.6,.7,.7]]){B(g,x+z&1?'#2e8288':'#2b4c6f',x+a,.15,z+b,w,.32,d);B(g,x+z&1?'#2e8288':'#2b4c6f',x+(a<-1?a:a>0?a+.54:a),.47,z+(b<-1?b:b>0?b+.54:b),Math.abs(a)>.5?.16:w,.4,Math.abs(b)>.5?.16:d)}}
++for(const [x,z] of[[21,40],[53,40],[21,54],[53,54],[33,53.5],[41,53.5]])plant(g,x,z);
++for(const [x,z] of[[31,45],[37,43],[46,47.5]]){const m=new T.Mesh(ring,mat('#fffef2'));m.rotation.x=Math.PI/2;m.position.set(x-40,2.85,z-27.5);m.scale.set(1.3,1.3,1);g.add(m)}
++for(const x of[21.2,22]){Cy(g,'#d5d9dc',x,0,45,.25,1.1);Cy(g,'#7fc4d8',x,1.1,45,.18,.4)}B(g,'#163a5c',33,0,51.5,.6,1.5,.15);B(g,'#7fc4d8',33.05,.85,51.47,.5,.55,.03)}
++function furnish(g,r){const {x,y:z,w,h,n}=r;const back=r.door=='t'?z+h-.7:z+.2,mx=x+w/2,mz=z+h/2,D=r.door;zone=D=='t'?[mx-1.2,z,mx+1.2,z+2]:D=='b'?[mx-1.2,z+h-2,mx+1.2,z+h]:D=='l'?[x,mz-1.2,x+2,mz+1.2]:[x+w-2,mz-1.2,x+w,mz+1.2];
++const shelf=(packs)=>{for(let a=.3;a<w-1.2;a+=1.25){B(g,'#d5d9dc',x+a,0,back,1.15,1.9,.45);for(let y=.35;y<1.8;y+=.45)if(packs)for(let k=0;k<4;k++)B(g,['#2e8288','#e8e4da','#c9754a','#4c6f8f'][(k+(y*3|0))%4],x+a+.08+k*.27,y,back-.03,.2,.28,.51);else B(g,'#8b969c',x+a,y,back-.02,1.15,.03,.49)}};
++const bench=()=>{B(g,'#e8e4da',x+.3,0,back,w-.6,.86,.6);B(g,'#4c6f8f',x+.3,.86,back-.02,w-.6,.05,.64);for(let a=.8;a<w-1;a+=1.6){B(g,'#f7f7f4',x+a,.91,back+.1,.4,.35,.3);Cy(g,'#2e8288',x+a+.6,.91,back+.3,.08,.22)}};
++if(/Main entrance/.test(n))lobby(g);
++else if(/Cafeteria/.test(n)){B(g,'#9c7552',x+.3,0,z+.3,5,1.05,.7);B(g,'#f7f7f4',x+.25,1.05,z+.25,5.1,.06,.8);B(g,'#222a30',x+4.2,1.11,z+.4,.5,.4,.4);
++for(const a of[2.2,5.6,9.6])for(const b of[3,6]){Cy(g,'#c69c70',x+a,.72,z+b,.5,.05);Cy(g,'#aeb4b8',x+a,0,z+b,.06,.72);chair(g,x+a-1.05,z+b-.26,'#2e8288');chair(g,x+a+.55,z+b-.26,'#2e8288')}plant(g,x+w-.6,z+.7)}
++else if(/Prayer/.test(n)){for(let a=1;a<w-2;a+=1.1)for(const b of[2.2,4.4])B(g,'#2b4c6f',x+a,.05,z+b,.7,.02,1.3);B(g,'#c69c70',x+.3,0,z+h-.8,3,.45,.5);B(g,'#9c7552',x+w-1.3,0,back,1,1.6,.4);plant(g,x+w-.6,z+h-.7)}
++else if(/Ward|ICU bed|HDU bay|Isolation|observation|Recovery|Pre-op bays|Emergency bay|Resus|Exam/i.test(n)){const k=/Recovery/.test(n)?10:/Pre-op bays/.test(n)?8:/observation/i.test(n)?6:/Ward|Resus/.test(n)?4:1,c=Math.ceil(k/2);
++for(let j=0;j<k;j++){const col=j%c,row=j/c|0;bed(g,x+.6+col*(w-2.2)/Math.max(c-1,1),z+(row?h-2.6:.5))}}
++else if(/Theatre \d/.test(n)){bed(g,mx-.5,mz-1);Cy(g,'#aeb4b8',mx,2.4,mz,.04,.65);Cy(g,'#f7f7f4',mx,2.3,mz,.55,.14);Cy(g,'#fffef2',mx,2.27,mz,.4,.04);B(g,'#d5d9dc',mx+1.2,0,mz-.8,.6,1.1,.6);B(g,'#222a30',mx+1.25,1.3,mz-.6,.5,.34,.05);bench()}
++else if(/CT room|MRI/.test(n)){const m=new T.Mesh(new T.TorusGeometry(1,.42,8,20),mat('#eef0f0'));m.position.set(mx-40,1.35,mz-27.5);g.add(m);B(g,'#eef0f0',mx-.6,0,mz-.45,1.2,.4,.9);B(g,'#4c6f8f',mx-.3,.8,mz-.3,.6,.12,2.4);B(g,'#d5d9dc',mx-.2,0,mz+1,.4,.8,.7)}
++else if(/X-ray|Ultrasound|ECG|Echo|EEG|EMG|Sleep|Stress|Holter|Procedure|diagnostics/i.test(n)){bed(g,mx-.5,mz-1);B(g,'#eef0f0',mx+1,0,mz-.5,.55,1,.5);B(g,'#222a30',mx+1.02,1.05,mz-.3,.5,.34,.05)}
++else if(/Pharmacy/.test(n)){shelf(1);B(g,'#9c7552',x+1,0,mz,w-2,1.05,.6);B(g,'#f7f7f4',x+.95,1.05,mz-.05,w-1.9,.06,.7)}
++else if(/Lab|Blood|Steril|CSSD|Medication|Scrub|Anaesth/i.test(n))bench();
++else if(/store|Records|utility|Linen|Equipment/i.test(n))shelf(/store|Linen/i.test(n));
++else if(/washroom|WC|Toilets/i.test(n)){B(g,'#e8e4da',x+.25,.75,back,1,.15,.45);Cy(g,'#ffffff',x+.75,.9,back+.22,.2,.04);B(g,'#9fd0e0',x+.3,1.2,r.door=='t'?back+.45:z+.18,.9,.8,.02);Cy(g,'#ffffff',x+w-.55,0,back+.3,.22,.42);B(g,'#ffffff',x+w-.8,.42,back,.5,.4,.18)}
++else if(/waiting|Lounge|Family/i.test(n)){for(let a=1;a<w-1;a+=.65)for(let b=1.8;b<h-1.5;b+=2.4)chair(g,x+a,z+b,'#2e8288');plant(g,x+.6,back+.25)}
++else if(/station|control|reception/i.test(n)){B(g,'#9c7552',mx-1.6,0,mz,3.2,1.05,.6);B(g,'#f7f7f4',mx-1.65,1.05,mz-.05,3.3,.06,.7);for(const a of[-1,.4]){B(g,'#222a30',mx+a,1.1,mz+.15,.55,.34,.05);chair(g,mx+a,mz-.75,'#2b4c6f',-1)}}
++else if(!/riser/i.test(n)){desk(g,mx-.8,mz-.4);B(g,'#9c7552',x+.25,0,back,1.2,1.6,.45);plant(g,x+w-.55,back+.25)}}
++const depts=new Set(),rooms=[];
++for(let i=0;i<6;i++){const f=new T.Group();f.name='FLOOR_'+['G','1','2','3','4','ROOF'][i];f.position.y=Y[i];root.add(f);floors.push(f);
++const H=i<5?Y[i+1]-Y[i]-.3:1.5,shell=grp(f,'SHELL_F'+i);for(const q of i?carve(0,0,80,55):[[0,0,80,55]]){B(shell,i<5?'#b9bcbb':'#8d9598',q[0],-.3,q[1],q[2],.3,q[3]);if(i<5)sheet(shell,'corridor','#c2c2c0',1,...q,.008)}
++let no=0;for(const r of layout(i)){r.y=+r.y;r.fl=i;r.id=(i==5?'RF':i||'G')+'-'+String(++no).padStart(3,'0');(rooms[i]||(rooms[i]=[])).push(r);
++const open_=/washroom|WC|lift|Stair|waiting|Cafeteria|Prayer/i.test(r.n);
++r.access=i==5?'staff':open_?'public':i==3||i==4||/Resus|CT room|X-ray|MRI|Medication|Isolation/.test(r.n)?'restricted':/store|utility|staff|records|office|doctor|control|station|riser|reporting|changing|security|meeting|testing|sister|pantry|Linen|Decontam|ambulance/i.test(r.n)?'staff':'public';
++const d=dept(i,r);depts.add(d);const g=new T.Group();g.name=`ROOM_${r.id}_`+r.n.replace(/[^A-Za-z0-9]+/g,'_');
++g.userData={roomId:r.id,access:r.access,room:r.n,floor:f.name,department:d};grp(f,d).add(g);
++if(i<5){const c=FL[d]||'#c6c6c4';for(const q of i?carve(r.x,r.y,r.w,r.h):[[r.x,r.y,r.w,r.h]])sheet(g,'floor_'+c.slice(1),c,2,...q,.02)}else B(g,C[r.t],r.x,0,r.y,r.w,.05,r.h);
++if(i==5){if(r.t=='C')for(let a=1;a<r.w-3;a+=4)for(let b=1;b<r.h-2;b+=3.5)B(g,'#1c3b6e',r.x+a,.6,r.y+b,3.4,.15,2.2);else B(g,r.t=='P'?'#6fa8c9':'#a7adb0',r.x+1,0,r.y+1,r.w-2,r.t=='V'?3:2,r.h-2);continue}
++for(const s of 'tblr')side(g,r,s,H);
++if(/Stair/.test(r.n)){if(i<4){const H=Y[i+1]-Y[i],L=r.h,n=14,run=(L-3)/n,w=r.w/2,top=r.n=='Stair A';
++const Z=(d,len)=>top?r.y+L-d-len:r.y+d,free=m=>{m.userData.noHit=1;return m};
++for(let k=0;k<n;k++){free(B(g,'#9da3a6',r.x+.2,(k+1)*H/2/n-.18,Z(1.5+k*run,run),w-.25,.18,run));free(B(g,'#9da3a6',r.x+w+.05,H-k*H/2/n-.18,Z(1.5+k*run,run),w-.25,.18,run))}
++free(B(g,'#8b969c',r.x+.2,H/2-.18,Z(L-1.5,1.3),r.w-.4,.18,1.3));
++for(const [x,y0,y1] of[[r.x+w-.08,0,H/2],[r.x+w+.08,H,H/2]]){const len=Math.hypot(L-3,H/2),m=free(B(g,'#aeb4b8',x,0,0,.07,.07,len));m.position.set(x-40,(y0+y1)/2+1,(top?r.y+L/2:r.y+L/2)-27.5);m.rotation.x=(top?1:-1)*Math.atan((y1-y0)/(L-3))}}}
++else if(/lift/i.test(r.n)){const back=r.door=='b'?r.y+.18:r.y+r.h-.24;B(g,'#aeb4b8',r.x+.2,0,back,r.w-.4,2.5,.06);B(g,'#9c7552',r.x+.5,.3,back+(r.door=='b'?.06:-.03),r.w-1,1.9,.03);B(g,'#163a5c',r.x+.2,.9,back+(r.door=='b'?.1:-.08),r.w-.4,.07,.07)}
++else{const k=g.children.length;furnish(g,r);for(const m of g.children.slice(k))m.userData.inner=1}}
++if(i<5){const cg=grp(f,'CEILING_F'+i);ceil.push(cg);for(const q of i<4?carve(0,0,80,55):[[0,0,80,55]])sheet(cg,'ceiling','#f3f3ef',2,...q,3.05,1);
++if(!mats.perf){const e=document.createElement('canvas');e.width=e.height=128;const k=e.getContext('2d');k.fillStyle='#b9bbbd';k.fillRect(0,0,128,128);k.fillStyle='#fff';for(let a=0;a<12;a++)for(let b=0;b<12;b++){k.beginPath();k.arc(a*10.7+5,b*10.7+5,1.5+((a*7+b*5+a*b)%4)*.8,0,7);k.fill()}k.strokeStyle='#8d9093';k.strokeRect(0,0,128,128);const t=new T.CanvasTexture(e);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(50,1.5);mats.perf=new T.MeshBasicMaterial({map:t,name:'MAT_perforated_ceiling'})}
++if(i==0){const q=new T.PlaneGeometry(22,11),u=q.attributes.uv;for(let k=0;k<u.count;k++)u.setXY(k,u.getX(k)*14/50,u.getY(k)*7/1.5);const m=new T.Mesh(q,mats.perf);m.rotation.x=Math.PI/2;m.position.set(-3,3.02,19);cg.add(m)}
++for(const z of[17.5,37.5]){const m=new T.Mesh(new T.PlaneGeometry(76,2.2),mats.perf);m.rotation.x=Math.PI/2;m.position.set(0,3.01,z-27.5);cg.add(m)}
++{const words=(w,h,draw,x,y,pw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'));const o=new T.Mesh(new T.PlaneGeometry(pw,pw*h/w),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true}));o.position.set(x-40,y,36.07-27.5);o.name='LANDMARK_F'+i;shell.add(o)};
++if(i)words(256,256,k=>{k.textAlign='center';k.fillStyle=['','#2e8288','#7a5c9e','#b5683f','#4f7f52'][i];k.font='bold 170px sans-serif';k.fillText(i,128,165);k.font='bold 30px sans-serif';k.fillText(['','Medicine','Heart and brain','Critical care','Surgery'][i],128,222)},22,1.75,1.3);else words(256,256,k=>{k.font='bold 76px sans-serif';[['CLI','#12887f'],['NIX','#5b3b8c'],['AI','#12887f']].forEach(([t,c],n)=>{k.fillStyle=c;k.fillText(t,20,75+n*78)})},22,1.75,1.3);
++words(256,320,k=>{k.fillStyle='#1d2226';k.fillRect(0,0,256,320);k.fillStyle='#fff';k.font='bold 44px sans-serif';k.fillText(i?'Floor '+i:'Ground',18,54);k.font='22px sans-serif';[['Emergency','Radiology','Laboratory','Pharmacy','Reception'],['General medicine','Consultation','Wards'],['Cardiology','Neurology'],['ICU','HDU','Isolation'],['Surgery','Theatres','Recovery']][i].forEach((t,n)=>k.fillText(t,18,100+n*38))},29.5,1.55,.75)}
++for(let x=3;x<79;x+=5)for(const z of[4,12,23,32,43,51])B(cg,'#fffef2',x,3,z-.2,1.2,.04,.4).material=mats.lamp||(mats.lamp=new T.MeshBasicMaterial({color:'#fffef2',name:'MAT_light'}));
++for(const [x,z] of[[5.1,17.5],[44,19.2],[77.5,38.8]]){board(f,'EXIT  Stairs','#15803d',x,2.6,z,1.6,x<6?Math.PI/2:0)}
++for(const [x,z,e,w] of[[22,17.5,'Bed lifts, Stair C ↑','Stair A ↑'],[58,37.5,'Stair B ↑','Public lifts ↑']]){board(f,e,'#10323d',x-.02,2.65,z,2.4,-Math.PI/2);board(f,w,'#10323d',x+.02,2.65,z,2.4,Math.PI/2)}
++for(let x=2;x<79;x+=6)if(Math.abs(x-40)>9)for(const z of[16.1,38.85])B(shell,'#ffe9b0',x,2.3,z,.35,.18,.08)}
++if(i==0){const rc=grp(grp(f,'DEPT_PublicServices'),'FURN_Reception');rc.userData={room:'Reception desk',floor:'FLOOR_G',department:'DEPT_PublicServices'};
++B(rc,'#8a6a4a',23,0,48,7,1.05,.8);B(rc,'#f5f3ee',22.9,1.05,47.9,7.2,.08,1.05);B(rc,'#14808f',23,.35,47.95,7,.12,.05);for(const x of[24,26.2,28.4]){B(rc,'#222a30',x,1.13,48.4,.6,.4,.06);B(rc,'#2f7f8f',x+.05,.45,49.4,.5,.12,.5)}
++board(rc,'Reception and registration','#14808f',26.5,2.7,47.9,5,Math.PI);board(rc,'Reception and registration','#14808f',26.5,2.7,47.92,5,0)}
++if(i<5){for(const side_of of'tblr'){const flat=side_of=='t'||side_of=='b',edge=side_of=='t'?r=>r.y==0:side_of=='b'?r=>r.y+r.h==55:side_of=='l'?r=>r.x==0:r=>r.x+r.w==80;
++const used=rooms[i].filter(edge).map(r=>flat?[r.x,r.x+r.w]:[r.y,r.y+r.h]);if(i==0&&!flat)used.push([16,19],[36,39]);used.sort((a,b)=>a[0]-b[0]);let at=0;
++for(const [u,v] of[...used,[flat?80:55,99]]){if(u-at>.1)side(shell,flat?{x:at,y:side_of=='t'?0:54,w:u-at,h:1,n:'',door:'',fl:i}:{x:side_of=='l'?0:79,y:at,w:1,h:u-at,n:'',door:'',fl:i},side_of,H);at=Math.max(at,v)}}}
++else if(i==5)for(const [x,z,w,d] of[[0,0,80,.3],[0,54.7,80,.3],[0,0,.3,55],[79.7,0,.3,55]])B(shell,'#d8d5cd',x,0,z,w,1.5,d)}
++var site=grp(root,'SITE');B(site,'#7a9a6a',-20,-.6,-20,120,.25,95);B(site,'#565b60',-20,-.35,-14,120,.04,9);B(site,'#565b60',-20,-.35,62,120,.04,10);
++for(let x=60;x<=96;x+=3)B(site,'#ffffff',x,-.3,64,.15,.02,5);
++for(let x=-12;x<=28;x+=8){B(site,'#6b4a2f',x,-.35,66,.4,2,.4);B(site,'#3f7d45',x-1,1.6,65,2.4,2.4,2.4)}
++for(const [z,c,x,w] of[[55,'#10323d',34,20],[-5,'#b91c1c',34,11]]){B(site,c,x,3.6,z,w,.3,5);B(site,'#888888',x+.3,-.35,z?(z>0?59.5:-4.8):0,.3,4,.3);B(site,'#888888',x+w-.6,-.35,z>0?59.5:-4.8,.3,4,.3)}
++function sign(t,bg,z,y,w,back,x=0){const c=document.createElement('canvas');c.width=1024;c.height=128;const k=c.getContext('2d');k.fillStyle=bg;k.fillRect(0,0,1024,128);k.fillStyle='#fff';k.font='bold 72px sans-serif';k.textAlign='center';k.fillText(t,512,90);
++const m=new T.Mesh(new T.PlaneGeometry(w,w/8),new T.MeshBasicMaterial({map:new T.CanvasTexture(c)}));m.position.set(x,y,z);if(back)m.rotation.y=Math.PI;m.name='SIGN_'+t.replace(/\W+/g,'_');root.children[0].add(m)}
++for(const [z,x,w] of[[55,34,20],[-5,34,11]]){B(site,'#9fd0e0',x,3.95,z,w,.06,5).material=mat('#9fd0e0',.45);for(let a=0;a<=w;a+=w/4)B(site,'#d5dade',x+a-.05,3.9,z,.1,.12,5)}
++board(floors[5],'ClinixAI','#10323d',40,2.4,55.1,14,0);
++sign('ClinixAI Medical Center','#10323d',32.58,4.95,18,0,4);sign('EMERGENCY  AMBULANCE','#b91c1c',-32.58,4.7,11,1,-0.5);
++const PUB='DEPT_PublicServices';
++function mark(parent,id,type,x,z,extra){const o=new T.Object3D();o.name=`${id}_${type.replace(/\W+/g,'_')}`;o.position.set(x-40,0,z-27.5);o.userData={id,type,...extra};parent.add(o);return o}
++for(let i=0;i<5;i++){const f=floors[i],fid=i||'G',am=grp(f,'AMENITIES_F'+fid),nav=grp(f,'MARKERS_F'+fid),info={floor:f.name,access:'public'};let n=0;
++const add=(type,x,z)=>{const g=grp(am,`AMENITY_AM-${fid}-${String(++n).padStart(2,'0')}_${type.replace(/\W+/g,'_')}`);g.userData={id:`AM-${fid}-${String(n).padStart(2,'0')}`,room:type,department:PUB,x,z,...info};return g};
++const label=(g,t,x,y,z,ry)=>board(g,t,'#14808f',x,y,z,1.8,ry);
++let g=add('Drinking water',48.5,36.4);B(g,'#d5d9dc',48.2,0,36.02,.6,1.1,.33);B(g,'#7fc4d8',48.3,1.1,36.05,.4,.25,.25);label(g,'Drinking water',48.5,1.8,36.2,0);
++for(const [k,x,z] of[['NW',17.5,17.5],['NE',62.5,17.5],['SW',17.5,37.5],['SE',62.5,37.5]])mark(nav,`JN-${fid}-${k}`,'Corridor junction',x,z,info);
++if(i)continue;
++g=add('Information desk',31,44);B(g,'#9c7552',30,0,43.7,2,1.05,.6);B(g,'#f7f7f4',29.95,1.05,43.65,2.1,.06,.7);label(g,'Information',31,2.4,44,0);
++g=add('Billing counter',48.5,52.6);B(g,'#9c7552',46,0,53,5,1.05,.6);B(g,'#f7f7f4',45.95,1.05,52.95,5.1,.06,.7);for(const x of[46.8,49.4])B(g,'#222a30',x,1.11,53.3,.55,.35,.05);label(g,'Billing',48.5,2.4,53,Math.PI);
++g=add('ATM',52.4,42);B(g,'#163a5c',53,0,41.6,.75,1.7,.8);B(g,'#7fc4d8',52.97,1,41.75,.03,.35,.45);label(g,'ATM',52.9,2.2,42,-Math.PI/2);
++g=add('Wheelchair station',31,52.8);for(const x of[29.2,30.4,31.6]){B(g,'#2b4c6f',x,.48,53.6,.55,.06,.5);B(g,'#2b4c6f',x,.54,54.05,.55,.45,.05);for(const a of[-.08,.57]){const m=new T.Mesh(ring,mat('#30363b'));m.position.set(x+a-40,.3,53.85-27.5);m.rotation.y=Math.PI/2;m.scale.set(.3,.3,1);g.add(m)}}label(g,'Wheelchairs',30.7,2.2,54.8,Math.PI);
++const ent=(id,type,x,z)=>mark(nav,id,type,x,z,info);ent('EN-01','Main entrance',37,55);ent('EN-02','Ambulance entrance',39.5,0);
++let e=0;for(const [x,side] of[[0,'l'],[79.84,'r']])for(const z of[16,36]){const id='EX-0'+(++e),r={x,y:z,w:.16,h:3,n:'Emergency exit',door:side,fl:0,id,t:'C',access:'public'},g=grp(am,'EXIT_'+id);g.userData={id,room:'Emergency exit',department:PUB,...info};
++side_(g,r,side,4.2);board(g,'EXIT','#15803d',x?79.7:.3,2.7,z+1.5,1.2,x?-Math.PI/2:Math.PI/2);ent(id,'Emergency exit',x,z+1.5)}
++const ramp=(x,z,w,d,axis,sign)=>{const len=axis=='z'?d:w,m=B(site,'#b9bcbb',x,-.24,z,w,.1,d);m.rotation[axis=='z'?'x':'z']=sign*Math.atan(.35/len);m.userData.noHit=1;m.name='RAMP'};
++ramp(34,55,6,4.2,'z',1);ramp(36.5,-4.2,6,4.2,'z',-1);for(const z of[16,36]){ramp(-4.2,z,4.2,3,'x',1);ramp(80,z,4.2,3,'x',-1)}}
++function bake(g){for(const c of[...g.children])if(c.isGroup)bake(c);const sets={};for(const m of g.children)if(m.isMesh){const k=m.material.uuid+(m.userData.hi|0)+(m.userData.noHit|0)+''+(m.userData.inner|0);(sets[k]||(sets[k]=[])).push(m)}
++Object.values(sets).forEach((a,n)=>{if(a.length<2)return;const q=a.map(m=>{m.updateMatrix();const x=m.geometry.clone().applyMatrix4(m.matrix);if(!m.material.map)x.deleteAttribute('uv');return x}),o=new T.Mesh(T.BufferGeometryUtils.mergeBufferGeometries(q),a[0].material);o.name=`${g.name}_MESH_${n}`;o.userData={...a[0].userData};g.remove(...a);g.add(o)})}
++for(const [m,y,h] of walls){if(y>=1.2)m.userData.hi=1;else if(y+h>1.2){const u=m.clone();u.userData={hi:1};u.scale.y=y+h-1.2;u.position.y=(1.2+y+h)/2;m.scale.y=1.2-y;m.position.y=(y+1.2)/2;m.parent.add(u)}}
++bake(root);
++let cur=-1,ex=false,cut=false,walk=false,dp='',yaw=0;const held={};
++function apply(){floors.forEach((f,i)=>{f.visible=cur<0||(i==cur||walk&&stair&&Math.abs(i-cur)==1);f.position.y=Y[i]+(ex?i*9:0)});
++const shut=cur<0&&!ex&&!cut&&!walk;for(const d of doors)if(!d.slide)for(const l of d.g)l.p.visible=!shut;root.traverse(o=>{if(/^SIGN_(G|\d)-/.test(o.name))o.visible=!shut});
++ceil.forEach(c=>c.visible=walk);
++root.traverse(o=>{if(!o.isMesh)return;const d=o.parent.userData.department;o.visible=!(cut&&o.userData.hi||shut&&o.userData.inner);if(!orig.has(o))orig.set(o,o.material);o.material=dp&&d!==dp?mat('#aab4b8',.12):orig.get(o)});
++[...$('#fl').children].forEach((b,k)=>b.setAttribute('aria-pressed',k-1==cur));$('#ex').setAttribute('aria-pressed',ex);$('#cut').setAttribute('aria-pressed',cut);$('#walk').setAttribute('aria-pressed',walk)}
++['All','G','1','2','3','4','Roof'].forEach((n,k)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{cur=k-1;if(walk)enter();apply()};$('#fl').append(b)});
++$('#ex').onclick=()=>{ex=!ex;if(walk)stop();apply()};$('#cut').onclick=()=>{cut=!cut;apply()};
++for(const d of['All departments',...[...depts].sort()]){const o=document.createElement('option');o.textContent=d;$('#dp').append(o)}
++$('#dp').onchange=e=>{dp=e.target.selectedIndex?e.target.value:'';apply()};
++function enter(){walk=true;ex=cut=false;cur=Math.min(Math.max(cur,0),4);feet=Y[cur];ride=null;orb.enabled=false;yaw=Math.PI/2;cam.position.set(-20,Y[cur]+1.6,10);$('#pad').hidden=false}
++function stop(){walk=false;orb.enabled=true;cam.position.set(75,65,95);cam.lookAt(orb.target);$('#pad').hidden=true}
++$('#walk').onclick=()=>{walk?stop():enter();apply()};
++const key={ArrowUp:'f',ArrowDown:'b',ArrowLeft:'l',ArrowRight:'r',w:'f',s:'b',a:'l',d:'r'};
++onkeydown=e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(walk&&'01234'.includes(e.key))go(+e.key);if(walk&&key[e.key]){held[key[e.key]]=1;e.preventDefault()}};onkeyup=e=>held[key[e.key]]=0;
++document.querySelectorAll('[data-m]').forEach(b=>{b.onpointerdown=()=>held[b.dataset.m]=1;b.onpointerup=b.onpointerleave=b.onpointercancel=()=>held[b.dataset.m]=0});
++const ray=new T.Raycaster();let down;
++cv.onpointerdown=e=>down=[e.clientX,e.clientY,e.clientX];
++cv.onpointermove=e=>{if(walk&&down&&e.buttons){yaw+=(e.clientX-down[2])*.006;down[2]=e.clientX}};
++cv.onpointerup=e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const b=cv.getBoundingClientRect();
++ray.far=Infinity;ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:1-(e.clientY-b.top)/b.height*2},cam);
++const dh=ray.intersectObjects(floors.filter(f=>f.visible),true).find(h=>h.object.visible&&h.object.parent.userData.d);if(dh){const d=dh.object.parent.userData.d;d.force=d.force?0:1}
++const h=ray.intersectObjects(floors.filter(f=>f.visible),true).find(h=>h.object.parent.userData.room);if(h){const u=h.object.parent.userData;$('#info').textContent=`${u.room} | ${u.department} | ${u.floor}${u.access?' | '+u.access:''}`}};
++function tick(dt){if(!walk){$('#lift').hidden=true;return}
++if(ride){const {d,to,from}=ride;if(d.t<.04){ride.t+=dt;$('#info').textContent=`Lift going ${to>from?'up':'down'} to ${to?'floor '+to:'ground floor'}…`;
++if(ride.t>1+Math.abs(to-from)*.8){cur=to;feet=Y[to];cam.position.y=feet+1.6;yaw=ride.face;const nd=doors.find(o=>o.fl==to&&Math.abs(o.cx-d.cx)<.1&&Math.abs(o.cz-d.cz)<.1);nd.force=1;arrived={d:nd,name:ride.name};ride=null;apply()}}}
++else{yaw+=((held.r||0)-(held.l||0))*dt*1.8;const m=(held.f||0)-(held.b||0),v=new T.Vector3(Math.sin(yaw),0,-Math.cos(yaw)).multiplyScalar(m||1);
++if(m&&!blocked(cam.position,v.clone().normalize())){const p=cam.position.clone().addScaledVector(v,dt*3),h=ground(p.x+40,p.z+27.5),y=h===null?Y[cur]:h;
++if(Math.abs(y-feet)<.45){cam.position.copy(p);feet=y;const f=Y.findIndex(q=>Math.abs(q-feet)<.25);if(f>=0&&f<5&&f!=cur){cur=f;apply()}}}
++cam.position.y=feet+1.6;const on=ground(cam.position.x+40,cam.position.z+27.5)!==null;if(on!=stair){stair=on;apply()}}
++cam.lookAt(cam.position.clone().add(new T.Vector3(Math.sin(yaw),path?-.22:0,-Math.cos(yaw))));
++const at=here();if(arrived&&at&&at.n!=arrived.name||arrived&&!at){arrived.d.force=0;arrived=null}
++const inLift=at&&/lift/i.test(at.n);$('#lift').hidden=!inLift||!!ride;
++if(!ride){const txt=`${cur?'Floor '+cur:'Ground floor'} | ${at?at.id+' '+at.n+' ('+at.access+')':'Corridor'}`;if($('#info').textContent!=txt&&!$('#info').textContent.startsWith('Step further'))$('#info').textContent=txt}}
++let last=0;ren.setAnimationLoop(t=>{const dt=Math.min((t-last)/1000,.05);last=t;
++const w=cv.clientWidth,h=cv.clientHeight;if(cv.width!=Math.floor(w*ren.getPixelRatio())||cv.height!=Math.floor(h*ren.getPixelRatio())){ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
++tick(dt);if(!walk)orb.update();navFrame();updateDoors(dt);ren.render(sc,cam)});
++apply();
++if(window.claude&&claude.use)claude.use('downloads').then(dl=>{if(!dl)return;const b=$('#glb');b.hidden=false;const j=$('#navjson');j.hidden=false;j.onclick=()=>dl.save({filename:'clinixai-navigation.json',data:new Blob([JSON.stringify(graphJSON(),null,1)])}).catch(()=>{$('#next').textContent='The graph file was not saved.'});b.onclick=()=>{
++const keep=[cur,ex,cut,dp];if(walk)stop();cur=-1;ex=cut=false;dp='';apply();$('#info').textContent='Preparing GLB…';
++for(const d of doors){d.force=0;d.t=0;for(const l of d.g){delete l.p.userData.d;l.p.position.copy(l.home);l.p.rotation.y=0;l.p.scale.y=1}}
++new T.GLTFExporter().parse(root,async d=>{for(const o of doors)for(const l of o.g)l.p.userData.d=o;[cur,ex,cut,dp]=keep;apply();try{await dl.save({filename:'clinixai-medical-center.glb',data:new Blob([d])});$('#info').textContent='GLB saved.'}catch(e){$('#info').textContent='The GLB was not saved. Tap Export GLB to try again.'}},{binary:true,onlyVisible:false})}});
++
++const N=[],Ek=new Map(),dests=[],route=new T.Group();sc.add(route);let path=null,steps=[],goal=null;
++const node=(f,x,z,type)=>{let n=N.find(n=>n.f==f&&Math.abs(n.x-x)<.05&&Math.abs(n.z-z)<.05);if(!n){n={id:`N-F${f}-X${Math.round(x*100)}-Z${Math.round(z*100)}`,f,x,z,type:type||'corridor',e:[]};N.push(n)}else if(type)n.type=type;return n};
++function link(a,b,kind='walk',via,cost,label){if(a==b)return;const k=a.id+'|'+b.id;if(Ek.has(k))return;const d=Math.hypot(a.x-b.x,a.z-b.z),e={a,b,kind,via,label,d};Ek.set(k,e);a.e.push({to:b,e,cost:cost??d});b.e.push({to:a,e,cost:cost??d,rev:1})}
++for(let f=0;f<5;f++){const lines={},on=(key,n)=>{(lines[key]||(lines[key]=new Set())).add(n);return n};
++for(const x of[17.5,62.5])for(const z of[17.5,37.2]){const n=on('h'+z,node(f,x,z,'junction'));on('v'+x,n)}
++for(const [band,z,mz] of[[F[f][2],9,17.5],[F[f][3],46,37.2]]){let x=z<20?5:0;for(const [w,,s] of band){if(s.includes('/'))on('h'+mz,on('p'+x,node(f,x+1,mz))),on('p'+x,on('s'+z+'_'+x,node(f,x+1,z)));x+=w}}
++for(const r of rooms[f]){const d=doors.find(d=>d.fl==f&&d.id==r.id&&d.s==r.door);if(!d)continue;const cx=d.cx+40,cz=d.cz+27.5,s=r.door,ix=s=='l'?1:s=='r'?-1:0,iz=s=='t'?1:s=='b'?-1:0;
++if(/lift/i.test(r.n)){const out=node(f,cx,s=='b'?37.2:17.5);on('h'+out.z,out);r.node=node(f,r.x+r.w/2,r.y+r.h/2,'elevator');r.node.name=r.n;link(out,r.node);continue}
++if(/Stair/.test(r.n)){const near=r.n=='Stair A'?15:r.n=='Stair B'?40:19.8,out=node(f,cx,s=='b'?17.5:s=='t'&&r.n=='Stair B'?37.2:17.5);on('h'+out.z,out);r.node=node(f,r.x+r.w/2,near,'staircase');r.node.name=r.n;link(out,r.node);continue}
++if(/Main entrance/.test(r.n))continue;
++const ox=cx-ix*.8,oz=cz-iz*.8,door=node(f,cx+ix*.9,cz+iz*.9,'room_entrance');door.name=r.n;r.node=door;let out;
++if(ix){out=node(f,ix<0?17.5:62.5,cz);on('v'+out.x,out)}else if(oz>15&&oz<20||oz>35&&oz<40){out=node(f,cx,oz<27?17.5:37.2);on('h'+out.z,out)}
++else{const z=oz<27?9:46,k=Object.keys(lines).filter(k=>k.startsWith('s'+z+'_')&&+k.split('_')[1]<=cx).sort((a,b)=>b.split('_')[1]-a.split('_')[1])[0];out=node(f,cx,z);on(k,out)}link(out,door)}
++if(f==0){const spine=z=>on('spine',node(0,37,z));on('h37.2',spine(37.2));
++const am=(name,x,z,via)=>{const n=node(0,x,z,'destination');n.name=name;if(via){link(spine(via[1]),node(0,via[0],via[1]));link(node(0,via[0],via[1]),n)}else link(spine(z),n);return n};
++for(const [name,x,z,via] of[['Reception',26.5,46.9],['Information desk',31,42.6],['Billing counter',48.5,52.2,[40,52.2]],['ATM',51.8,42],['Wheelchair station',31,52.8],['Main entrance',37,54]])dests.push({name,node:am(name,x,z,via)})}
++const w=on('h37.2',node(f,48.5,37.2,'destination'));dests.push({name:`Drinking water, ${f?'floor '+f:'ground floor'}`,node:w});
++for(const [k,set] of Object.entries(lines)){const a=[...set].sort((p,q)=>p.x-q.x||p.z-q.z);for(let i=1;i<a.length;i++)link(a[i-1],a[i])}}
++for(let f=0;f<4;f++)for(const r of rooms[f]){const up=rooms[f+1].find(o=>o.n==r.n);if(!up||!r.node)continue;
++if(/Public lift|Bed lift/.test(r.n))link(r.node,up.node,'lift',null,14,r.n);
++else if(/Stair/.test(r.n)){const [l,rt,near,far]=r.n=='Stair A'?[1.5,3.5,15,.8]:r.n=='Stair B'?[76.5,78.5,40,54.2]:[42.4,45.6,19.8,24.2];link(r.node,up.node,'stairs',[[(l+rt)/2,near],[l,near],[l,far],[rt,far],[rt,near],[(l+rt)/2,near]],r.n=='Stair C'?22:34,r.n)}}
++// visitor destinations: public rooms only, plus department shortcuts
++const roomDest=(label,f,re)=>{const r=rooms[f].find(r=>re.test(r.n)&&r.access=='public'&&r.node);if(r)dests.push({name:label,node:r.node})};
++[['Emergency',0,/^Triage/],['Radiology',0,/Imaging reception/],['Laboratory',0,/Sample collection/],['Pharmacy',0,/Pharmacy counter/],['Consultation rooms',1,/^Consult 1/],['Patient wards',1,/^Ward A/],['Cardiology',2,/Cardiac consult 1/],['Neurology',2,/Neuro consult 1/],['ICU (family waiting)',3,/Family waiting/],['Surgery (relatives’ waiting)',4,/Relatives/]].forEach(a=>roomDest(...a));
++for(const list of rooms.slice(0,5))for(const r of list)if(r.node&&r.access=='public'&&!/lift|Stair/i.test(r.n))dests.push({name:`${r.n} (${r.id})`,node:r.node});
++function solve(a,b,mode){const D=new Map([[a,0]]),P=new Map(),Q=new Set([a]);while(Q.size){let u;for(const n of Q)if(!u||D.get(n)<D.get(u))u=n;Q.delete(u);if(u==b)break;
++for(const l of u.e){if(mode=='lift'&&l.e.kind=='stairs'||mode=='stairs'&&l.e.kind=='lift'||/Bed lift/.test(l.e.label))continue;const c=D.get(u)+l.cost;if(c<(D.get(l.to)??1e9)){D.set(l.to,c);P.set(l.to,{u,l});Q.add(l.to)}}}
++if(!P.has(b))return null;const out=[];for(let n=b;n!=a;){const {u,l}=P.get(n);out.unshift({from:u,to:n,e:l.e,rev:l.rev});n=u}return out}
++const fname=f=>f?'floor '+f:'the ground floor';
++function landmark(f,x,z){let best,bd=6;for(const r of rooms[f]){const m=/lift/i.test(r.n)?'the lifts':/Stair/.test(r.n)?r.n:/washroom|WC/.test(r.n)?'the washrooms':/Cafeteria/.test(r.n)?'the cafeteria':/Pharmacy counter/.test(r.n)?'the pharmacy':/Nursing station|Nurse station/i.test(r.n)?'the nursing station':/Main entrance/.test(r.n)?null:null;if(!m)continue;const d=Math.hypot(Math.max(r.x-x,0,x-r.x-r.w),Math.max(r.y-z,0,z-r.y-r.h));if(d<bd){bd=d;best=m}}return best}
++function describe(legs,name){const S=[];let runs=[];const flush=()=>{const R=[];for(const r of runs){const p=R[R.length-1];if(p&&(r.d<4||p.h[0]*r.h[0]+p.h[1]*r.h[1]>.7))p.d+=r.d;else if(p&&p.d<4){p.d+=r.d;p.h=r.h}else R.push(r)}
++R.forEach((r,i)=>{const q=R[i-1],c=q?q.h[0]*r.h[1]-q.h[1]*r.h[0]:0,at=landmark(r.f,r.x,r.z),m=Math.max(1,Math.round(r.d));S.push({d:r.d,f:r.f,t:q?`Turn ${c>0?'right':'left'}${at?' near '+at:''} and continue ${m} m.`:`Walk straight ahead for ${m} m${at?', starting near '+at:''}.`})});runs=[]};
++for(const {from,to,e} of legs){if(e.kind!='walk'){flush();const t=`${e.kind=='lift'?'Take':'Use'} ${e.label} ${to.f>from.f?'up':'down'} to ${fname(to.f)}.`,p=S[S.length-1];if(p&&p.v==e.label){p.t=t;p.to=to}else S.push({t,v:e.label,d:0,f:from.f,to});continue}
++const d=e.d;if(d<.05)continue;const h=[(to.x-from.x)/d,(to.z-from.z)/d],l=runs[runs.length-1];if(l&&l.h[0]*h[0]+l.h[1]*h[1]>.99)l.d+=d;else runs.push({h,d,f:from.f,x:from.x,z:from.z})}
++flush();return S.concat({t:`Arrive at ${name}.`,d:0,f:goal.f})}
++let off=0,last_=performance.now();
++function face(){const g=path.find(g=>g.e.kind=='walk'&&g.e.d>1);if(g)yaw=Math.atan2(g.to.x-g.from.x,g.from.z-g.to.z)}
++function points(legs){const p=[];for(const g of legs){if(g.e.kind=='walk')p.push([g.from,g.to].map(n=>[n.x,n.z,n.f]));else if(g.e.via){const up=g.to.f>g.from.f,v=up?g.e.via:[...g.e.via].reverse();for(let i=1;i<v.length;i++)p.push([[...v[i-1],g.from.f],[...v[i],g.from.f]])}}return p}
++const flow=(()=>{const e=document.createElement('canvas');e.width=e.height=64;const k=e.getContext('2d');k.fillStyle='#0a84ff';k.fillRect(0,0,64,64);k.strokeStyle='#ffffff';k.lineWidth=13;k.lineCap=k.lineJoin='round';k.beginPath();k.moveTo(16,12);k.lineTo(42,32);k.lineTo(16,52);k.stroke();const t=new T.CanvasTexture(e);t.wrapS=T.RepeatWrapping;t.anisotropy=ren.capabilities.getMaxAnisotropy();return t})();
++function smooth(p){const q=[p[0]];for(let i=1;i<p.length-1;i++){const a=q[q.length-1],b=p[i],c=p[i+1],u=b.clone().sub(a).normalize(),v=c.clone().sub(b).normalize();if(u.dot(v)>.999)continue;
++const r=Math.min(.7,a.distanceTo(b)/2,b.distanceTo(c)/2),s=b.clone().addScaledVector(u,-r),e=b.clone().addScaledVector(v,r);for(let k=0;k<=8;k++){const t=k/8;q.push(s.clone().multiplyScalar((1-t)*(1-t)).addScaledVector(b,2*t*(1-t)).addScaledVector(e,t*t))}}q.push(p[p.length-1]);return q.filter((v,i)=>!i||v.distanceTo(q[i-1])>.02)}
++function ribbon(p,w,lift,m,f){const pos=[],uv=[],idx=[];let len=0;p.forEach((v,i)=>{if(i)len+=v.distanceTo(p[i-1]);const d=p[Math.min(i+1,p.length-1)].clone().sub(p[Math.max(i-1,0)]),n=new T.Vector3(-d.z,0,d.x).normalize().multiplyScalar(w/2);
++for(const s of[1,-1]){pos.push(v.x+n.x*s,v.y+lift,v.z+n.z*s);uv.push(len/1.1,s>0?1:0)}if(i){const k=i*2;idx.push(k-2,k,k-1,k-1,k,k+1)}});
++const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);const o=new T.Mesh(g,m);o.userData={f,y:0};route.add(o)}
++function draw(){route.clear();if(!path)return;const basic=o=>new T.MeshBasicMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,...o});
++const line=basic({map:flow}),edge=basic({color:'#ffffff',opacity:.85}),glow=basic({color:'#0a84ff',opacity:.22});
++let run=[],rf=path[0].from.f;const end=()=>{if(run.length>1){const q=smooth(run);ribbon(q,.95,.06,glow,rf);ribbon(q,.7,.07,edge,rf);ribbon(q,.56,.08,line,rf)}run=[]};
++const at=(x,z,y)=>{const v=new T.Vector3(x-40,y,z-27.5),l=run[run.length-1];if(!l||l.distanceTo(v)>.05)run.push(v)};
++for(const g of path){if(g.e.kind=='lift'){end();rf=g.to.f;continue}if(g.from.f!=rf&&g.e.kind=='walk'){end();rf=g.from.f}
++if(g.e.kind=='walk'){at(g.from.x,g.from.z,0);at(g.to.x,g.to.z,0)}else{end();rf=Math.min(g.from.f,g.to.f);const H=Y[rf+1]-Y[rf],h=[0,0,H/2,H/2,H,H],v=g.e.via.map((p,i)=>[...p,h[i]]);if(g.to.f<g.from.f)v.reverse();v.forEach(p=>at(...p));end();rf=g.to.f}}end();
++const add=(geo,m,x,y,z,f)=>{const o=new T.Mesh(geo,m);o.position.set(x-40,y,z-27.5);o.userData={f,y};route.add(o);return o};
++const disc=(x,z,f,c,r)=>{add(new T.CircleGeometry(r,32),basic({color:'#ffffff'}),x,.1,z,f).rotation.x=-Math.PI/2;add(new T.CircleGeometry(r*.65,32),basic({color:c}),x,.11,z,f).rotation.x=-Math.PI/2};
++const s=path[0].from;disc(s.x,s.z,s.f,'#22c55e',.42);disc(goal.x,goal.z,goal.f,'#ef4444',.55);
++const red=new T.MeshStandardMaterial({color:'#ef4444',emissive:'#7a1010'});add(new T.SphereGeometry(.32,20,14),red,goal.x,1.75,goal.z,goal.f).userData.bob=1;add(new T.ConeGeometry(.24,.55,20),red,goal.x,1.33,goal.z,goal.f).rotation.x=Math.PI;route.children[route.children.length-1].userData.bob=1;add(new T.SphereGeometry(.12,12,8),basic({color:'#ffffff'}),goal.x,1.75,goal.z+.27,goal.f).userData.bob=1;
++for(const g of path)if(g.e.kind=='lift')for(const n of[g.from,g.to])add(new T.RingGeometry(.65,.85,40),basic({color:'#0a84ff'}),n.x,.1,n.z,n.f).rotation.x=-Math.PI/2}
++function nearest(){const x=cam.position.x+40,z=cam.position.z+27.5,list=N.filter(n=>n.f==cur).sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z));
++for(const n of list){const v=new T.Vector3(n.x-40-cam.position.x,0,n.z-27.5-cam.position.z),d=v.length();if(d<.1)return n;ray.set(cam.position.clone().setY(Y[cur]+.9),v.normalize());ray.far=d;if(!ray.intersectObject(floors[cur],true).some(h=>!h.object.userData.noHit&&!h.object.parent.userData.d&&!/CEILING/.test(h.object.parent.name)))return n}return list[0]}
++function start(){const q=$('#to').value.trim().toLowerCase(),d=dests.find(d=>d.name.toLowerCase()==q)||q&&dests.find(d=>d.name.toLowerCase().includes(q));if(!d){$('#next').textContent='Destination not found. Pick one from the list.';return}
++const here_=$('#from').value=='here'&&walk;const a=here_?nearest():dests.find(d=>d.name=='Main entrance').node;goal=d.node;path=solve(a,goal,$('#mode').value);
++if(!path){$('#next').textContent='No route found with this option.';steps=[];draw();return}steps=describe(path,d.name);draw();
++if(!here_){cur=0;enter();feet=0;cam.position.set(a.x-40,1.6,a.z-27.5);face();apply()}off=0;$('#dname').value=d.name;
++$('#list').innerHTML=steps.map(s=>`<li>${fname(s.f).replace('the ','')}: ${s.t}</li>`).join('');$('#ov').hidden=false}
++const map=$('#map'),mc=map.getContext('2d');let zoom=1,big=false;map.onclick=()=>big=!big;$('#zi').onclick=()=>zoom=Math.min(zoom*1.5,5);$('#zo').onclick=()=>zoom=Math.max(zoom/1.5,1);
++function navFrame(){$('#stop').hidden=!path;document.body.classList.toggle('walk',walk);for(const m of route.children){m.visible=floors[m.userData.f].visible;m.position.y=floors[m.userData.f].position.y+m.userData.y+(m.userData.bob?Math.sin(performance.now()/300)*.09:0)}flow.offset.x=-(performance.now()/900)%1;
++$('#mm').hidden=!walk;if(path){const x=cam.position.x+40,z=cam.position.z+27.5,P=points(path);let best=null,rest=0;
++if(walk)for(let i=0;i<P.length;i++){const [[a,b,f],[c,e]]=P[i];if(f!=cur)continue;const dx=c-a,dz=e-b,t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz||1))),g=Math.hypot(x-a-dx*t,z-b-dz*t);if(!best||g<best.g)best={g,i,t}}
++for(let i=best?best.i:0;i<P.length;i++){const [[a,b],[c,e]]=P[i];rest+=Math.hypot(c-a,e-b)*(best&&i==best.i?1-best.t:1)}
++let total=0;const sum=steps.reduce((s,q)=>s+q.d,0);const gone=Math.max(0,sum-rest);let k=0;while(k<steps.length-1&&(total+steps[k].d<=gone+.5&&(!steps[k].v||cur==steps[k].to.f)))total+=steps[k++].d;
++const now=performance.now(),dt=Math.min((now-last_)/1000,.1);last_=now;off=walk&&!ride&&!stair&&!/lift|Stair/i.test(here()?.n||'')&&(!best||best.g>4)?off+dt:0;
++let note='';if(off>1.2){off=0;const q=solve(nearest(),goal,$('#mode').value);if(q){path=q;steps=describe(path,$('#dname').value);draw();$('#list').innerHTML=steps.map(s=>`<li>${fname(s.f).replace('the ','')}: ${s.t}</li>`).join('');note='Route updated. '}}
++const msg=note?note+'Next: '+steps[0].t:rest<1.5&&cur==goal.f?steps[steps.length-1].t:'Next: '+steps[k].t;
++const out=`${msg} | ${Math.round(rest)} m left | ${fname(cur<0?0:cur).replace('the ','')}`;if($('#next').textContent!=out)$('#next').textContent=out}
++if(!walk)return;const S=big?300:140;if(map.width!=S){map.width=map.height=S;map.style.width=map.style.height=S+'px'}
++const k=S/84*zoom*(big?1:1.6),px=cam.position.x+40,pz=cam.position.z+27.5;mc.setTransform(1,0,0,1,0,0);mc.fillStyle='#f4f6f6';mc.fillRect(0,0,S,S);
++mc.setTransform(k,0,0,k,S/2-(big&&zoom==1?40:px)*k,S/2-(big&&zoom==1?27.5:pz)*k);mc.lineWidth=.25;mc.strokeStyle='#345';mc.font='1.5px sans-serif';mc.textAlign='center';
++for(const r of rooms[cur]){mc.fillStyle=C[r.t];mc.fillRect(r.x,r.y,r.w,r.h);mc.strokeRect(r.x,r.y,r.w,r.h);if(big&&zoom>1.4||Math.hypot(r.x+r.w/2-px,r.y+r.h/2-pz)<9&&!big){mc.fillStyle='#10323d';mc.fillText(/lift|Stair/i.test(r.n)?r.n:r.n.slice(0,16),r.x+r.w/2,r.y+r.h/2)}}
++mc.fillStyle='#b45309';for(const d of doors)if(d.fl==cur)mc.fillRect(d.cx+39.4,d.cz+27.2,d.along?1.2:.5,d.along?.5:1.2);
++if(path){mc.strokeStyle='#0077b6';mc.lineWidth=.8;mc.beginPath();for(const [[a,b,f],[c,e]] of points(path))if(f==cur){mc.moveTo(a,b);mc.lineTo(c,e)}mc.stroke();if(goal.f==cur){mc.fillStyle='#ef4444';mc.beginPath();mc.arc(goal.x,goal.z,1.2,0,7);mc.fill()}}
++mc.translate(px,pz);mc.rotate(yaw);mc.fillStyle='#d00000';mc.beginPath();mc.moveTo(0,-2.2);mc.lineTo(1.4,1.4);mc.lineTo(-1.4,1.4);mc.fill()}
++$('#dl').innerHTML=dests.map(d=>`<option value="${d.name}">`).join('');$('#stop').onclick=()=>{path=goal=null;steps=[];off=0;draw();$('#list').innerHTML='';$('#ov').hidden=true;$('#next').textContent='';$('#to').value='';$('#dest').selectedIndex=0};
++$('#go').onclick=()=>{start();document.body.classList.remove('open')};$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',document.body.classList.toggle('open'));
++{const j=$('#joy'),k=j.firstChild,set=(x,y)=>{k.style.transform=`translate(${x*30}px,${y*30}px)`;const dz=v=>Math.abs(v)<.2?0:v;x=dz(x);y=dz(y);held.f=Math.max(0,-y);held.b=Math.max(0,y);held.r=Math.max(0,x);held.l=Math.max(0,-x)};
++const mv=e=>{const b=j.getBoundingClientRect();let x=(e.clientX-b.left)/b.width*2-1,y=(e.clientY-b.top)/b.height*2-1;const n=Math.max(1,Math.hypot(x,y));set(x/n,y/n)};
++j.onpointerdown=e=>{j.setPointerCapture(e.pointerId);mv(e)};j.onpointermove=e=>{if(j.hasPointerCapture(e.pointerId))mv(e)};j.onpointerup=j.onpointercancel=j.onlostpointercapture=()=>set(0,0)}$('#dest').onchange=e=>{$('#to').value=e.target.value};
++$('#dest').innerHTML='<option value="">Departments and services</option>'+dests.slice(0,dests.findIndex(d=>/\(.-\d+\)$/.test(d.name))).map(d=>`<option>${d.name}</option>`).join('');
++const graphJSON=()=>({building:'ClinixAI Medical Center',units:'metres',axes:'world x = plan x - 40, world z = plan z - 27.5',floorHeights:Y.slice(0,5),
++nodes:N.map(n=>({id:n.id,floor:n.f,x:+(n.x-40).toFixed(2),y:Y[n.f],z:+(n.z-27.5).toFixed(2),type:n.type,name:n.name})),
++edges:[...Ek.values()].map(e=>({from:e.a.id,to:e.b.id,kind:e.kind,via:e.label,waypoints:e.via?.map(([x,z])=>[x-40,z-27.5]),distance:+e.d.toFixed(2),stepFree:e.kind!='stairs',visitor:!/Bed lift/.test(e.label||'')})),
++destinations:dests.map(d=>({name:d.name,node:d.node.id}))});
++
++addEventListener('message',e=>{if(e.origin!==location.origin||e.data?.type!=='clinix-nav')return;$('#to').value=e.data.destination;$('#from').value='main';$('#mode').value=e.data.stepFree?'lift':'stairs';start()});
++</script></body></html>
+\ No newline at end of file
+diff --git a/src/components/visualization/SmartHospital3D.jsx b/src/components/visualization/SmartHospital3D.jsx
+index c770496..4279107 100644
+--- a/src/components/visualization/SmartHospital3D.jsx
++++ b/src/components/visualization/SmartHospital3D.jsx
+@@ -1,231 +1,167 @@
+ import { Canvas, useThree } from '@react-three/fiber';
+ import { Line, OrbitControls, useGLTF } from '@react-three/drei';
+ import { Suspense, useEffect, useMemo, useRef } from 'react';
+-import { Box3, Vector3 } from 'three';
+-const glbUrl = '/3d_navigation/clinixai-medical-center.glb';
+-
+-function nearestFloor(position, floorHeights) {
+-  let nearest = 0;
+-  let distance = Infinity;
+-  floorHeights.forEach((height, floor) => {
+-    const nextDistance = Math.abs(position.y - height);
+-    if (nextDistance < distance) {
+-      distance = nextDistance;
+-      nearest = floor;
+-    }
+-  });
+-  return nearest;
+-}
+-
+-function getRoute(navigationData, destinationNode) {
+-  if (!destinationNode) return [];
+-  const start = navigationData.nodes.find((node) => node.name === 'Main entrance');
+-  if (!start) return [];
++import { MeshStandardMaterial } from 'three';
+ 
+-  const adjacency = new Map();
+-  navigationData.edges.forEach((edge) => {
+-    if (!adjacency.has(edge.from)) adjacency.set(edge.from, []);
+-    if (!adjacency.has(edge.to)) adjacency.set(edge.to, []);
+-    adjacency.get(edge.from).push({ id: edge.to, edge });
+-    adjacency.get(edge.to).push({ id: edge.from, edge });
++const glbUrl = '/3d_navigation/clinixai-medical-center.glb';
++const highlight = new MeshStandardMaterial({ color: '#16d9cb', emissive: '#0b6e66' });
++
++function getRoute(data, destination, stepFree) {
++  const start = data.nodes.find((n) => n.name === 'Main entrance');
++  if (!start || !destination) return [];
++  const byId = new Map(data.nodes.map((n) => [n.id, n]));
++  const next = new Map();
++  const add = (a, b, edge, reverse) => next.set(a, [...(next.get(a) ?? []), { to: b, edge, reverse }]);
++  data.edges.forEach((e) => {
++    if (!e.visitor || (stepFree && !e.stepFree)) return;
++    add(e.from, e.to, e, false);
++    add(e.to, e.from, e, true);
+   });
+-
+-  const queue = [start.id];
+-  const visited = new Set(queue);
++  const cost = new Map([[start.id, 0]]);
+   const previous = new Map();
+-  while (queue.length) {
+-    const current = queue.shift();
+-    if (current === destinationNode.id) break;
+-    for (const neighbor of adjacency.get(current) ?? []) {
+-      if (!visited.has(neighbor.id)) {
+-        visited.add(neighbor.id);
+-        previous.set(neighbor.id, { id: current, edge: neighbor.edge });
+-        queue.push(neighbor.id);
++  const open = new Set([start.id]);
++  while (open.size) {
++    let current;
++    open.forEach((id) => { if (current === undefined || cost.get(id) < cost.get(current)) current = id; });
++    open.delete(current);
++    if (current === destination.id) break;
++    for (const step of next.get(current) ?? []) {
++      const penalty = step.edge.kind === 'lift' ? 14 : step.edge.kind === 'stairs' ? 25 : 0;
++      const total = cost.get(current) + step.edge.distance + penalty;
++      if (total < (cost.get(step.to) ?? Infinity)) {
++        cost.set(step.to, total);
++        previous.set(step.to, { id: current, step });
++        open.add(step.to);
+       }
+     }
+   }
+-
+-  if (!visited.has(destinationNode.id)) return [];
+-  const path = [];
+-  let cursor = destinationNode.id;
+-  while (cursor) {
+-    path.unshift(cursor);
+-    if (cursor === start.id) break;
+-    cursor = previous.get(cursor)?.id;
++  if (destination.id !== start.id && !previous.has(destination.id)) return [];
++  const points = [];
++  for (let id = destination.id; id !== undefined; id = previous.get(id)?.id) {
++    const node = byId.get(id);
++    points.unshift({ x: node.x, y: node.y, z: node.z, floor: node.floor });
++    const prior = previous.get(id);
++    if (prior?.step.edge.waypoints) {
++      const { edge, reverse } = prior.step;
++      const low = byId.get(edge.from);
++      const rise = byId.get(edge.to).y - low.y;
++      const heights = [0, 0, 0.5, 0.5, 1, 1];
++      const via = edge.waypoints.map(([x, z], i) => ({ x, z, y: low.y + rise * heights[i], floor: low.floor }));
++      if (reverse) via.reverse();
++      points.unshift(...via);
++    }
+   }
+-  const nodeById = new Map(navigationData.nodes.map((node) => [node.id, node]));
+-  const points = path.map((id) => {
+-    const node = nodeById.get(id);
+-    return [node.x, node.y + 0.12, node.z];
+-  });
+   return points;
+ }
+ 
+-function Model({ navigationData, activeFloor, selectedNode, onSelectObject, onReady }) {
+-  const gltf = useGLTF(glbUrl);
+-  const sceneRef = useRef(gltf.scene);
+-  const floorBuckets = useMemo(() => new Map(), []);
+-
+-  useEffect(() => {
+-    if (!navigationData?.floorHeights) return;
+-    const box = new Box3();
+-    gltf.scene.traverse((object) => {
+-      if (!object.isMesh) return;
+-      box.setFromObject(object);
+-      const center = box.getCenter(new Vector3());
+-      floorBuckets.set(object, nearestFloor(center, navigationData.floorHeights));
+-    });
+-  }, [gltf.scene, floorBuckets, navigationData]);
++function Model({ navigationData, activeFloor, selectedNode, selectedRoom, stepFree, onSelectRoom }) {
++  const { scene } = useGLTF(glbUrl);
++  const originals = useRef(new Map());
++  const route = useMemo(
++    () => (navigationData && selectedNode ? getRoute(navigationData, selectedNode, stepFree) : []),
++    [navigationData, selectedNode, stepFree],
++  );
++  const exploded = activeFloor === null && route.length > 1;
++  const lift = (floor) => (exploded ? floor * 9 : 0);
+ 
+   useEffect(() => {
+-    gltf.scene.traverse((object) => {
+-      if (!object.isMesh) return;
+-      object.visible = activeFloor === null || floorBuckets.get(object) === activeFloor;
++    const heights = navigationData?.floorHeights ?? [];
++    scene.traverse((object) => {
++      const match = /^FLOOR_(G|\d|ROOF)$/.exec(object.name);
++      if (match) {
++        const floor = match[1] === 'G' ? 0 : match[1] === 'ROOF' ? 5 : Number(match[1]);
++        object.userData.baseY ??= object.position.y;
++        object.position.y = object.userData.baseY + (exploded ? floor * 9 : 0);
++        object.visible = activeFloor === null || floor === activeFloor;
++      }
++      if (object.name.startsWith('CEILING_')) object.visible = false;
++      if (object.isMesh && object.userData.hi) object.visible = activeFloor === null;
+     });
+-  }, [activeFloor, floorBuckets, gltf.scene]);
++    return undefined;
++  }, [scene, navigationData, activeFloor, exploded]);
+ 
+   useEffect(() => {
+-    let selectedObject = null;
+-    if (selectedNode?.name) {
+-      const key = selectedNode.name.toLowerCase().replace(/[^a-z0-9]/gi, '');
+-      gltf.scene.traverse((object) => {
+-        if (!selectedObject && object.name && object.name.toLowerCase().replace(/[^a-z0-9]/gi, '').includes(key)) {
+-          selectedObject = object;
+-        }
++    const saved = originals.current;
++    if (selectedRoom) {
++      scene.traverse((object) => {
++        if (object.userData.roomId !== selectedRoom || object.userData.door) return;
++        object.traverse((mesh) => {
++          if (!mesh.isMesh || saved.has(mesh)) return;
++          saved.set(mesh, mesh.material);
++          mesh.material = highlight;
++        });
+       });
+     }
+-    gltf.scene.traverse((object) => {
+-      if (!object.isMesh) return;
+-      object.material?.emissive?.setHex?.(0x000000);
+-      object.material?.emissiveIntensity && (object.material.emissiveIntensity = 0);
+-    });
+-    if (selectedObject) {
+-      selectedObject.traverse((object) => {
+-        if (!object.isMesh) return;
+-        if (object.material?.clone) object.material = object.material.clone();
+-        object.material?.emissive?.setHex?.(0x1bbbad);
+-        if ('emissiveIntensity' in object.material) object.material.emissiveIntensity = 0.65;
+-      });
+-    }
+-  }, [gltf.scene, selectedNode]);
+-
+-  useEffect(() => {
+-    onReady?.();
+-  }, [onReady]);
++    return () => {
++      saved.forEach((material, mesh) => { mesh.material = material; });
++      saved.clear();
++    };
++  }, [scene, selectedRoom]);
+ 
+-  const routePoints = useMemo(
+-    () => navigationData ? getRoute(navigationData, selectedNode) : [],
+-    [navigationData, selectedNode],
+-  );
++  const points = route
++    .filter((p) => activeFloor === null || p.floor === activeFloor)
++    .map((p) => [p.x, p.y + lift(p.floor) + 0.25, p.z]);
++  const end = points[points.length - 1];
+ 
+   return (
+     <group
+-      ref={sceneRef}
+       onClick={(event) => {
+         event.stopPropagation();
+         let object = event.object;
+-        while (object?.parent && !object.name) object = object.parent;
+-        onSelectObject?.(object?.name ?? '');
+-      }}
+-      onPointerOver={(event) => {
+-        event.stopPropagation();
+-        document.body.style.cursor = 'pointer';
++        while (object && !object.userData.roomId) object = object.parent;
++        if (object) onSelectRoom?.(object.userData);
+       }}
+-      onPointerOut={() => { document.body.style.cursor = 'auto'; }}
+     >
+-      <primitive object={gltf.scene} />
+-      {routePoints.length > 1 && (
+-        <Line
+-          points={routePoints}
+-          color="#16d9cb"
+-          lineWidth={2}
+-          transparent
+-          opacity={0.92}
+-        />
++      <primitive object={scene} />
++      {points.length > 1 && (
++        <>
++          <Line points={points} color="#ffffff" lineWidth={9} depthTest={false} renderOrder={1} />
++          <Line points={points} color="#0a84ff" lineWidth={5} depthTest={false} renderOrder={2} />
++          {[[points[0], '#22c55e'], [end, '#ef4444']].map(([position, color]) => (
++            <mesh key={color} position={position} renderOrder={3}>
++              <sphereGeometry args={[0.8, 16, 12]} />
++              <meshBasicMaterial color={color} depthTest={false} />
++            </mesh>
++          ))}
++        </>
+       )}
+     </group>
+   );
+ }
+ 
+-function CameraControls({ resetKey, onContextLost }) {
+-  const controlsRef = useRef(null);
+-  const { camera, gl, invalidate } = useThree();
+-
++function CameraControls({ view }) {
++  const controls = useRef(null);
++  const { camera } = useThree();
+   useEffect(() => {
+-    const lost = (event) => {
+-      event.preventDefault();
+-      onContextLost?.();
+-    };
+-    gl.domElement.addEventListener('webglcontextlost', lost);
+-    return () => gl.domElement.removeEventListener('webglcontextlost', lost);
+-  }, [gl, onContextLost]);
+-
+-  useEffect(() => {
+-    camera.position.set(52, 38, 58);
+-    controlsRef.current?.target.set(0, 6, 0);
+-    controlsRef.current?.update();
+-    invalidate();
+-  }, [camera, invalidate, resetKey]);
+-
+-  return (
+-    <OrbitControls
+-      ref={controlsRef}
+-      makeDefault
+-      target={[0, 6, 0]}
+-      enableDamping
+-      dampingFactor={0.08}
+-      enablePan
+-      enableZoom
+-      minDistance={12}
+-      maxDistance={150}
+-      maxPolarAngle={Math.PI * 0.88}
+-    />
+-  );
++    const [position, target] = view === 'floor' ? [[0, 125, 76], [0, 4, 0]]
++      : view === 'route' ? [[95, 75, 115], [0, 22, 0]]
++      : [[75, 55, 90], [0, 8, 0]];
++    camera.position.set(...position);
++    controls.current?.target.set(...target);
++    controls.current?.update();
++  }, [camera, view]);
++  return <OrbitControls ref={controls} makeDefault enableDamping minDistance={12} maxDistance={220} maxPolarAngle={Math.PI * 0.49} />;
+ }
+ 
+-function Scene({ navigationData, activeFloor, selectedNode, onSelectObject, onError, resetKey }) {
+-  return (
+-    <>
+-      <color attach="background" args={['#0b1522']} />
+-      <ambientLight intensity={1.4} />
+-      <hemisphereLight intensity={1.1} color="#d9f4ef" groundColor="#26364a" />
+-      <directionalLight
+-        position={[35, 55, 35]}
+-        intensity={2.4}
+-        castShadow
+-        shadow-mapSize-width={1024}
+-        shadow-mapSize-height={1024}
+-      />
+-      <directionalLight position={[-40, 24, -30]} intensity={0.8} color="#87b7c6" />
+-      <mesh position={[0, -0.5, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+-        <planeGeometry args={[180, 180]} />
+-        <meshStandardMaterial color="#101d2b" roughness={0.92} />
+-      </mesh>
+-      <Suspense fallback={null}>
+-        <Model
+-          navigationData={navigationData}
+-          activeFloor={activeFloor}
+-          selectedNode={selectedNode}
+-          onSelectObject={onSelectObject}
+-        />
+-      </Suspense>
+-      <CameraControls resetKey={resetKey} onContextLost={onError} />
+-    </>
+-  );
+-}
+-
+-export default function SmartHospital3D(props) {
++export default function SmartHospital3D({ resetKey, onError, ...props }) {
++  const view = props.activeFloor !== null ? 'floor' : props.selectedNode ? 'route' : 'all';
+   return (
+     <Canvas
+-      aria-label="Interactive 3D ClinixAI Medical Center. Drag to orbit, scroll to zoom, and right-drag to pan."
+-      camera={{ position: [52, 38, 58], fov: 38, near: 0.1, far: 500 }}
++      aria-label="Interactive 3D ClinixAI Medical Center. Drag to orbit, scroll to zoom, right-drag to pan."
++      camera={{ position: [75, 55, 90], fov: 40, near: 0.5, far: 600 }}
+       dpr={[1, 1.25]}
+-      frameloop="always"
++      flat
+       gl={{ antialias: true, powerPreference: 'low-power' }}
+-      shadows
++      onCreated={({ gl }) => gl.domElement.addEventListener('webglcontextlost', () => onError?.())}
+       fallback={<div className="smart-hospital-error">WebGL is unavailable.</div>}
+     >
+-      <Scene {...props} />
++      <color attach="background" args={['#0b1522']} />
++      <hemisphereLight intensity={2} color="#fff7ea" groundColor="#5d6570" />
++      <directionalLight position={[35, 55, 35]} intensity={0.9} />
++      <Suspense fallback={null}>
++        <Model {...props} />
++      </Suspense>
++      <CameraControls key={resetKey} view={view} />
+     </Canvas>
+   );
+ }
+diff --git a/src/pages/SmartHospital.jsx b/src/pages/SmartHospital.jsx
+index 0788885..0430cdf 100644
+--- a/src/pages/SmartHospital.jsx
++++ b/src/pages/SmartHospital.jsx
+@@ -1,4 +1,4 @@
+-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
++import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+ import { RotateCcw, Route, Search } from 'lucide-react';
+ import '../styles/smart-hospital.css';
+ 
+@@ -21,6 +21,12 @@ export default function SmartHospital() {
+   const [selectedNode, setSelectedNode] = useState(null);
+   const [query, setQuery] = useState('');
+   const [loadError, setLoadError] = useState(false);
++  const [room, setRoom] = useState(null);
++  const [walking, setWalking] = useState(false);
++  const frame = useRef(null);
++  const [frameReady, setFrameReady] = useState(false);
++  const [stepFree, setStepFree] = useState(true);
++  const [resetCount, setResetCount] = useState(0);
+ 
+   useEffect(() => {
+     let cancelled = false;
+@@ -54,6 +60,7 @@ export default function SmartHospital() {
+     const node = nodeById.get(destination.node);
+     setSelectedDestination(destination);
+     setSelectedNode(node ?? null);
++    setRoom(destination.name.match(/\(([^()]+-\d+)\)$/)?.[1] ?? null);
+     if (node) setActiveFloor(node.floor);
+   };
+ 
+@@ -61,18 +68,28 @@ export default function SmartHospital() {
+     setSelectedDestination(null);
+     setSelectedNode(null);
+     setActiveFloor(null);
++    setRoom(null);
++    setResetCount((n) => n + 1);
+   };
+ 
+-  const selectFromModel = (objectName) => {
+-    if (!objectName) return;
+-    const nameKey = normalize(objectName);
+-    const match = (navigationData?.destinations ?? []).find((destination) => {
+-      const destinationKey = normalize(destination.name);
+-      return destinationKey && nameKey.includes(destinationKey);
+-    });
+-    if (match) selectDestination(match);
++  const [roomInfo, setRoomInfo] = useState(null);
++  const selectFromModel = (data) => {
++    setSelectedDestination(null);
++    setSelectedNode(null);
++    setRoom(data.roomId);
++    setRoomInfo(data);
+   };
+ 
++  useEffect(() => {
++    if (!walking) setFrameReady(false);
++    else if (frameReady && selectedDestination) {
++      frame.current?.contentWindow.postMessage(
++        { type: 'clinix-nav', destination: selectedDestination.name, stepFree },
++        window.location.origin,
++      );
++    }
++  }, [walking, frameReady, selectedDestination, stepFree]);
++
+   return (
+     <div className="smart-hospital-page">
+       <header className="smart-hospital-header">
+@@ -85,9 +102,18 @@ export default function SmartHospital() {
+           <RotateCcw size={15} aria-hidden="true" />
+           Reset view
+         </button>
++        <button type="button" className="smart-hospital-reset" aria-pressed={walking} onClick={() => setWalking(!walking)}>
++          {walking ? 'Back to overview' : 'Walk inside'}
++        </button>
++        <button type="button" className="smart-hospital-reset" aria-pressed={stepFree} onClick={() => setStepFree(!stepFree)}>
++          {stepFree ? 'Step-free route' : 'Stairs allowed'}
++        </button>
+       </header>
+ 
+-      <div className="smart-hospital-layout">
++      {walking && (
++        <iframe ref={frame} onLoad={() => setFrameReady(true)} title="Walk inside the hospital" src="/clinixai-walk.html" style={{ width: '100%', height: '80vh', border: 0, borderRadius: 16 }} />
++      )}
++      <div className="smart-hospital-layout" style={walking ? { display: 'none' } : undefined}>
+         <aside className="smart-hospital-sidebar" aria-label="Hospital navigation controls">
+           <label className="smart-hospital-search">
+             <Search size={15} aria-hidden="true" />
+@@ -151,14 +177,16 @@ export default function SmartHospital() {
+             </div>
+           ) : (
+             <Suspense fallback={<div className="smart-hospital-loading" role="status">Loading 19 MB 3D model…</div>}>
+-              <SmartHospital3D
++              {!walking && <SmartHospital3D
++                stepFree={stepFree}
++                selectedRoom={room}
+                 navigationData={navigationData}
+                 activeFloor={activeFloor}
+                 selectedNode={selectedNode}
+-                resetKey={`${activeFloor ?? 'all'}-${selectedDestination?.name ?? 'none'}`}
+-                onSelectObject={selectFromModel}
++                resetKey={resetCount}
++                onSelectRoom={selectFromModel}
+                 onError={() => setLoadError(true)}
+-              />
++              />}
+             </Suspense>
+           )}
+         </main>
+@@ -178,6 +206,17 @@ export default function SmartHospital() {
+                 <div><dt>Type</dt><dd>{selectedNode.type}</dd></div>
+                 <div><dt>Route</dt><dd>Calculated from Main entrance</dd></div>
+               </dl>
++              <button type="button" onClick={() => setWalking(true)}>Start 3D navigation</button>
++              <button type="button" onClick={resetSelection}>Clear selection</button>
++            </div>
++          ) : room && roomInfo ? (
++            <div className="smart-hospital-selection">
++              <h2>{roomInfo.room}</h2>
++              <p>{roomInfo.roomId}</p>
++              <dl>
++                <div><dt>Department</dt><dd>{roomInfo.department?.replace('DEPT_', '')}</dd></div>
++                <div><dt>Access</dt><dd>{roomInfo.access}</dd></div>
++              </dl>
+               <button type="button" onClick={resetSelection}>Clear selection</button>
+             </div>
+           ) : (
+-- 
+2.43.0
+

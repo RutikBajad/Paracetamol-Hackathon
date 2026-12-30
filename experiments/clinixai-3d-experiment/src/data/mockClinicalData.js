@@ -1,0 +1,172 @@
+// Demonstration-only mock clinical data for the isolated ClinixAI 3D experiment.
+// Never connected to production databases or backend APIs.
+
+export const DEMO_BADGE_TEXT = 'DEMONSTRATION DATA — ISOLATED SANDBOX';
+
+export const CLINICAL_DOC_FRAGMENTS = [
+  {
+    id: 'doc-hpi',
+    category: 'History of Present Illness',
+    confidence: 0.98,
+    accent: 'teal',
+    snippet: '64 y/o presenting with acute dyspnea on exertion, SpO2 91% on room air, bibasilar crackles.',
+    timestamp: '08:14',
+  },
+  {
+    id: 'doc-labs',
+    category: 'Biomarker Synthesis',
+    confidence: 0.96,
+    accent: 'violet',
+    snippet: 'NT-proBNP 1,840 pg/mL (elevated), hs-Troponin I 14 ng/L (stable), eGFR 62 mL/min.',
+    timestamp: '08:19',
+  },
+  {
+    id: 'doc-imaging',
+    category: 'Radiology Correlation',
+    confidence: 0.94,
+    accent: 'cyan',
+    snippet: 'CXR confirms mild pulmonary vascular congestion; no focal lobar consolidation.',
+    timestamp: '08:23',
+  },
+  {
+    id: 'doc-plan',
+    category: 'AI Copilot Care Plan',
+    confidence: 0.97,
+    accent: 'gold',
+    snippet: 'Initiate IV furosemide 40 mg q12h, continuous telemetry, strict I/O monitoring.',
+    timestamp: '08:26',
+  },
+];
+
+export const PATIENT_PANELS = [
+  {
+    id: 'pt-01',
+    name: 'Elena Vance (Demo)',
+    mrn: 'DEMO-4821',
+    ward: 'Cardiology ICU · Bed 04',
+    acuity: 'High',
+    hr: 96,
+    spo2: 93,
+    bp: '138/84',
+    summary: 'Acute decompensated HF; responding to diuresis (-650 mL net).',
+  },
+  {
+    id: 'pt-02',
+    name: 'Marcus Sterling (Demo)',
+    mrn: 'DEMO-9104',
+    ward: 'Neuro Step-Down · Bed 11',
+    acuity: 'Moderate',
+    hr: 74,
+    spo2: 98,
+    bp: '124/76',
+    summary: 'Post-thrombectomy 24h; NIHSS improved from 11 to 3.',
+  },
+  {
+    id: 'pt-03',
+    name: 'Aria Chen (Demo)',
+    mrn: 'DEMO-3372',
+    ward: 'Pulmonary Unit · Bed 08',
+    acuity: 'Elevated',
+    hr: 88,
+    spo2: 95,
+    bp: '118/72',
+    summary: 'COPD exacerbation; weaned to 2L nasal cannula.',
+  },
+  {
+    id: 'pt-04',
+    name: 'Julian Mercer (Demo)',
+    mrn: 'DEMO-7719',
+    ward: 'Surgical Telemetry · Bed 02',
+    acuity: 'Stable',
+    hr: 68,
+    spo2: 99,
+    bp: '116/70',
+    summary: 'Post-op Day 2; afebrile, pain controlled on multimodal regimen.',
+  },
+];
+
+export const TIMELINE_EVENTS = [
+  {
+    id: 'tl-1',
+    time: '06:30',
+    phase: 'Triage & Intake',
+    title: 'ED Arrival & Vitals Capture',
+    detail: 'Automated bedside telemetry streamed initial SpO2 91% and RR 24.',
+    type: 'vitals',
+  },
+  {
+    id: 'tl-2',
+    time: '07:10',
+    phase: 'Diagnostics',
+    title: 'Point-of-Care Biomarkers',
+    detail: 'NT-proBNP & metabolic panel flagged by ClinixAI anomaly engine.',
+    type: 'lab',
+  },
+  {
+    id: 'tl-3',
+    time: '08:05',
+    phase: 'AI Synthesis',
+    title: 'Copilot Differential Ranked',
+    detail: '98% concordance with acute volume overload; diuretic protocol suggested.',
+    type: 'ai',
+  },
+  {
+    id: 'tl-4',
+    time: '09:15',
+    phase: 'Intervention',
+    title: 'Targeted Therapy Administered',
+    detail: 'IV loop diuretic initiated; urine output response tracked in real time.',
+    type: 'med',
+  },
+  {
+    id: 'tl-5',
+    time: '11:40',
+    phase: 'Stabilization',
+    title: 'Oxygenation Recovery',
+    detail: 'SpO2 stabilized at 96% on 2L O2; transfer to step-down queued.',
+    type: 'outcome',
+  },
+];
+
+export const HOSPITAL_WINGS = [
+  {
+    id: 'wing-icu',
+    name: 'Cardiac ICU Tower',
+    occupancy: '88%',
+    beds: '21 / 24',
+    status: 'Elevated',
+    position: [-2.2, 0.8, 0.4],
+    color: '#16D9CB',
+    notes: '3 telemetry beds reserved for incoming cath-lab transfers.',
+  },
+  {
+    id: 'wing-ed',
+    name: 'Emergency & Trauma Core',
+    occupancy: '74%',
+    beds: '26 / 35',
+    status: 'Optimal',
+    position: [0, 0.5, 1.3],
+    color: '#22E6FF',
+    notes: 'Average door-to-triage time: 4.2 minutes (Demo).',
+  },
+  {
+    id: 'wing-ai',
+    name: 'AI Command & Imaging Hub',
+    occupancy: '62%',
+    beds: '10 / 16',
+    status: 'Active',
+    position: [2.2, 1.0, -0.2],
+    color: '#806BFF',
+    notes: '42 active copilot syntheses running in parallel.',
+  },
+  {
+    id: 'wing-surg',
+    name: 'Surgical & Recovery Wing',
+    occupancy: '79%',
+    beds: '19 / 24',
+    status: 'Optimal',
+    position: [-0.4, 0.65, -1.6],
+    color: '#D4AF37',
+    notes: 'OR turnover synchronized with predictive PACU discharge.',
+  },
+];

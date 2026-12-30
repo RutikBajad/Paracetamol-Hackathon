@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, Bell, ChevronDown, Hospital, Menu, Search } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 
 const hospitalOptions = [
   'Metro General — North',
@@ -8,6 +9,7 @@ const hospitalOptions = [
 ];
 
 export default function Topbar({ onMenuClick }) {
+  const { pathname } = useLocation();
   const [search, setSearch] = useState('');
   const [hospitalOpen, setHospitalOpen] = useState(false);
   const [hospital, setHospital] = useState(hospitalOptions[0]);
@@ -18,7 +20,7 @@ export default function Topbar({ onMenuClick }) {
   };
 
   return (
-    <header className="relative z-30 flex h-16 shrink-0 items-center justify-between gap-gutter-lg border-b border-outline-variant bg-surface-container-low px-3 md:px-page-margin">
+    <header className={`spatial-topbar relative z-30 flex h-16 shrink-0 items-center justify-between gap-gutter-lg border-b border-outline-variant bg-surface-container-low px-3 md:px-page-margin${pathname === '/dashboard' ? ' is-dashboard' : ''}`}>
       <button
         type="button"
         onClick={onMenuClick}
