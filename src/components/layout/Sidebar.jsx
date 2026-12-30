@@ -12,7 +12,11 @@ import {
   Workflow,
   X,
   BrainCircuit,
+  FileText,
+  ChartNoAxesCombined,
+  Map,
 } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 
 const navigationItems = [
   { label: 'Hospital Overview', to: '/dashboard', icon: LayoutDashboard },
@@ -20,10 +24,25 @@ const navigationItems = [
   { label: 'Doctors', to: '/doctors', icon: Stethoscope },
   { label: 'Appointments', to: '/appointments', icon: CalendarDays },
   { label: 'Departments', to: '/departments', icon: Building2 },
+  { label: 'Smart Hospital', to: '/smart-hospital', icon: Map },
   { label: 'AI Clinical Copilot', to: '/copilot', icon: BrainCircuit, accent: 'violet' },
   { label: 'Clinical Timeline', to: '/timeline', icon: Workflow },
   { label: 'Clinical Alerts', to: '/alerts', icon: Siren },
   { label: 'Audit & Evaluation', to: '/audit', icon: ClipboardCheck },
+];
+
+const dashboardNavigationItems = [
+  { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
+  { label: 'Patients', to: '/patients', icon: Users },
+  { label: 'Doctors', to: '/doctors', icon: Stethoscope },
+  { label: 'Hospitals', to: '/departments', icon: Building2 },
+  { label: 'Smart Hospital', to: '/smart-hospital', icon: Map },
+  { label: 'Appointments', to: '/appointments', icon: CalendarDays },
+  { label: 'Clinical Documentation', to: '/timeline', icon: FileText },
+  { label: 'Model Performance', to: '/audit', icon: ChartNoAxesCombined },
+  { label: 'Predictions', to: '/copilot', icon: BrainCircuit, accent: 'violet' },
+  { label: 'Clinical Alerts', to: '/alerts', icon: Siren },
+  { label: 'Settings', to: '/settings', icon: Settings },
 ];
 
 function ClinixLogo() {
@@ -45,8 +64,11 @@ function ClinixLogo() {
 }
 
 export default function Sidebar({ mobileOpen = false, onClose }) {
+  const { pathname } = useLocation();
+  const isDashboard = pathname === '/dashboard';
+  const items = isDashboard ? dashboardNavigationItems : navigationItems;
   const linkClasses = ({ isActive }) =>
-    `flex items-center justify-between gap-gutter-sm rounded px-3 py-2.5 transition-colors ${
+    `sidebar-link flex items-center justify-between gap-gutter-sm rounded px-3 py-2.5 transition-colors ${
       isActive
         ? 'border border-primary/30 bg-primary-container text-on-primary-container'
         : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
@@ -63,7 +85,7 @@ export default function Sidebar({ mobileOpen = false, onClose }) {
         />
       )}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col justify-between border-r border-outline-variant bg-surface-container-low p-gutter-lg transition-transform duration-200 md:relative md:z-20 md:translate-x-0 ${
+        className={`spatial-sidebar fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col justify-between border-r border-outline-variant bg-surface-container-low p-gutter-lg transition-transform duration-200 md:relative md:z-20 md:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
         aria-label="Primary navigation"
@@ -84,7 +106,7 @@ export default function Sidebar({ mobileOpen = false, onClose }) {
           </div>
 
           <nav className="flex flex-col gap-gutter-xs" aria-label="Primary clinical navigation">
-            {navigationItems.map(({ label, to, icon: Icon, accent }) => (
+            {items.map(({ label, to, icon: Icon, accent }) => (
               <NavLink key={to} to={to} className={linkClasses} onClick={onClose}>
                 {({ isActive }) => (
                   <>
@@ -111,7 +133,7 @@ export default function Sidebar({ mobileOpen = false, onClose }) {
               </NavLink>
             ))}
 
-            <NavLink to="/settings" className={linkClasses} onClick={onClose}>
+            {!isDashboard && <NavLink to="/settings" className={linkClasses} onClick={onClose}>
               {({ isActive }) => (
                 <>
                   <span className="flex items-center gap-gutter-md">
@@ -126,7 +148,7 @@ export default function Sidebar({ mobileOpen = false, onClose }) {
                   {isActive && <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />}
                 </>
               )}
-            </NavLink>
+            </NavLink>}
           </nav>
         </div>
 
@@ -134,12 +156,14 @@ export default function Sidebar({ mobileOpen = false, onClose }) {
           <div className="flex items-center justify-between gap-gutter-sm">
             <span className="flex items-center gap-gutter-xs font-label text-label-sm text-primary">
               <Activity size={13} aria-hidden="true" />
-              HL7 FHIR Sync
+              {isDashboard ? 'Illustrative dataset' : 'HL7 FHIR Sync'}
             </span>
-            <span className="h-2 w-2 rounded-full bg-success" aria-label="Connected" />
+            {isDashboard
+              ? <span className="rounded-full border border-outline-variant px-1.5 py-0.5 font-label text-[9px] text-on-surface-variant">DEMO</span>
+              : <span className="h-2 w-2 rounded-full bg-success" aria-label="Connected" />}
           </div>
           <p className="mt-gutter-xs font-body text-body-sm text-on-surface-variant tabular-nums">
-            All 6 wings connected · 14ms
+            {isDashboard ? 'Static sample data · no live sync' : 'All 6 wings connected · 14ms'}
           </p>
         </div>
       </aside>

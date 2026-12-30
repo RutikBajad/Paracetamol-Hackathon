@@ -1,0 +1,8732 @@
+{
+ "building": "ClinixAI Medical Center",
+ "units": "metres",
+ "axes": "world x = plan x - 40, world z = plan z - 27.5",
+ "floorHeights": [
+  0,
+  4.5,
+  8.7,
+  12.9,
+  17.1
+ ],
+ "nodes": [
+  {
+   "id": "N-F0-X1750-Z1750",
+   "floor": 0,
+   "x": -22.5,
+   "y": 0,
+   "z": -10,
+   "type": "junction"
+  },
+  {
+   "id": "N-F0-X1750-Z3720",
+   "floor": 0,
+   "x": -22.5,
+   "y": 0,
+   "z": 9.7,
+   "type": "junction"
+  },
+  {
+   "id": "N-F0-X6250-Z1750",
+   "floor": 0,
+   "x": 22.5,
+   "y": 0,
+   "z": -10,
+   "type": "junction"
+  },
+  {
+   "id": "N-F0-X6250-Z3720",
+   "floor": 0,
+   "x": 22.5,
+   "y": 0,
+   "z": 9.7,
+   "type": "junction"
+  },
+  {
+   "id": "N-F0-X600-Z1750",
+   "floor": 0,
+   "x": -34,
+   "y": 0,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X600-Z900",
+   "floor": 0,
+   "x": -34,
+   "y": 0,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X4500-Z1750",
+   "floor": 0,
+   "x": 5,
+   "y": 0,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X4500-Z900",
+   "floor": 0,
+   "x": 5,
+   "y": 0,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X100-Z3720",
+   "floor": 0,
+   "x": -39,
+   "y": 0,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X100-Z4600",
+   "floor": 0,
+   "x": -39,
+   "y": 0,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X5500-Z3720",
+   "floor": 0,
+   "x": 15,
+   "y": 0,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X5500-Z4600",
+   "floor": 0,
+   "x": 15,
+   "y": 0,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X1000-Z702",
+   "floor": 0,
+   "x": -30,
+   "y": 0,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Resuscitation"
+  },
+  {
+   "id": "N-F0-X1000-Z900",
+   "floor": 0,
+   "x": -30,
+   "y": 0,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X2000-Z702",
+   "floor": 0,
+   "x": -20,
+   "y": 0,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Emergency bay 1"
+  },
+  {
+   "id": "N-F0-X2000-Z900",
+   "floor": 0,
+   "x": -20,
+   "y": 0,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X3000-Z702",
+   "floor": 0,
+   "x": -10,
+   "y": 0,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Emergency bay 2"
+  },
+  {
+   "id": "N-F0-X3000-Z900",
+   "floor": 0,
+   "x": -10,
+   "y": 0,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X1167-Z1098",
+   "floor": 0,
+   "x": -28.33,
+   "y": 0,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Triage"
+  },
+  {
+   "id": "N-F0-X1167-Z900",
+   "floor": 0,
+   "x": -28.33,
+   "y": 0,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X2100-Z1098",
+   "floor": 0,
+   "x": -19,
+   "y": 0,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Exam 1"
+  },
+  {
+   "id": "N-F0-X2100-Z900",
+   "floor": 0,
+   "x": -19,
+   "y": 0,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X3033-Z1098",
+   "floor": 0,
+   "x": -9.67,
+   "y": 0,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Exam 2"
+  },
+  {
+   "id": "N-F0-X3033-Z900",
+   "floor": 0,
+   "x": -9.67,
+   "y": 0,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X3950-Z1502",
+   "floor": 0,
+   "x": -0.5,
+   "y": 0,
+   "z": -12.48,
+   "type": "room_entrance",
+   "name": "Ambulance lobby"
+  },
+  {
+   "id": "N-F0-X3950-Z1750",
+   "floor": 0,
+   "x": -0.5,
+   "y": 0,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X4850-Z702",
+   "floor": 0,
+   "x": 8.5,
+   "y": 0,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "CT room"
+  },
+  {
+   "id": "N-F0-X4850-Z900",
+   "floor": 0,
+   "x": 8.5,
+   "y": 0,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X5750-Z702",
+   "floor": 0,
+   "x": 17.5,
+   "y": 0,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "X-ray 1"
+  },
+  {
+   "id": "N-F0-X5750-Z900",
+   "floor": 0,
+   "x": 17.5,
+   "y": 0,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X6650-Z702",
+   "floor": 0,
+   "x": 26.5,
+   "y": 0,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "X-ray 2"
+  },
+  {
+   "id": "N-F0-X6650-Z900",
+   "floor": 0,
+   "x": 26.5,
+   "y": 0,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X7550-Z702",
+   "floor": 0,
+   "x": 35.5,
+   "y": 0,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Ultrasound"
+  },
+  {
+   "id": "N-F0-X7550-Z900",
+   "floor": 0,
+   "x": 35.5,
+   "y": 0,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X5025-Z1098",
+   "floor": 0,
+   "x": 10.25,
+   "y": 0,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Imaging reception"
+  },
+  {
+   "id": "N-F0-X5025-Z900",
+   "floor": 0,
+   "x": 10.25,
+   "y": 0,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X5875-Z1098",
+   "floor": 0,
+   "x": 18.75,
+   "y": 0,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Control room"
+  },
+  {
+   "id": "N-F0-X5875-Z900",
+   "floor": 0,
+   "x": 18.75,
+   "y": 0,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X6725-Z1098",
+   "floor": 0,
+   "x": 27.25,
+   "y": 0,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Reporting"
+  },
+  {
+   "id": "N-F0-X6725-Z900",
+   "floor": 0,
+   "x": 27.25,
+   "y": 0,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X7575-Z1098",
+   "floor": 0,
+   "x": 35.75,
+   "y": 0,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Changing"
+  },
+  {
+   "id": "N-F0-X7575-Z900",
+   "floor": 0,
+   "x": 35.75,
+   "y": 0,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X1000-Z4798",
+   "floor": 0,
+   "x": -30,
+   "y": 0,
+   "z": 20.48,
+   "type": "room_entrance",
+   "name": "Lab testing"
+  },
+  {
+   "id": "N-F0-X1000-Z4600",
+   "floor": 0,
+   "x": -30,
+   "y": 0,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X650-Z4402",
+   "floor": 0,
+   "x": -33.5,
+   "y": 0,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Sample collection"
+  },
+  {
+   "id": "N-F0-X650-Z4600",
+   "floor": 0,
+   "x": -33.5,
+   "y": 0,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X1550-Z4402",
+   "floor": 0,
+   "x": -24.5,
+   "y": 0,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Lab reception"
+  },
+  {
+   "id": "N-F0-X1550-Z4600",
+   "floor": 0,
+   "x": -24.5,
+   "y": 0,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X6450-Z4798",
+   "floor": 0,
+   "x": 24.5,
+   "y": 0,
+   "z": 20.48,
+   "type": "room_entrance",
+   "name": "Pharmacy store"
+  },
+  {
+   "id": "N-F0-X6450-Z4600",
+   "floor": 0,
+   "x": 24.5,
+   "y": 0,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X6550-Z4402",
+   "floor": 0,
+   "x": 25.5,
+   "y": 0,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Pharmacy counter"
+  },
+  {
+   "id": "N-F0-X6550-Z4600",
+   "floor": 0,
+   "x": 25.5,
+   "y": 0,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X2550-Z1998",
+   "floor": 0,
+   "x": -14.5,
+   "y": 0,
+   "z": -7.52,
+   "type": "room_entrance",
+   "name": "Emergency store"
+  },
+  {
+   "id": "N-F0-X2550-Z1750",
+   "floor": 0,
+   "x": -14.5,
+   "y": 0,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X2550-Z3502",
+   "floor": 0,
+   "x": -14.5,
+   "y": 0,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Cafeteria"
+  },
+  {
+   "id": "N-F0-X2550-Z3720",
+   "floor": 0,
+   "x": -14.5,
+   "y": 0,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X5450-Z1998",
+   "floor": 0,
+   "x": 14.5,
+   "y": 0,
+   "z": -7.52,
+   "type": "room_entrance",
+   "name": "MRI (future)"
+  },
+  {
+   "id": "N-F0-X5450-Z1750",
+   "floor": 0,
+   "x": 14.5,
+   "y": 0,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X5450-Z3502",
+   "floor": 0,
+   "x": 14.5,
+   "y": 0,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Security and admin"
+  },
+  {
+   "id": "N-F0-X5450-Z3720",
+   "floor": 0,
+   "x": 14.5,
+   "y": 0,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X1502-Z2325",
+   "floor": 0,
+   "x": -24.98,
+   "y": 0,
+   "z": -4.25,
+   "type": "room_entrance",
+   "name": "Emergency nurse station"
+  },
+  {
+   "id": "N-F0-X1750-Z2325",
+   "floor": 0,
+   "x": -22.5,
+   "y": 0,
+   "z": -4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X1502-Z3175",
+   "floor": 0,
+   "x": -24.98,
+   "y": 0,
+   "z": 4.25,
+   "type": "room_entrance",
+   "name": "Emergency observation"
+  },
+  {
+   "id": "N-F0-X1750-Z3175",
+   "floor": 0,
+   "x": -22.5,
+   "y": 0,
+   "z": 4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X6498-Z2325",
+   "floor": 0,
+   "x": 24.98,
+   "y": 0,
+   "z": -4.25,
+   "type": "room_entrance",
+   "name": "Imaging waiting"
+  },
+  {
+   "id": "N-F0-X6250-Z2325",
+   "floor": 0,
+   "x": 22.5,
+   "y": 0,
+   "z": -4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X6498-Z3175",
+   "floor": 0,
+   "x": 24.98,
+   "y": 0,
+   "z": 4.25,
+   "type": "room_entrance",
+   "name": "Imaging store"
+  },
+  {
+   "id": "N-F0-X6250-Z3175",
+   "floor": 0,
+   "x": 22.5,
+   "y": 0,
+   "z": 4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X250-Z1750",
+   "floor": 0,
+   "x": -37.5,
+   "y": 0,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X250-Z1500",
+   "floor": 0,
+   "x": -37.5,
+   "y": 0,
+   "z": -12.5,
+   "type": "staircase",
+   "name": "Stair A"
+  },
+  {
+   "id": "N-F0-X7750-Z3720",
+   "floor": 0,
+   "x": 37.5,
+   "y": 0,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X7750-Z4000",
+   "floor": 0,
+   "x": 37.5,
+   "y": 0,
+   "z": 12.5,
+   "type": "staircase",
+   "name": "Stair B"
+  },
+  {
+   "id": "N-F0-X3400-Z1750",
+   "floor": 0,
+   "x": -6,
+   "y": 0,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X3400-Z2200",
+   "floor": 0,
+   "x": -6,
+   "y": 0,
+   "z": -5.5,
+   "type": "elevator",
+   "name": "Bed lift L3"
+  },
+  {
+   "id": "N-F0-X3800-Z1750",
+   "floor": 0,
+   "x": -2,
+   "y": 0,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X3800-Z2200",
+   "floor": 0,
+   "x": -2,
+   "y": 0,
+   "z": -5.5,
+   "type": "elevator",
+   "name": "Bed lift L4"
+  },
+  {
+   "id": "N-F0-X4400-Z1750",
+   "floor": 0,
+   "x": 4,
+   "y": 0,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X4400-Z1980",
+   "floor": 0,
+   "x": 4,
+   "y": 0,
+   "z": -7.7,
+   "type": "staircase",
+   "name": "Stair C"
+  },
+  {
+   "id": "N-F0-X3400-Z3720",
+   "floor": 0,
+   "x": -6,
+   "y": 0,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X3400-Z3200",
+   "floor": 0,
+   "x": -6,
+   "y": 0,
+   "z": 4.5,
+   "type": "elevator",
+   "name": "Public lift L1"
+  },
+  {
+   "id": "N-F0-X3800-Z3720",
+   "floor": 0,
+   "x": -2,
+   "y": 0,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X3800-Z3200",
+   "floor": 0,
+   "x": -2,
+   "y": 0,
+   "z": 4.5,
+   "type": "elevator",
+   "name": "Public lift L2"
+  },
+  {
+   "id": "N-F0-X4125-Z3502",
+   "floor": 0,
+   "x": 1.25,
+   "y": 0,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Male washroom"
+  },
+  {
+   "id": "N-F0-X4125-Z3720",
+   "floor": 0,
+   "x": 1.25,
+   "y": 0,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X4375-Z3502",
+   "floor": 0,
+   "x": 3.75,
+   "y": 0,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Female washroom"
+  },
+  {
+   "id": "N-F0-X4375-Z3720",
+   "floor": 0,
+   "x": 3.75,
+   "y": 0,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X4650-Z3502",
+   "floor": 0,
+   "x": 6.5,
+   "y": 0,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Accessible WC"
+  },
+  {
+   "id": "N-F0-X4650-Z3720",
+   "floor": 0,
+   "x": 6.5,
+   "y": 0,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X3700-Z3720",
+   "floor": 0,
+   "x": -3,
+   "y": 0,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X2650-Z4690",
+   "floor": 0,
+   "x": -13.5,
+   "y": 0,
+   "z": 19.4,
+   "type": "destination",
+   "name": "Reception"
+  },
+  {
+   "id": "N-F0-X3700-Z4690",
+   "floor": 0,
+   "x": -3,
+   "y": 0,
+   "z": 19.4,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X3100-Z4260",
+   "floor": 0,
+   "x": -9,
+   "y": 0,
+   "z": 15.1,
+   "type": "destination",
+   "name": "Information desk"
+  },
+  {
+   "id": "N-F0-X3700-Z4260",
+   "floor": 0,
+   "x": -3,
+   "y": 0,
+   "z": 15.1,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X4850-Z5220",
+   "floor": 0,
+   "x": 8.5,
+   "y": 0,
+   "z": 24.7,
+   "type": "destination",
+   "name": "Billing counter"
+  },
+  {
+   "id": "N-F0-X3700-Z5220",
+   "floor": 0,
+   "x": -3,
+   "y": 0,
+   "z": 24.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X4000-Z5220",
+   "floor": 0,
+   "x": 0,
+   "y": 0,
+   "z": 24.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X5180-Z4200",
+   "floor": 0,
+   "x": 11.8,
+   "y": 0,
+   "z": 14.5,
+   "type": "destination",
+   "name": "ATM"
+  },
+  {
+   "id": "N-F0-X3700-Z4200",
+   "floor": 0,
+   "x": -3,
+   "y": 0,
+   "z": 14.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X3100-Z5280",
+   "floor": 0,
+   "x": -9,
+   "y": 0,
+   "z": 25.3,
+   "type": "destination",
+   "name": "Wheelchair station"
+  },
+  {
+   "id": "N-F0-X3700-Z5280",
+   "floor": 0,
+   "x": -3,
+   "y": 0,
+   "z": 25.3,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F0-X3700-Z5400",
+   "floor": 0,
+   "x": -3,
+   "y": 0,
+   "z": 26.5,
+   "type": "destination",
+   "name": "Main entrance"
+  },
+  {
+   "id": "N-F0-X4850-Z3720",
+   "floor": 0,
+   "x": 8.5,
+   "y": 0,
+   "z": 9.7,
+   "type": "destination"
+  },
+  {
+   "id": "N-F1-X1750-Z1750",
+   "floor": 1,
+   "x": -22.5,
+   "y": 4.5,
+   "z": -10,
+   "type": "junction"
+  },
+  {
+   "id": "N-F1-X1750-Z3720",
+   "floor": 1,
+   "x": -22.5,
+   "y": 4.5,
+   "z": 9.7,
+   "type": "junction"
+  },
+  {
+   "id": "N-F1-X6250-Z1750",
+   "floor": 1,
+   "x": 22.5,
+   "y": 4.5,
+   "z": -10,
+   "type": "junction"
+  },
+  {
+   "id": "N-F1-X6250-Z3720",
+   "floor": 1,
+   "x": 22.5,
+   "y": 4.5,
+   "z": 9.7,
+   "type": "junction"
+  },
+  {
+   "id": "N-F1-X600-Z1750",
+   "floor": 1,
+   "x": -34,
+   "y": 4.5,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X600-Z900",
+   "floor": 1,
+   "x": -34,
+   "y": 4.5,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X3100-Z1750",
+   "floor": 1,
+   "x": -9,
+   "y": 4.5,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X3100-Z900",
+   "floor": 1,
+   "x": -9,
+   "y": 4.5,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X5600-Z1750",
+   "floor": 1,
+   "x": 16,
+   "y": 4.5,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X5600-Z900",
+   "floor": 1,
+   "x": 16,
+   "y": 4.5,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X100-Z3720",
+   "floor": 1,
+   "x": -39,
+   "y": 4.5,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X100-Z4600",
+   "floor": 1,
+   "x": -39,
+   "y": 4.5,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X5700-Z3720",
+   "floor": 1,
+   "x": 17,
+   "y": 4.5,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X5700-Z4600",
+   "floor": 1,
+   "x": 17,
+   "y": 4.5,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X1125-Z702",
+   "floor": 1,
+   "x": -28.75,
+   "y": 4.5,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Ward A (4 beds)"
+  },
+  {
+   "id": "N-F1-X1125-Z900",
+   "floor": 1,
+   "x": -28.75,
+   "y": 4.5,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X2375-Z702",
+   "floor": 1,
+   "x": -16.25,
+   "y": 4.5,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Ward B (4 beds)"
+  },
+  {
+   "id": "N-F1-X2375-Z900",
+   "floor": 1,
+   "x": -16.25,
+   "y": 4.5,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X1275-Z1098",
+   "floor": 1,
+   "x": -27.25,
+   "y": 4.5,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Toilets"
+  },
+  {
+   "id": "N-F1-X1275-Z900",
+   "floor": 1,
+   "x": -27.25,
+   "y": 4.5,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X2425-Z1098",
+   "floor": 1,
+   "x": -15.75,
+   "y": 4.5,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Isolation bed"
+  },
+  {
+   "id": "N-F1-X2425-Z900",
+   "floor": 1,
+   "x": -15.75,
+   "y": 4.5,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X3625-Z702",
+   "floor": 1,
+   "x": -3.75,
+   "y": 4.5,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Ward C (4 beds)"
+  },
+  {
+   "id": "N-F1-X3625-Z900",
+   "floor": 1,
+   "x": -3.75,
+   "y": 4.5,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X4875-Z702",
+   "floor": 1,
+   "x": 8.75,
+   "y": 4.5,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Ward D (4 beds)"
+  },
+  {
+   "id": "N-F1-X4875-Z900",
+   "floor": 1,
+   "x": 8.75,
+   "y": 4.5,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X3775-Z1098",
+   "floor": 1,
+   "x": -2.25,
+   "y": 4.5,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Toilets"
+  },
+  {
+   "id": "N-F1-X3775-Z900",
+   "floor": 1,
+   "x": -2.25,
+   "y": 4.5,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X4925-Z1098",
+   "floor": 1,
+   "x": 9.25,
+   "y": 4.5,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Treatment"
+  },
+  {
+   "id": "N-F1-X4925-Z900",
+   "floor": 1,
+   "x": 9.25,
+   "y": 4.5,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X6125-Z702",
+   "floor": 1,
+   "x": 21.25,
+   "y": 4.5,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Ward E (4 beds)"
+  },
+  {
+   "id": "N-F1-X6125-Z900",
+   "floor": 1,
+   "x": 21.25,
+   "y": 4.5,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X7375-Z702",
+   "floor": 1,
+   "x": 33.75,
+   "y": 4.5,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Ward F (4 beds)"
+  },
+  {
+   "id": "N-F1-X7375-Z900",
+   "floor": 1,
+   "x": 33.75,
+   "y": 4.5,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X6275-Z1098",
+   "floor": 1,
+   "x": 22.75,
+   "y": 4.5,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Toilets"
+  },
+  {
+   "id": "N-F1-X6275-Z900",
+   "floor": 1,
+   "x": 22.75,
+   "y": 4.5,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X7425-Z1098",
+   "floor": 1,
+   "x": 34.25,
+   "y": 4.5,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Linen"
+  },
+  {
+   "id": "N-F1-X7425-Z900",
+   "floor": 1,
+   "x": 34.25,
+   "y": 4.5,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X450-Z4798",
+   "floor": 1,
+   "x": -35.5,
+   "y": 4.5,
+   "z": 20.48,
+   "type": "room_entrance",
+   "name": "Consult 1"
+  },
+  {
+   "id": "N-F1-X450-Z4600",
+   "floor": 1,
+   "x": -35.5,
+   "y": 4.5,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X1350-Z4798",
+   "floor": 1,
+   "x": -26.5,
+   "y": 4.5,
+   "z": 20.48,
+   "type": "room_entrance",
+   "name": "Consult 2"
+  },
+  {
+   "id": "N-F1-X1350-Z4600",
+   "floor": 1,
+   "x": -26.5,
+   "y": 4.5,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X2250-Z4798",
+   "floor": 1,
+   "x": -17.5,
+   "y": 4.5,
+   "z": 20.48,
+   "type": "room_entrance",
+   "name": "Consult 3"
+  },
+  {
+   "id": "N-F1-X2250-Z4600",
+   "floor": 1,
+   "x": -17.5,
+   "y": 4.5,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X3150-Z4798",
+   "floor": 1,
+   "x": -8.5,
+   "y": 4.5,
+   "z": 20.48,
+   "type": "room_entrance",
+   "name": "Consult 4"
+  },
+  {
+   "id": "N-F1-X3150-Z4600",
+   "floor": 1,
+   "x": -8.5,
+   "y": 4.5,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X767-Z4402",
+   "floor": 1,
+   "x": -32.33,
+   "y": 4.5,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Exam 1"
+  },
+  {
+   "id": "N-F1-X767-Z4600",
+   "floor": 1,
+   "x": -32.33,
+   "y": 4.5,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X1900-Z4402",
+   "floor": 1,
+   "x": -21,
+   "y": 4.5,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Exam 2"
+  },
+  {
+   "id": "N-F1-X1900-Z4600",
+   "floor": 1,
+   "x": -21,
+   "y": 4.5,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X3033-Z4402",
+   "floor": 1,
+   "x": -9.67,
+   "y": 4.5,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Exam 3"
+  },
+  {
+   "id": "N-F1-X3033-Z4600",
+   "floor": 1,
+   "x": -9.67,
+   "y": 4.5,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X4600-Z3998",
+   "floor": 1,
+   "x": 6,
+   "y": 4.5,
+   "z": 12.48,
+   "type": "room_entrance",
+   "name": "Outpatient waiting"
+  },
+  {
+   "id": "N-F1-X4600-Z3720",
+   "floor": 1,
+   "x": 6,
+   "y": 4.5,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X6075-Z4798",
+   "floor": 1,
+   "x": 20.75,
+   "y": 4.5,
+   "z": 20.48,
+   "type": "room_entrance",
+   "name": "Doctors’ room 1"
+  },
+  {
+   "id": "N-F1-X6075-Z4600",
+   "floor": 1,
+   "x": 20.75,
+   "y": 4.5,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X7025-Z4798",
+   "floor": 1,
+   "x": 30.25,
+   "y": 4.5,
+   "z": 20.48,
+   "type": "room_entrance",
+   "name": "Doctors’ room 2"
+  },
+  {
+   "id": "N-F1-X7025-Z4600",
+   "floor": 1,
+   "x": 30.25,
+   "y": 4.5,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X6650-Z4402",
+   "floor": 1,
+   "x": 26.5,
+   "y": 4.5,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Office"
+  },
+  {
+   "id": "N-F1-X6650-Z4600",
+   "floor": 1,
+   "x": 26.5,
+   "y": 4.5,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X2550-Z1998",
+   "floor": 1,
+   "x": -14.5,
+   "y": 4.5,
+   "z": -7.52,
+   "type": "room_entrance",
+   "name": "Nursing station"
+  },
+  {
+   "id": "N-F1-X2550-Z1750",
+   "floor": 1,
+   "x": -14.5,
+   "y": 4.5,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X2550-Z3502",
+   "floor": 1,
+   "x": -14.5,
+   "y": 4.5,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Prayer and quiet room"
+  },
+  {
+   "id": "N-F1-X2550-Z3720",
+   "floor": 1,
+   "x": -14.5,
+   "y": 4.5,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X5450-Z1998",
+   "floor": 1,
+   "x": 14.5,
+   "y": 4.5,
+   "z": -7.52,
+   "type": "room_entrance",
+   "name": "Medication room"
+  },
+  {
+   "id": "N-F1-X5450-Z1750",
+   "floor": 1,
+   "x": 14.5,
+   "y": 4.5,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X5450-Z3502",
+   "floor": 1,
+   "x": 14.5,
+   "y": 4.5,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Clean utility"
+  },
+  {
+   "id": "N-F1-X5450-Z3720",
+   "floor": 1,
+   "x": 14.5,
+   "y": 4.5,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X1502-Z2325",
+   "floor": 1,
+   "x": -24.98,
+   "y": 4.5,
+   "z": -4.25,
+   "type": "room_entrance",
+   "name": "Pantry"
+  },
+  {
+   "id": "N-F1-X1750-Z2325",
+   "floor": 1,
+   "x": -22.5,
+   "y": 4.5,
+   "z": -4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X1502-Z3175",
+   "floor": 1,
+   "x": -24.98,
+   "y": 4.5,
+   "z": 4.25,
+   "type": "room_entrance",
+   "name": "Dirty utility"
+  },
+  {
+   "id": "N-F1-X1750-Z3175",
+   "floor": 1,
+   "x": -22.5,
+   "y": 4.5,
+   "z": 4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X6498-Z2325",
+   "floor": 1,
+   "x": 24.98,
+   "y": 4.5,
+   "z": -4.25,
+   "type": "room_entrance",
+   "name": "Staff room"
+  },
+  {
+   "id": "N-F1-X6250-Z2325",
+   "floor": 1,
+   "x": 22.5,
+   "y": 4.5,
+   "z": -4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X6498-Z3175",
+   "floor": 1,
+   "x": 24.98,
+   "y": 4.5,
+   "z": 4.25,
+   "type": "room_entrance",
+   "name": "Store"
+  },
+  {
+   "id": "N-F1-X6250-Z3175",
+   "floor": 1,
+   "x": 22.5,
+   "y": 4.5,
+   "z": 4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X250-Z1750",
+   "floor": 1,
+   "x": -37.5,
+   "y": 4.5,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X250-Z1500",
+   "floor": 1,
+   "x": -37.5,
+   "y": 4.5,
+   "z": -12.5,
+   "type": "staircase",
+   "name": "Stair A"
+  },
+  {
+   "id": "N-F1-X7750-Z3720",
+   "floor": 1,
+   "x": 37.5,
+   "y": 4.5,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X7750-Z4000",
+   "floor": 1,
+   "x": 37.5,
+   "y": 4.5,
+   "z": 12.5,
+   "type": "staircase",
+   "name": "Stair B"
+  },
+  {
+   "id": "N-F1-X3400-Z1750",
+   "floor": 1,
+   "x": -6,
+   "y": 4.5,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X3400-Z2200",
+   "floor": 1,
+   "x": -6,
+   "y": 4.5,
+   "z": -5.5,
+   "type": "elevator",
+   "name": "Bed lift L3"
+  },
+  {
+   "id": "N-F1-X3800-Z1750",
+   "floor": 1,
+   "x": -2,
+   "y": 4.5,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X3800-Z2200",
+   "floor": 1,
+   "x": -2,
+   "y": 4.5,
+   "z": -5.5,
+   "type": "elevator",
+   "name": "Bed lift L4"
+  },
+  {
+   "id": "N-F1-X4400-Z1750",
+   "floor": 1,
+   "x": 4,
+   "y": 4.5,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X4400-Z1980",
+   "floor": 1,
+   "x": 4,
+   "y": 4.5,
+   "z": -7.7,
+   "type": "staircase",
+   "name": "Stair C"
+  },
+  {
+   "id": "N-F1-X3400-Z3720",
+   "floor": 1,
+   "x": -6,
+   "y": 4.5,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X3400-Z3200",
+   "floor": 1,
+   "x": -6,
+   "y": 4.5,
+   "z": 4.5,
+   "type": "elevator",
+   "name": "Public lift L1"
+  },
+  {
+   "id": "N-F1-X3800-Z3720",
+   "floor": 1,
+   "x": -2,
+   "y": 4.5,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X3800-Z3200",
+   "floor": 1,
+   "x": -2,
+   "y": 4.5,
+   "z": 4.5,
+   "type": "elevator",
+   "name": "Public lift L2"
+  },
+  {
+   "id": "N-F1-X4125-Z3502",
+   "floor": 1,
+   "x": 1.25,
+   "y": 4.5,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Male washroom"
+  },
+  {
+   "id": "N-F1-X4125-Z3720",
+   "floor": 1,
+   "x": 1.25,
+   "y": 4.5,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X4375-Z3502",
+   "floor": 1,
+   "x": 3.75,
+   "y": 4.5,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Female washroom"
+  },
+  {
+   "id": "N-F1-X4375-Z3720",
+   "floor": 1,
+   "x": 3.75,
+   "y": 4.5,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X4650-Z3502",
+   "floor": 1,
+   "x": 6.5,
+   "y": 4.5,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Accessible WC"
+  },
+  {
+   "id": "N-F1-X4650-Z3720",
+   "floor": 1,
+   "x": 6.5,
+   "y": 4.5,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F1-X4850-Z3720",
+   "floor": 1,
+   "x": 8.5,
+   "y": 4.5,
+   "z": 9.7,
+   "type": "destination"
+  },
+  {
+   "id": "N-F2-X1750-Z1750",
+   "floor": 2,
+   "x": -22.5,
+   "y": 8.7,
+   "z": -10,
+   "type": "junction"
+  },
+  {
+   "id": "N-F2-X1750-Z3720",
+   "floor": 2,
+   "x": -22.5,
+   "y": 8.7,
+   "z": 9.7,
+   "type": "junction"
+  },
+  {
+   "id": "N-F2-X6250-Z1750",
+   "floor": 2,
+   "x": 22.5,
+   "y": 8.7,
+   "z": -10,
+   "type": "junction"
+  },
+  {
+   "id": "N-F2-X6250-Z3720",
+   "floor": 2,
+   "x": 22.5,
+   "y": 8.7,
+   "z": 9.7,
+   "type": "junction"
+  },
+  {
+   "id": "N-F2-X600-Z1750",
+   "floor": 2,
+   "x": -34,
+   "y": 8.7,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X600-Z900",
+   "floor": 2,
+   "x": -34,
+   "y": 8.7,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X4400-Z1750",
+   "floor": 2,
+   "x": 4,
+   "y": 8.7,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X4400-Z900",
+   "floor": 2,
+   "x": 4,
+   "y": 8.7,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X100-Z3720",
+   "floor": 2,
+   "x": -39,
+   "y": 8.7,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X100-Z4600",
+   "floor": 2,
+   "x": -39,
+   "y": 8.7,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X3900-Z3720",
+   "floor": 2,
+   "x": -1,
+   "y": 8.7,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X3900-Z4600",
+   "floor": 2,
+   "x": -1,
+   "y": 8.7,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X975-Z702",
+   "floor": 2,
+   "x": -30.25,
+   "y": 8.7,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "ECG"
+  },
+  {
+   "id": "N-F2-X975-Z900",
+   "floor": 2,
+   "x": -30.25,
+   "y": 8.7,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X1925-Z702",
+   "floor": 2,
+   "x": -20.75,
+   "y": 8.7,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Echo"
+  },
+  {
+   "id": "N-F2-X1925-Z900",
+   "floor": 2,
+   "x": -20.75,
+   "y": 8.7,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X2875-Z702",
+   "floor": 2,
+   "x": -11.25,
+   "y": 8.7,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Stress test"
+  },
+  {
+   "id": "N-F2-X2875-Z900",
+   "floor": 2,
+   "x": -11.25,
+   "y": 8.7,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X3825-Z702",
+   "floor": 2,
+   "x": -1.75,
+   "y": 8.7,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Holter"
+  },
+  {
+   "id": "N-F2-X3825-Z900",
+   "floor": 2,
+   "x": -1.75,
+   "y": 8.7,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X1300-Z1098",
+   "floor": 2,
+   "x": -27,
+   "y": 8.7,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Cardiac consult 1"
+  },
+  {
+   "id": "N-F2-X1300-Z900",
+   "floor": 2,
+   "x": -27,
+   "y": 8.7,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X2500-Z1098",
+   "floor": 2,
+   "x": -15,
+   "y": 8.7,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Cardiac consult 2"
+  },
+  {
+   "id": "N-F2-X2500-Z900",
+   "floor": 2,
+   "x": -15,
+   "y": 8.7,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X3700-Z1098",
+   "floor": 2,
+   "x": -3,
+   "y": 8.7,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Cardiac exam"
+  },
+  {
+   "id": "N-F2-X3700-Z900",
+   "floor": 2,
+   "x": -3,
+   "y": 8.7,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X4763-Z702",
+   "floor": 2,
+   "x": 7.63,
+   "y": 8.7,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "EEG"
+  },
+  {
+   "id": "N-F2-X4763-Z900",
+   "floor": 2,
+   "x": 7.63,
+   "y": 8.7,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X5688-Z702",
+   "floor": 2,
+   "x": 16.88,
+   "y": 8.7,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "EMG"
+  },
+  {
+   "id": "N-F2-X5688-Z900",
+   "floor": 2,
+   "x": 16.88,
+   "y": 8.7,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X6613-Z702",
+   "floor": 2,
+   "x": 26.13,
+   "y": 8.7,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Sleep study"
+  },
+  {
+   "id": "N-F2-X6613-Z900",
+   "floor": 2,
+   "x": 26.13,
+   "y": 8.7,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X7538-Z702",
+   "floor": 2,
+   "x": 35.38,
+   "y": 8.7,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Neuro diagnostics"
+  },
+  {
+   "id": "N-F2-X7538-Z900",
+   "floor": 2,
+   "x": 35.38,
+   "y": 8.7,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X5083-Z1098",
+   "floor": 2,
+   "x": 10.83,
+   "y": 8.7,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Neuro consult 1"
+  },
+  {
+   "id": "N-F2-X5083-Z900",
+   "floor": 2,
+   "x": 10.83,
+   "y": 8.7,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X6250-Z1098",
+   "floor": 2,
+   "x": 22.5,
+   "y": 8.7,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Neuro consult 2"
+  },
+  {
+   "id": "N-F2-X6250-Z900",
+   "floor": 2,
+   "x": 22.5,
+   "y": 8.7,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X7417-Z1098",
+   "floor": 2,
+   "x": 34.17,
+   "y": 8.7,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Neuro exam"
+  },
+  {
+   "id": "N-F2-X7417-Z900",
+   "floor": 2,
+   "x": 34.17,
+   "y": 8.7,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X1900-Z4798",
+   "floor": 2,
+   "x": -21,
+   "y": 8.7,
+   "z": 20.48,
+   "type": "room_entrance",
+   "name": "Cardiac observation (6 beds)"
+  },
+  {
+   "id": "N-F2-X1900-Z4600",
+   "floor": 2,
+   "x": -21,
+   "y": 8.7,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X1100-Z4402",
+   "floor": 2,
+   "x": -29,
+   "y": 8.7,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Cardiac sister"
+  },
+  {
+   "id": "N-F2-X1100-Z4600",
+   "floor": 2,
+   "x": -29,
+   "y": 8.7,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X2900-Z4402",
+   "floor": 2,
+   "x": -11,
+   "y": 8.7,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Cardiac store"
+  },
+  {
+   "id": "N-F2-X2900-Z4600",
+   "floor": 2,
+   "x": -11,
+   "y": 8.7,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X5650-Z4798",
+   "floor": 2,
+   "x": 16.5,
+   "y": 8.7,
+   "z": 20.48,
+   "type": "room_entrance",
+   "name": "Neuro observation (6 beds)"
+  },
+  {
+   "id": "N-F2-X5650-Z4600",
+   "floor": 2,
+   "x": 16.5,
+   "y": 8.7,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X4875-Z4402",
+   "floor": 2,
+   "x": 8.75,
+   "y": 8.7,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Neuro sister"
+  },
+  {
+   "id": "N-F2-X4875-Z4600",
+   "floor": 2,
+   "x": 8.75,
+   "y": 8.7,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X6625-Z4402",
+   "floor": 2,
+   "x": 26.25,
+   "y": 8.7,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Neuro store"
+  },
+  {
+   "id": "N-F2-X6625-Z4600",
+   "floor": 2,
+   "x": 26.25,
+   "y": 8.7,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X2550-Z1998",
+   "floor": 2,
+   "x": -14.5,
+   "y": 8.7,
+   "z": -7.52,
+   "type": "room_entrance",
+   "name": "Nursing station"
+  },
+  {
+   "id": "N-F2-X2550-Z1750",
+   "floor": 2,
+   "x": -14.5,
+   "y": 8.7,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X2550-Z3502",
+   "floor": 2,
+   "x": -14.5,
+   "y": 8.7,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Specialist waiting"
+  },
+  {
+   "id": "N-F2-X2550-Z3720",
+   "floor": 2,
+   "x": -14.5,
+   "y": 8.7,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X5450-Z1998",
+   "floor": 2,
+   "x": 14.5,
+   "y": 8.7,
+   "z": -7.52,
+   "type": "room_entrance",
+   "name": "Procedure room"
+  },
+  {
+   "id": "N-F2-X5450-Z1750",
+   "floor": 2,
+   "x": 14.5,
+   "y": 8.7,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X5450-Z3502",
+   "floor": 2,
+   "x": 14.5,
+   "y": 8.7,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Specialist reception"
+  },
+  {
+   "id": "N-F2-X5450-Z3720",
+   "floor": 2,
+   "x": 14.5,
+   "y": 8.7,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X1502-Z2325",
+   "floor": 2,
+   "x": -24.98,
+   "y": 8.7,
+   "z": -4.25,
+   "type": "room_entrance",
+   "name": "Cardiac rehab"
+  },
+  {
+   "id": "N-F2-X1750-Z2325",
+   "floor": 2,
+   "x": -22.5,
+   "y": 8.7,
+   "z": -4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X1502-Z3175",
+   "floor": 2,
+   "x": -24.98,
+   "y": 8.7,
+   "z": 4.25,
+   "type": "room_entrance",
+   "name": "Doctors’ room"
+  },
+  {
+   "id": "N-F2-X1750-Z3175",
+   "floor": 2,
+   "x": -22.5,
+   "y": 8.7,
+   "z": 4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X6498-Z2325",
+   "floor": 2,
+   "x": 24.98,
+   "y": 8.7,
+   "z": -4.25,
+   "type": "room_entrance",
+   "name": "Neuro rehab"
+  },
+  {
+   "id": "N-F2-X6250-Z2325",
+   "floor": 2,
+   "x": 22.5,
+   "y": 8.7,
+   "z": -4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X6498-Z3175",
+   "floor": 2,
+   "x": 24.98,
+   "y": 8.7,
+   "z": 4.25,
+   "type": "room_entrance",
+   "name": "Meeting room"
+  },
+  {
+   "id": "N-F2-X6250-Z3175",
+   "floor": 2,
+   "x": 22.5,
+   "y": 8.7,
+   "z": 4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X250-Z1750",
+   "floor": 2,
+   "x": -37.5,
+   "y": 8.7,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X250-Z1500",
+   "floor": 2,
+   "x": -37.5,
+   "y": 8.7,
+   "z": -12.5,
+   "type": "staircase",
+   "name": "Stair A"
+  },
+  {
+   "id": "N-F2-X7750-Z3720",
+   "floor": 2,
+   "x": 37.5,
+   "y": 8.7,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X7750-Z4000",
+   "floor": 2,
+   "x": 37.5,
+   "y": 8.7,
+   "z": 12.5,
+   "type": "staircase",
+   "name": "Stair B"
+  },
+  {
+   "id": "N-F2-X3400-Z1750",
+   "floor": 2,
+   "x": -6,
+   "y": 8.7,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X3400-Z2200",
+   "floor": 2,
+   "x": -6,
+   "y": 8.7,
+   "z": -5.5,
+   "type": "elevator",
+   "name": "Bed lift L3"
+  },
+  {
+   "id": "N-F2-X3800-Z1750",
+   "floor": 2,
+   "x": -2,
+   "y": 8.7,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X3800-Z2200",
+   "floor": 2,
+   "x": -2,
+   "y": 8.7,
+   "z": -5.5,
+   "type": "elevator",
+   "name": "Bed lift L4"
+  },
+  {
+   "id": "N-F2-X4400-Z1980",
+   "floor": 2,
+   "x": 4,
+   "y": 8.7,
+   "z": -7.7,
+   "type": "staircase",
+   "name": "Stair C"
+  },
+  {
+   "id": "N-F2-X3400-Z3720",
+   "floor": 2,
+   "x": -6,
+   "y": 8.7,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X3400-Z3200",
+   "floor": 2,
+   "x": -6,
+   "y": 8.7,
+   "z": 4.5,
+   "type": "elevator",
+   "name": "Public lift L1"
+  },
+  {
+   "id": "N-F2-X3800-Z3720",
+   "floor": 2,
+   "x": -2,
+   "y": 8.7,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X3800-Z3200",
+   "floor": 2,
+   "x": -2,
+   "y": 8.7,
+   "z": 4.5,
+   "type": "elevator",
+   "name": "Public lift L2"
+  },
+  {
+   "id": "N-F2-X4125-Z3502",
+   "floor": 2,
+   "x": 1.25,
+   "y": 8.7,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Male washroom"
+  },
+  {
+   "id": "N-F2-X4125-Z3720",
+   "floor": 2,
+   "x": 1.25,
+   "y": 8.7,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X4375-Z3502",
+   "floor": 2,
+   "x": 3.75,
+   "y": 8.7,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Female washroom"
+  },
+  {
+   "id": "N-F2-X4375-Z3720",
+   "floor": 2,
+   "x": 3.75,
+   "y": 8.7,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X4650-Z3502",
+   "floor": 2,
+   "x": 6.5,
+   "y": 8.7,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Accessible WC"
+  },
+  {
+   "id": "N-F2-X4650-Z3720",
+   "floor": 2,
+   "x": 6.5,
+   "y": 8.7,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F2-X4850-Z3720",
+   "floor": 2,
+   "x": 8.5,
+   "y": 8.7,
+   "z": 9.7,
+   "type": "destination"
+  },
+  {
+   "id": "N-F3-X1750-Z1750",
+   "floor": 3,
+   "x": -22.5,
+   "y": 12.9,
+   "z": -10,
+   "type": "junction"
+  },
+  {
+   "id": "N-F3-X1750-Z3720",
+   "floor": 3,
+   "x": -22.5,
+   "y": 12.9,
+   "z": 9.7,
+   "type": "junction"
+  },
+  {
+   "id": "N-F3-X6250-Z1750",
+   "floor": 3,
+   "x": 22.5,
+   "y": 12.9,
+   "z": -10,
+   "type": "junction"
+  },
+  {
+   "id": "N-F3-X6250-Z3720",
+   "floor": 3,
+   "x": 22.5,
+   "y": 12.9,
+   "z": 9.7,
+   "type": "junction"
+  },
+  {
+   "id": "N-F3-X600-Z1750",
+   "floor": 3,
+   "x": -34,
+   "y": 12.9,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X600-Z900",
+   "floor": 3,
+   "x": -34,
+   "y": 12.9,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X5100-Z1750",
+   "floor": 3,
+   "x": 11,
+   "y": 12.9,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X5100-Z900",
+   "floor": 3,
+   "x": 11,
+   "y": 12.9,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X100-Z3720",
+   "floor": 3,
+   "x": -39,
+   "y": 12.9,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X100-Z4600",
+   "floor": 3,
+   "x": -39,
+   "y": 12.9,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X5500-Z3720",
+   "floor": 3,
+   "x": 15,
+   "y": 12.9,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X5500-Z4600",
+   "floor": 3,
+   "x": 15,
+   "y": 12.9,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X875-Z702",
+   "floor": 3,
+   "x": -31.25,
+   "y": 12.9,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "ICU bed 1"
+  },
+  {
+   "id": "N-F3-X875-Z900",
+   "floor": 3,
+   "x": -31.25,
+   "y": 12.9,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X1625-Z702",
+   "floor": 3,
+   "x": -23.75,
+   "y": 12.9,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "ICU bed 2"
+  },
+  {
+   "id": "N-F3-X1625-Z900",
+   "floor": 3,
+   "x": -23.75,
+   "y": 12.9,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X2375-Z702",
+   "floor": 3,
+   "x": -16.25,
+   "y": 12.9,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "ICU bed 3"
+  },
+  {
+   "id": "N-F3-X2375-Z900",
+   "floor": 3,
+   "x": -16.25,
+   "y": 12.9,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X3125-Z702",
+   "floor": 3,
+   "x": -8.75,
+   "y": 12.9,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "ICU bed 4"
+  },
+  {
+   "id": "N-F3-X3125-Z900",
+   "floor": 3,
+   "x": -8.75,
+   "y": 12.9,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X3875-Z702",
+   "floor": 3,
+   "x": -1.25,
+   "y": 12.9,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "ICU bed 5"
+  },
+  {
+   "id": "N-F3-X3875-Z900",
+   "floor": 3,
+   "x": -1.25,
+   "y": 12.9,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X4625-Z702",
+   "floor": 3,
+   "x": 6.25,
+   "y": 12.9,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "ICU bed 6"
+  },
+  {
+   "id": "N-F3-X4625-Z900",
+   "floor": 3,
+   "x": 6.25,
+   "y": 12.9,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X1238-Z1098",
+   "floor": 3,
+   "x": -27.63,
+   "y": 12.9,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "ICU bed 7"
+  },
+  {
+   "id": "N-F3-X1238-Z900",
+   "floor": 3,
+   "x": -27.63,
+   "y": 12.9,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X2313-Z1098",
+   "floor": 3,
+   "x": -16.88,
+   "y": 12.9,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "ICU bed 8"
+  },
+  {
+   "id": "N-F3-X2313-Z900",
+   "floor": 3,
+   "x": -16.88,
+   "y": 12.9,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X3388-Z1098",
+   "floor": 3,
+   "x": -6.13,
+   "y": 12.9,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "ICU bed 9"
+  },
+  {
+   "id": "N-F3-X3388-Z900",
+   "floor": 3,
+   "x": -6.13,
+   "y": 12.9,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X4463-Z1098",
+   "floor": 3,
+   "x": 4.63,
+   "y": 12.9,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "ICU bed 10"
+  },
+  {
+   "id": "N-F3-X4463-Z900",
+   "floor": 3,
+   "x": 4.63,
+   "y": 12.9,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X5500-Z702",
+   "floor": 3,
+   "x": 15,
+   "y": 12.9,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "HDU bay 1"
+  },
+  {
+   "id": "N-F3-X5500-Z900",
+   "floor": 3,
+   "x": 15,
+   "y": 12.9,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X6500-Z702",
+   "floor": 3,
+   "x": 25,
+   "y": 12.9,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "HDU bay 2"
+  },
+  {
+   "id": "N-F3-X6500-Z900",
+   "floor": 3,
+   "x": 25,
+   "y": 12.9,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X7500-Z702",
+   "floor": 3,
+   "x": 35,
+   "y": 12.9,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "HDU bay 3"
+  },
+  {
+   "id": "N-F3-X7500-Z900",
+   "floor": 3,
+   "x": 35,
+   "y": 12.9,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X5900-Z1098",
+   "floor": 3,
+   "x": 19,
+   "y": 12.9,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "HDU nurse"
+  },
+  {
+   "id": "N-F3-X5900-Z900",
+   "floor": 3,
+   "x": 19,
+   "y": 12.9,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X7300-Z1098",
+   "floor": 3,
+   "x": 33,
+   "y": 12.9,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "HDU utility"
+  },
+  {
+   "id": "N-F3-X7300-Z900",
+   "floor": 3,
+   "x": 33,
+   "y": 12.9,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X500-Z4798",
+   "floor": 3,
+   "x": -35,
+   "y": 12.9,
+   "z": 20.48,
+   "type": "room_entrance",
+   "name": "Isolation 1"
+  },
+  {
+   "id": "N-F3-X500-Z4600",
+   "floor": 3,
+   "x": -35,
+   "y": 12.9,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X1500-Z4798",
+   "floor": 3,
+   "x": -25,
+   "y": 12.9,
+   "z": 20.48,
+   "type": "room_entrance",
+   "name": "Isolation 2"
+  },
+  {
+   "id": "N-F3-X1500-Z4600",
+   "floor": 3,
+   "x": -25,
+   "y": 12.9,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X2500-Z4798",
+   "floor": 3,
+   "x": -15,
+   "y": 12.9,
+   "z": 20.48,
+   "type": "room_entrance",
+   "name": "Isolation 3"
+  },
+  {
+   "id": "N-F3-X2500-Z4600",
+   "floor": 3,
+   "x": -15,
+   "y": 12.9,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X667-Z4402",
+   "floor": 3,
+   "x": -33.33,
+   "y": 12.9,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Anteroom 1"
+  },
+  {
+   "id": "N-F3-X667-Z4600",
+   "floor": 3,
+   "x": -33.33,
+   "y": 12.9,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X1600-Z4402",
+   "floor": 3,
+   "x": -24,
+   "y": 12.9,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Anteroom 2"
+  },
+  {
+   "id": "N-F3-X1600-Z4600",
+   "floor": 3,
+   "x": -24,
+   "y": 12.9,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X2533-Z4402",
+   "floor": 3,
+   "x": -14.67,
+   "y": 12.9,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Anteroom 3"
+  },
+  {
+   "id": "N-F3-X2533-Z4600",
+   "floor": 3,
+   "x": -14.67,
+   "y": 12.9,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X4200-Z3998",
+   "floor": 3,
+   "x": 2,
+   "y": 12.9,
+   "z": 12.48,
+   "type": "room_entrance",
+   "name": "Family waiting and counselling"
+  },
+  {
+   "id": "N-F3-X4200-Z3720",
+   "floor": 3,
+   "x": 2,
+   "y": 12.9,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X5925-Z4798",
+   "floor": 3,
+   "x": 19.25,
+   "y": 12.9,
+   "z": 20.48,
+   "type": "room_entrance",
+   "name": "Male changing"
+  },
+  {
+   "id": "N-F3-X5925-Z4600",
+   "floor": 3,
+   "x": 19.25,
+   "y": 12.9,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X6975-Z4798",
+   "floor": 3,
+   "x": 29.75,
+   "y": 12.9,
+   "z": 20.48,
+   "type": "room_entrance",
+   "name": "Female changing"
+  },
+  {
+   "id": "N-F3-X6975-Z4600",
+   "floor": 3,
+   "x": 29.75,
+   "y": 12.9,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X6550-Z4402",
+   "floor": 3,
+   "x": 25.5,
+   "y": 12.9,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Staff lounge"
+  },
+  {
+   "id": "N-F3-X6550-Z4600",
+   "floor": 3,
+   "x": 25.5,
+   "y": 12.9,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X2550-Z1998",
+   "floor": 3,
+   "x": -14.5,
+   "y": 12.9,
+   "z": -7.52,
+   "type": "room_entrance",
+   "name": "ICU nursing control"
+  },
+  {
+   "id": "N-F3-X2550-Z1750",
+   "floor": 3,
+   "x": -14.5,
+   "y": 12.9,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X2550-Z3502",
+   "floor": 3,
+   "x": -14.5,
+   "y": 12.9,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Equipment storage"
+  },
+  {
+   "id": "N-F3-X2550-Z3720",
+   "floor": 3,
+   "x": -14.5,
+   "y": 12.9,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X5450-Z1998",
+   "floor": 3,
+   "x": 14.5,
+   "y": 12.9,
+   "z": -7.52,
+   "type": "room_entrance",
+   "name": "ICU medication"
+  },
+  {
+   "id": "N-F3-X5450-Z1750",
+   "floor": 3,
+   "x": 14.5,
+   "y": 12.9,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X5450-Z3502",
+   "floor": 3,
+   "x": 14.5,
+   "y": 12.9,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Blood gas lab"
+  },
+  {
+   "id": "N-F3-X5450-Z3720",
+   "floor": 3,
+   "x": 14.5,
+   "y": 12.9,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X1502-Z2325",
+   "floor": 3,
+   "x": -24.98,
+   "y": 12.9,
+   "z": -4.25,
+   "type": "room_entrance",
+   "name": "Clean utility"
+  },
+  {
+   "id": "N-F3-X1750-Z2325",
+   "floor": 3,
+   "x": -22.5,
+   "y": 12.9,
+   "z": -4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X1502-Z3175",
+   "floor": 3,
+   "x": -24.98,
+   "y": 12.9,
+   "z": 4.25,
+   "type": "room_entrance",
+   "name": "Dirty utility"
+  },
+  {
+   "id": "N-F3-X1750-Z3175",
+   "floor": 3,
+   "x": -22.5,
+   "y": 12.9,
+   "z": 4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X6498-Z2325",
+   "floor": 3,
+   "x": 24.98,
+   "y": 12.9,
+   "z": -4.25,
+   "type": "room_entrance",
+   "name": "Intensivist office"
+  },
+  {
+   "id": "N-F3-X6250-Z2325",
+   "floor": 3,
+   "x": 22.5,
+   "y": 12.9,
+   "z": -4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X6498-Z3175",
+   "floor": 3,
+   "x": 24.98,
+   "y": 12.9,
+   "z": 4.25,
+   "type": "room_entrance",
+   "name": "On-call room"
+  },
+  {
+   "id": "N-F3-X6250-Z3175",
+   "floor": 3,
+   "x": 22.5,
+   "y": 12.9,
+   "z": 4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X250-Z1750",
+   "floor": 3,
+   "x": -37.5,
+   "y": 12.9,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X250-Z1500",
+   "floor": 3,
+   "x": -37.5,
+   "y": 12.9,
+   "z": -12.5,
+   "type": "staircase",
+   "name": "Stair A"
+  },
+  {
+   "id": "N-F3-X7750-Z3720",
+   "floor": 3,
+   "x": 37.5,
+   "y": 12.9,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X7750-Z4000",
+   "floor": 3,
+   "x": 37.5,
+   "y": 12.9,
+   "z": 12.5,
+   "type": "staircase",
+   "name": "Stair B"
+  },
+  {
+   "id": "N-F3-X3400-Z1750",
+   "floor": 3,
+   "x": -6,
+   "y": 12.9,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X3400-Z2200",
+   "floor": 3,
+   "x": -6,
+   "y": 12.9,
+   "z": -5.5,
+   "type": "elevator",
+   "name": "Bed lift L3"
+  },
+  {
+   "id": "N-F3-X3800-Z1750",
+   "floor": 3,
+   "x": -2,
+   "y": 12.9,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X3800-Z2200",
+   "floor": 3,
+   "x": -2,
+   "y": 12.9,
+   "z": -5.5,
+   "type": "elevator",
+   "name": "Bed lift L4"
+  },
+  {
+   "id": "N-F3-X4400-Z1750",
+   "floor": 3,
+   "x": 4,
+   "y": 12.9,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X4400-Z1980",
+   "floor": 3,
+   "x": 4,
+   "y": 12.9,
+   "z": -7.7,
+   "type": "staircase",
+   "name": "Stair C"
+  },
+  {
+   "id": "N-F3-X3400-Z3720",
+   "floor": 3,
+   "x": -6,
+   "y": 12.9,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X3400-Z3200",
+   "floor": 3,
+   "x": -6,
+   "y": 12.9,
+   "z": 4.5,
+   "type": "elevator",
+   "name": "Public lift L1"
+  },
+  {
+   "id": "N-F3-X3800-Z3720",
+   "floor": 3,
+   "x": -2,
+   "y": 12.9,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X3800-Z3200",
+   "floor": 3,
+   "x": -2,
+   "y": 12.9,
+   "z": 4.5,
+   "type": "elevator",
+   "name": "Public lift L2"
+  },
+  {
+   "id": "N-F3-X4125-Z3502",
+   "floor": 3,
+   "x": 1.25,
+   "y": 12.9,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Male washroom"
+  },
+  {
+   "id": "N-F3-X4125-Z3720",
+   "floor": 3,
+   "x": 1.25,
+   "y": 12.9,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X4375-Z3502",
+   "floor": 3,
+   "x": 3.75,
+   "y": 12.9,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Female washroom"
+  },
+  {
+   "id": "N-F3-X4375-Z3720",
+   "floor": 3,
+   "x": 3.75,
+   "y": 12.9,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X4650-Z3502",
+   "floor": 3,
+   "x": 6.5,
+   "y": 12.9,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Accessible WC"
+  },
+  {
+   "id": "N-F3-X4650-Z3720",
+   "floor": 3,
+   "x": 6.5,
+   "y": 12.9,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F3-X4850-Z3720",
+   "floor": 3,
+   "x": 8.5,
+   "y": 12.9,
+   "z": 9.7,
+   "type": "destination"
+  },
+  {
+   "id": "N-F4-X1750-Z1750",
+   "floor": 4,
+   "x": -22.5,
+   "y": 17.1,
+   "z": -10,
+   "type": "junction"
+  },
+  {
+   "id": "N-F4-X1750-Z3720",
+   "floor": 4,
+   "x": -22.5,
+   "y": 17.1,
+   "z": 9.7,
+   "type": "junction"
+  },
+  {
+   "id": "N-F4-X6250-Z1750",
+   "floor": 4,
+   "x": 22.5,
+   "y": 17.1,
+   "z": -10,
+   "type": "junction"
+  },
+  {
+   "id": "N-F4-X6250-Z3720",
+   "floor": 4,
+   "x": 22.5,
+   "y": 17.1,
+   "z": 9.7,
+   "type": "junction"
+  },
+  {
+   "id": "N-F4-X600-Z1750",
+   "floor": 4,
+   "x": -34,
+   "y": 17.1,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X600-Z900",
+   "floor": 4,
+   "x": -34,
+   "y": 17.1,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X2500-Z1750",
+   "floor": 4,
+   "x": -15,
+   "y": 17.1,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X2500-Z900",
+   "floor": 4,
+   "x": -15,
+   "y": 17.1,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X4400-Z1750",
+   "floor": 4,
+   "x": 4,
+   "y": 17.1,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X4400-Z900",
+   "floor": 4,
+   "x": 4,
+   "y": 17.1,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X6300-Z1750",
+   "floor": 4,
+   "x": 23,
+   "y": 17.1,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X6300-Z900",
+   "floor": 4,
+   "x": 23,
+   "y": 17.1,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X100-Z3720",
+   "floor": 4,
+   "x": -39,
+   "y": 17.1,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X100-Z4600",
+   "floor": 4,
+   "x": -39,
+   "y": 17.1,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X4100-Z3720",
+   "floor": 4,
+   "x": 1,
+   "y": 17.1,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X4100-Z4600",
+   "floor": 4,
+   "x": 1,
+   "y": 17.1,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X1450-Z702",
+   "floor": 4,
+   "x": -25.5,
+   "y": 17.1,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Theatre 1"
+  },
+  {
+   "id": "N-F4-X1450-Z900",
+   "floor": 4,
+   "x": -25.5,
+   "y": 17.1,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X1125-Z1098",
+   "floor": 4,
+   "x": -28.75,
+   "y": 17.1,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Scrub 1"
+  },
+  {
+   "id": "N-F4-X1125-Z900",
+   "floor": 4,
+   "x": -28.75,
+   "y": 17.1,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X1975-Z1098",
+   "floor": 4,
+   "x": -20.25,
+   "y": 17.1,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Anaesthetic 1"
+  },
+  {
+   "id": "N-F4-X1975-Z900",
+   "floor": 4,
+   "x": -20.25,
+   "y": 17.1,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X3350-Z702",
+   "floor": 4,
+   "x": -6.5,
+   "y": 17.1,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Theatre 2"
+  },
+  {
+   "id": "N-F4-X3350-Z900",
+   "floor": 4,
+   "x": -6.5,
+   "y": 17.1,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X3025-Z1098",
+   "floor": 4,
+   "x": -9.75,
+   "y": 17.1,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Scrub 2"
+  },
+  {
+   "id": "N-F4-X3025-Z900",
+   "floor": 4,
+   "x": -9.75,
+   "y": 17.1,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X3875-Z1098",
+   "floor": 4,
+   "x": -1.25,
+   "y": 17.1,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Anaesthetic 2"
+  },
+  {
+   "id": "N-F4-X3875-Z900",
+   "floor": 4,
+   "x": -1.25,
+   "y": 17.1,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X5250-Z702",
+   "floor": 4,
+   "x": 12.5,
+   "y": 17.1,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Theatre 3"
+  },
+  {
+   "id": "N-F4-X5250-Z900",
+   "floor": 4,
+   "x": 12.5,
+   "y": 17.1,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X4925-Z1098",
+   "floor": 4,
+   "x": 9.25,
+   "y": 17.1,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Scrub 3"
+  },
+  {
+   "id": "N-F4-X4925-Z900",
+   "floor": 4,
+   "x": 9.25,
+   "y": 17.1,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X5775-Z1098",
+   "floor": 4,
+   "x": 17.75,
+   "y": 17.1,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Anaesthetic 3"
+  },
+  {
+   "id": "N-F4-X5775-Z900",
+   "floor": 4,
+   "x": 17.75,
+   "y": 17.1,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X7100-Z702",
+   "floor": 4,
+   "x": 31,
+   "y": 17.1,
+   "z": -20.48,
+   "type": "room_entrance",
+   "name": "Theatre 4"
+  },
+  {
+   "id": "N-F4-X7100-Z900",
+   "floor": 4,
+   "x": 31,
+   "y": 17.1,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X6800-Z1098",
+   "floor": 4,
+   "x": 28,
+   "y": 17.1,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Scrub 4"
+  },
+  {
+   "id": "N-F4-X6800-Z900",
+   "floor": 4,
+   "x": 28,
+   "y": 17.1,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X7600-Z1098",
+   "floor": 4,
+   "x": 36,
+   "y": 17.1,
+   "z": -16.52,
+   "type": "room_entrance",
+   "name": "Anaesthetic 4"
+  },
+  {
+   "id": "N-F4-X7600-Z900",
+   "floor": 4,
+   "x": 36,
+   "y": 17.1,
+   "z": -18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X2000-Z4798",
+   "floor": 4,
+   "x": -20,
+   "y": 17.1,
+   "z": 20.48,
+   "type": "room_entrance",
+   "name": "Recovery (10 bays)"
+  },
+  {
+   "id": "N-F4-X2000-Z4600",
+   "floor": 4,
+   "x": -20,
+   "y": 17.1,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X1150-Z4402",
+   "floor": 4,
+   "x": -28.5,
+   "y": 17.1,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Recovery nurse"
+  },
+  {
+   "id": "N-F4-X1150-Z4600",
+   "floor": 4,
+   "x": -28.5,
+   "y": 17.1,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X3050-Z4402",
+   "floor": 4,
+   "x": -9.5,
+   "y": 17.1,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Store"
+  },
+  {
+   "id": "N-F4-X3050-Z4600",
+   "floor": 4,
+   "x": -9.5,
+   "y": 17.1,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X5750-Z4798",
+   "floor": 4,
+   "x": 17.5,
+   "y": 17.1,
+   "z": 20.48,
+   "type": "room_entrance",
+   "name": "Pre-op bays (8)"
+  },
+  {
+   "id": "N-F4-X5750-Z4600",
+   "floor": 4,
+   "x": 17.5,
+   "y": 17.1,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X5025-Z4402",
+   "floor": 4,
+   "x": 10.25,
+   "y": 17.1,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Pre-op reception"
+  },
+  {
+   "id": "N-F4-X5025-Z4600",
+   "floor": 4,
+   "x": 10.25,
+   "y": 17.1,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X6675-Z4402",
+   "floor": 4,
+   "x": 26.75,
+   "y": 17.1,
+   "z": 16.52,
+   "type": "room_entrance",
+   "name": "Changing"
+  },
+  {
+   "id": "N-F4-X6675-Z4600",
+   "floor": 4,
+   "x": 26.75,
+   "y": 17.1,
+   "z": 18.5,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X2550-Z1998",
+   "floor": 4,
+   "x": -14.5,
+   "y": 17.1,
+   "z": -7.52,
+   "type": "room_entrance",
+   "name": "Sterile store"
+  },
+  {
+   "id": "N-F4-X2550-Z1750",
+   "floor": 4,
+   "x": -14.5,
+   "y": 17.1,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X2550-Z3502",
+   "floor": 4,
+   "x": -14.5,
+   "y": 17.1,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Staff changing"
+  },
+  {
+   "id": "N-F4-X2550-Z3720",
+   "floor": 4,
+   "x": -14.5,
+   "y": 17.1,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X5450-Z1998",
+   "floor": 4,
+   "x": 14.5,
+   "y": 17.1,
+   "z": -7.52,
+   "type": "room_entrance",
+   "name": "Theatre control"
+  },
+  {
+   "id": "N-F4-X5450-Z1750",
+   "floor": 4,
+   "x": 14.5,
+   "y": 17.1,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X5450-Z3502",
+   "floor": 4,
+   "x": 14.5,
+   "y": 17.1,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Relatives’ waiting"
+  },
+  {
+   "id": "N-F4-X5450-Z3720",
+   "floor": 4,
+   "x": 14.5,
+   "y": 17.1,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X1502-Z2325",
+   "floor": 4,
+   "x": -24.98,
+   "y": 17.1,
+   "z": -4.25,
+   "type": "room_entrance",
+   "name": "Sterilization (CSSD)"
+  },
+  {
+   "id": "N-F4-X1750-Z2325",
+   "floor": 4,
+   "x": -22.5,
+   "y": 17.1,
+   "z": -4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X1502-Z3175",
+   "floor": 4,
+   "x": -24.98,
+   "y": 17.1,
+   "z": 4.25,
+   "type": "room_entrance",
+   "name": "Dirty utility and disposal"
+  },
+  {
+   "id": "N-F4-X1750-Z3175",
+   "floor": 4,
+   "x": -22.5,
+   "y": 17.1,
+   "z": 4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X6498-Z2325",
+   "floor": 4,
+   "x": 24.98,
+   "y": 17.1,
+   "z": -4.25,
+   "type": "room_entrance",
+   "name": "Equipment room"
+  },
+  {
+   "id": "N-F4-X6250-Z2325",
+   "floor": 4,
+   "x": 22.5,
+   "y": 17.1,
+   "z": -4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X6498-Z3175",
+   "floor": 4,
+   "x": 24.98,
+   "y": 17.1,
+   "z": 4.25,
+   "type": "room_entrance",
+   "name": "Surgeons’ lounge"
+  },
+  {
+   "id": "N-F4-X6250-Z3175",
+   "floor": 4,
+   "x": 22.5,
+   "y": 17.1,
+   "z": 4.25,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X250-Z1750",
+   "floor": 4,
+   "x": -37.5,
+   "y": 17.1,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X250-Z1500",
+   "floor": 4,
+   "x": -37.5,
+   "y": 17.1,
+   "z": -12.5,
+   "type": "staircase",
+   "name": "Stair A"
+  },
+  {
+   "id": "N-F4-X7750-Z3720",
+   "floor": 4,
+   "x": 37.5,
+   "y": 17.1,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X7750-Z4000",
+   "floor": 4,
+   "x": 37.5,
+   "y": 17.1,
+   "z": 12.5,
+   "type": "staircase",
+   "name": "Stair B"
+  },
+  {
+   "id": "N-F4-X3400-Z1750",
+   "floor": 4,
+   "x": -6,
+   "y": 17.1,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X3400-Z2200",
+   "floor": 4,
+   "x": -6,
+   "y": 17.1,
+   "z": -5.5,
+   "type": "elevator",
+   "name": "Bed lift L3"
+  },
+  {
+   "id": "N-F4-X3800-Z1750",
+   "floor": 4,
+   "x": -2,
+   "y": 17.1,
+   "z": -10,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X3800-Z2200",
+   "floor": 4,
+   "x": -2,
+   "y": 17.1,
+   "z": -5.5,
+   "type": "elevator",
+   "name": "Bed lift L4"
+  },
+  {
+   "id": "N-F4-X4400-Z1980",
+   "floor": 4,
+   "x": 4,
+   "y": 17.1,
+   "z": -7.7,
+   "type": "staircase",
+   "name": "Stair C"
+  },
+  {
+   "id": "N-F4-X3400-Z3720",
+   "floor": 4,
+   "x": -6,
+   "y": 17.1,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X3400-Z3200",
+   "floor": 4,
+   "x": -6,
+   "y": 17.1,
+   "z": 4.5,
+   "type": "elevator",
+   "name": "Public lift L1"
+  },
+  {
+   "id": "N-F4-X3800-Z3720",
+   "floor": 4,
+   "x": -2,
+   "y": 17.1,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X3800-Z3200",
+   "floor": 4,
+   "x": -2,
+   "y": 17.1,
+   "z": 4.5,
+   "type": "elevator",
+   "name": "Public lift L2"
+  },
+  {
+   "id": "N-F4-X4125-Z3502",
+   "floor": 4,
+   "x": 1.25,
+   "y": 17.1,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Male washroom"
+  },
+  {
+   "id": "N-F4-X4125-Z3720",
+   "floor": 4,
+   "x": 1.25,
+   "y": 17.1,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X4375-Z3502",
+   "floor": 4,
+   "x": 3.75,
+   "y": 17.1,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Female washroom"
+  },
+  {
+   "id": "N-F4-X4375-Z3720",
+   "floor": 4,
+   "x": 3.75,
+   "y": 17.1,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X4650-Z3502",
+   "floor": 4,
+   "x": 6.5,
+   "y": 17.1,
+   "z": 7.52,
+   "type": "room_entrance",
+   "name": "Accessible WC"
+  },
+  {
+   "id": "N-F4-X4650-Z3720",
+   "floor": 4,
+   "x": 6.5,
+   "y": 17.1,
+   "z": 9.7,
+   "type": "corridor"
+  },
+  {
+   "id": "N-F4-X4850-Z3720",
+   "floor": 4,
+   "x": 8.5,
+   "y": 17.1,
+   "z": 9.7,
+   "type": "destination"
+  }
+ ],
+ "edges": [
+  {
+   "from": "N-F0-X1000-Z900",
+   "to": "N-F0-X1000-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X2000-Z900",
+   "to": "N-F0-X2000-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3000-Z900",
+   "to": "N-F0-X3000-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X1167-Z900",
+   "to": "N-F0-X1167-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X2100-Z900",
+   "to": "N-F0-X2100-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3033-Z900",
+   "to": "N-F0-X3033-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3950-Z1750",
+   "to": "N-F0-X3950-Z1502",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X4850-Z900",
+   "to": "N-F0-X4850-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X5750-Z900",
+   "to": "N-F0-X5750-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X6650-Z900",
+   "to": "N-F0-X6650-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X7550-Z900",
+   "to": "N-F0-X7550-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X5025-Z900",
+   "to": "N-F0-X5025-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X5875-Z900",
+   "to": "N-F0-X5875-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X6725-Z900",
+   "to": "N-F0-X6725-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X7575-Z900",
+   "to": "N-F0-X7575-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X1000-Z4600",
+   "to": "N-F0-X1000-Z4798",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X650-Z4600",
+   "to": "N-F0-X650-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X1550-Z4600",
+   "to": "N-F0-X1550-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X6450-Z4600",
+   "to": "N-F0-X6450-Z4798",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X6550-Z4600",
+   "to": "N-F0-X6550-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X2550-Z1750",
+   "to": "N-F0-X2550-Z1998",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X2550-Z3720",
+   "to": "N-F0-X2550-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X5450-Z1750",
+   "to": "N-F0-X5450-Z1998",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X5450-Z3720",
+   "to": "N-F0-X5450-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X1750-Z2325",
+   "to": "N-F0-X1502-Z2325",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X1750-Z3175",
+   "to": "N-F0-X1502-Z3175",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X6250-Z2325",
+   "to": "N-F0-X6498-Z2325",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X6250-Z3175",
+   "to": "N-F0-X6498-Z3175",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X250-Z1750",
+   "to": "N-F0-X250-Z1500",
+   "kind": "walk",
+   "distance": 2.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X7750-Z3720",
+   "to": "N-F0-X7750-Z4000",
+   "kind": "walk",
+   "distance": 2.8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3400-Z1750",
+   "to": "N-F0-X3400-Z2200",
+   "kind": "walk",
+   "distance": 4.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3800-Z1750",
+   "to": "N-F0-X3800-Z2200",
+   "kind": "walk",
+   "distance": 4.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X4400-Z1750",
+   "to": "N-F0-X4400-Z1980",
+   "kind": "walk",
+   "distance": 2.3,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3400-Z3720",
+   "to": "N-F0-X3400-Z3200",
+   "kind": "walk",
+   "distance": 5.2,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3800-Z3720",
+   "to": "N-F0-X3800-Z3200",
+   "kind": "walk",
+   "distance": 5.2,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X4125-Z3720",
+   "to": "N-F0-X4125-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X4375-Z3720",
+   "to": "N-F0-X4375-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X4650-Z3720",
+   "to": "N-F0-X4650-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3700-Z4690",
+   "to": "N-F0-X2650-Z4690",
+   "kind": "walk",
+   "distance": 10.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3700-Z4260",
+   "to": "N-F0-X3100-Z4260",
+   "kind": "walk",
+   "distance": 6,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3700-Z5220",
+   "to": "N-F0-X4000-Z5220",
+   "kind": "walk",
+   "distance": 3,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X4000-Z5220",
+   "to": "N-F0-X4850-Z5220",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3700-Z4200",
+   "to": "N-F0-X5180-Z4200",
+   "kind": "walk",
+   "distance": 14.8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3700-Z5280",
+   "to": "N-F0-X3100-Z5280",
+   "kind": "walk",
+   "distance": 6,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X250-Z1750",
+   "to": "N-F0-X600-Z1750",
+   "kind": "walk",
+   "distance": 3.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X600-Z1750",
+   "to": "N-F0-X1750-Z1750",
+   "kind": "walk",
+   "distance": 11.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X1750-Z1750",
+   "to": "N-F0-X2550-Z1750",
+   "kind": "walk",
+   "distance": 8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X2550-Z1750",
+   "to": "N-F0-X3400-Z1750",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3400-Z1750",
+   "to": "N-F0-X3800-Z1750",
+   "kind": "walk",
+   "distance": 4,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3800-Z1750",
+   "to": "N-F0-X3950-Z1750",
+   "kind": "walk",
+   "distance": 1.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3950-Z1750",
+   "to": "N-F0-X4400-Z1750",
+   "kind": "walk",
+   "distance": 4.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X4400-Z1750",
+   "to": "N-F0-X4500-Z1750",
+   "kind": "walk",
+   "distance": 1,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X4500-Z1750",
+   "to": "N-F0-X5450-Z1750",
+   "kind": "walk",
+   "distance": 9.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X5450-Z1750",
+   "to": "N-F0-X6250-Z1750",
+   "kind": "walk",
+   "distance": 8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X1750-Z1750",
+   "to": "N-F0-X1750-Z2325",
+   "kind": "walk",
+   "distance": 5.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X1750-Z2325",
+   "to": "N-F0-X1750-Z3175",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X1750-Z3175",
+   "to": "N-F0-X1750-Z3720",
+   "kind": "walk",
+   "distance": 5.45,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X100-Z3720",
+   "to": "N-F0-X1750-Z3720",
+   "kind": "walk",
+   "distance": 16.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X1750-Z3720",
+   "to": "N-F0-X2550-Z3720",
+   "kind": "walk",
+   "distance": 8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X2550-Z3720",
+   "to": "N-F0-X3400-Z3720",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3400-Z3720",
+   "to": "N-F0-X3700-Z3720",
+   "kind": "walk",
+   "distance": 3,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3700-Z3720",
+   "to": "N-F0-X3800-Z3720",
+   "kind": "walk",
+   "distance": 1,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3800-Z3720",
+   "to": "N-F0-X4125-Z3720",
+   "kind": "walk",
+   "distance": 3.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X4125-Z3720",
+   "to": "N-F0-X4375-Z3720",
+   "kind": "walk",
+   "distance": 2.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X4375-Z3720",
+   "to": "N-F0-X4650-Z3720",
+   "kind": "walk",
+   "distance": 2.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X4650-Z3720",
+   "to": "N-F0-X4850-Z3720",
+   "kind": "walk",
+   "distance": 2,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X4850-Z3720",
+   "to": "N-F0-X5450-Z3720",
+   "kind": "walk",
+   "distance": 6,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X5450-Z3720",
+   "to": "N-F0-X5500-Z3720",
+   "kind": "walk",
+   "distance": 0.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X5500-Z3720",
+   "to": "N-F0-X6250-Z3720",
+   "kind": "walk",
+   "distance": 7.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X6250-Z3720",
+   "to": "N-F0-X7750-Z3720",
+   "kind": "walk",
+   "distance": 15,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X6250-Z1750",
+   "to": "N-F0-X6250-Z2325",
+   "kind": "walk",
+   "distance": 5.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X6250-Z2325",
+   "to": "N-F0-X6250-Z3175",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X6250-Z3175",
+   "to": "N-F0-X6250-Z3720",
+   "kind": "walk",
+   "distance": 5.45,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X600-Z900",
+   "to": "N-F0-X600-Z1750",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X600-Z900",
+   "to": "N-F0-X1000-Z900",
+   "kind": "walk",
+   "distance": 4,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X1000-Z900",
+   "to": "N-F0-X1167-Z900",
+   "kind": "walk",
+   "distance": 1.67,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X1167-Z900",
+   "to": "N-F0-X2000-Z900",
+   "kind": "walk",
+   "distance": 8.33,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X2000-Z900",
+   "to": "N-F0-X2100-Z900",
+   "kind": "walk",
+   "distance": 1,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X2100-Z900",
+   "to": "N-F0-X3000-Z900",
+   "kind": "walk",
+   "distance": 9,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3000-Z900",
+   "to": "N-F0-X3033-Z900",
+   "kind": "walk",
+   "distance": 0.33,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X4500-Z900",
+   "to": "N-F0-X4500-Z1750",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X4500-Z900",
+   "to": "N-F0-X4850-Z900",
+   "kind": "walk",
+   "distance": 3.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X4850-Z900",
+   "to": "N-F0-X5025-Z900",
+   "kind": "walk",
+   "distance": 1.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X5025-Z900",
+   "to": "N-F0-X5750-Z900",
+   "kind": "walk",
+   "distance": 7.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X5750-Z900",
+   "to": "N-F0-X5875-Z900",
+   "kind": "walk",
+   "distance": 1.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X5875-Z900",
+   "to": "N-F0-X6650-Z900",
+   "kind": "walk",
+   "distance": 7.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X6650-Z900",
+   "to": "N-F0-X6725-Z900",
+   "kind": "walk",
+   "distance": 0.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X6725-Z900",
+   "to": "N-F0-X7550-Z900",
+   "kind": "walk",
+   "distance": 8.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X7550-Z900",
+   "to": "N-F0-X7575-Z900",
+   "kind": "walk",
+   "distance": 0.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X100-Z3720",
+   "to": "N-F0-X100-Z4600",
+   "kind": "walk",
+   "distance": 8.8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X100-Z4600",
+   "to": "N-F0-X650-Z4600",
+   "kind": "walk",
+   "distance": 5.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X650-Z4600",
+   "to": "N-F0-X1000-Z4600",
+   "kind": "walk",
+   "distance": 3.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X1000-Z4600",
+   "to": "N-F0-X1550-Z4600",
+   "kind": "walk",
+   "distance": 5.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X5500-Z3720",
+   "to": "N-F0-X5500-Z4600",
+   "kind": "walk",
+   "distance": 8.8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X5500-Z4600",
+   "to": "N-F0-X6450-Z4600",
+   "kind": "walk",
+   "distance": 9.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X6450-Z4600",
+   "to": "N-F0-X6550-Z4600",
+   "kind": "walk",
+   "distance": 1,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3700-Z3720",
+   "to": "N-F0-X3700-Z4200",
+   "kind": "walk",
+   "distance": 4.8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3700-Z4200",
+   "to": "N-F0-X3700-Z4260",
+   "kind": "walk",
+   "distance": 0.6,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3700-Z4260",
+   "to": "N-F0-X3700-Z4690",
+   "kind": "walk",
+   "distance": 4.3,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3700-Z4690",
+   "to": "N-F0-X3700-Z5220",
+   "kind": "walk",
+   "distance": 5.3,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3700-Z5220",
+   "to": "N-F0-X3700-Z5280",
+   "kind": "walk",
+   "distance": 0.6,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3700-Z5280",
+   "to": "N-F0-X3700-Z5400",
+   "kind": "walk",
+   "distance": 1.2,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X1125-Z900",
+   "to": "N-F1-X1125-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X2375-Z900",
+   "to": "N-F1-X2375-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X1275-Z900",
+   "to": "N-F1-X1275-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X2425-Z900",
+   "to": "N-F1-X2425-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3625-Z900",
+   "to": "N-F1-X3625-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X4875-Z900",
+   "to": "N-F1-X4875-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3775-Z900",
+   "to": "N-F1-X3775-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X4925-Z900",
+   "to": "N-F1-X4925-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X6125-Z900",
+   "to": "N-F1-X6125-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X7375-Z900",
+   "to": "N-F1-X7375-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X6275-Z900",
+   "to": "N-F1-X6275-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X7425-Z900",
+   "to": "N-F1-X7425-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X450-Z4600",
+   "to": "N-F1-X450-Z4798",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X1350-Z4600",
+   "to": "N-F1-X1350-Z4798",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X2250-Z4600",
+   "to": "N-F1-X2250-Z4798",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3150-Z4600",
+   "to": "N-F1-X3150-Z4798",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X767-Z4600",
+   "to": "N-F1-X767-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X1900-Z4600",
+   "to": "N-F1-X1900-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3033-Z4600",
+   "to": "N-F1-X3033-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X4600-Z3720",
+   "to": "N-F1-X4600-Z3998",
+   "kind": "walk",
+   "distance": 2.78,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X6075-Z4600",
+   "to": "N-F1-X6075-Z4798",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X7025-Z4600",
+   "to": "N-F1-X7025-Z4798",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X6650-Z4600",
+   "to": "N-F1-X6650-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X2550-Z1750",
+   "to": "N-F1-X2550-Z1998",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X2550-Z3720",
+   "to": "N-F1-X2550-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X5450-Z1750",
+   "to": "N-F1-X5450-Z1998",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X5450-Z3720",
+   "to": "N-F1-X5450-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X1750-Z2325",
+   "to": "N-F1-X1502-Z2325",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X1750-Z3175",
+   "to": "N-F1-X1502-Z3175",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X6250-Z2325",
+   "to": "N-F1-X6498-Z2325",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X6250-Z3175",
+   "to": "N-F1-X6498-Z3175",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X250-Z1750",
+   "to": "N-F1-X250-Z1500",
+   "kind": "walk",
+   "distance": 2.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X7750-Z3720",
+   "to": "N-F1-X7750-Z4000",
+   "kind": "walk",
+   "distance": 2.8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3400-Z1750",
+   "to": "N-F1-X3400-Z2200",
+   "kind": "walk",
+   "distance": 4.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3800-Z1750",
+   "to": "N-F1-X3800-Z2200",
+   "kind": "walk",
+   "distance": 4.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X4400-Z1750",
+   "to": "N-F1-X4400-Z1980",
+   "kind": "walk",
+   "distance": 2.3,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3400-Z3720",
+   "to": "N-F1-X3400-Z3200",
+   "kind": "walk",
+   "distance": 5.2,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3800-Z3720",
+   "to": "N-F1-X3800-Z3200",
+   "kind": "walk",
+   "distance": 5.2,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X4125-Z3720",
+   "to": "N-F1-X4125-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X4375-Z3720",
+   "to": "N-F1-X4375-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X4650-Z3720",
+   "to": "N-F1-X4650-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X250-Z1750",
+   "to": "N-F1-X600-Z1750",
+   "kind": "walk",
+   "distance": 3.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X600-Z1750",
+   "to": "N-F1-X1750-Z1750",
+   "kind": "walk",
+   "distance": 11.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X1750-Z1750",
+   "to": "N-F1-X2550-Z1750",
+   "kind": "walk",
+   "distance": 8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X2550-Z1750",
+   "to": "N-F1-X3100-Z1750",
+   "kind": "walk",
+   "distance": 5.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3100-Z1750",
+   "to": "N-F1-X3400-Z1750",
+   "kind": "walk",
+   "distance": 3,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3400-Z1750",
+   "to": "N-F1-X3800-Z1750",
+   "kind": "walk",
+   "distance": 4,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3800-Z1750",
+   "to": "N-F1-X4400-Z1750",
+   "kind": "walk",
+   "distance": 6,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X4400-Z1750",
+   "to": "N-F1-X5450-Z1750",
+   "kind": "walk",
+   "distance": 10.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X5450-Z1750",
+   "to": "N-F1-X5600-Z1750",
+   "kind": "walk",
+   "distance": 1.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X5600-Z1750",
+   "to": "N-F1-X6250-Z1750",
+   "kind": "walk",
+   "distance": 6.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X1750-Z1750",
+   "to": "N-F1-X1750-Z2325",
+   "kind": "walk",
+   "distance": 5.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X1750-Z2325",
+   "to": "N-F1-X1750-Z3175",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X1750-Z3175",
+   "to": "N-F1-X1750-Z3720",
+   "kind": "walk",
+   "distance": 5.45,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X100-Z3720",
+   "to": "N-F1-X1750-Z3720",
+   "kind": "walk",
+   "distance": 16.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X1750-Z3720",
+   "to": "N-F1-X2550-Z3720",
+   "kind": "walk",
+   "distance": 8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X2550-Z3720",
+   "to": "N-F1-X3400-Z3720",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3400-Z3720",
+   "to": "N-F1-X3800-Z3720",
+   "kind": "walk",
+   "distance": 4,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3800-Z3720",
+   "to": "N-F1-X4125-Z3720",
+   "kind": "walk",
+   "distance": 3.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X4125-Z3720",
+   "to": "N-F1-X4375-Z3720",
+   "kind": "walk",
+   "distance": 2.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X4375-Z3720",
+   "to": "N-F1-X4600-Z3720",
+   "kind": "walk",
+   "distance": 2.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X4600-Z3720",
+   "to": "N-F1-X4650-Z3720",
+   "kind": "walk",
+   "distance": 0.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X4650-Z3720",
+   "to": "N-F1-X4850-Z3720",
+   "kind": "walk",
+   "distance": 2,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X4850-Z3720",
+   "to": "N-F1-X5450-Z3720",
+   "kind": "walk",
+   "distance": 6,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X5450-Z3720",
+   "to": "N-F1-X5700-Z3720",
+   "kind": "walk",
+   "distance": 2.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X5700-Z3720",
+   "to": "N-F1-X6250-Z3720",
+   "kind": "walk",
+   "distance": 5.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X6250-Z3720",
+   "to": "N-F1-X7750-Z3720",
+   "kind": "walk",
+   "distance": 15,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X6250-Z1750",
+   "to": "N-F1-X6250-Z2325",
+   "kind": "walk",
+   "distance": 5.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X6250-Z2325",
+   "to": "N-F1-X6250-Z3175",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X6250-Z3175",
+   "to": "N-F1-X6250-Z3720",
+   "kind": "walk",
+   "distance": 5.45,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X600-Z900",
+   "to": "N-F1-X600-Z1750",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X600-Z900",
+   "to": "N-F1-X1125-Z900",
+   "kind": "walk",
+   "distance": 5.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X1125-Z900",
+   "to": "N-F1-X1275-Z900",
+   "kind": "walk",
+   "distance": 1.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X1275-Z900",
+   "to": "N-F1-X2375-Z900",
+   "kind": "walk",
+   "distance": 11,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X2375-Z900",
+   "to": "N-F1-X2425-Z900",
+   "kind": "walk",
+   "distance": 0.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3100-Z900",
+   "to": "N-F1-X3100-Z1750",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3100-Z900",
+   "to": "N-F1-X3625-Z900",
+   "kind": "walk",
+   "distance": 5.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3625-Z900",
+   "to": "N-F1-X3775-Z900",
+   "kind": "walk",
+   "distance": 1.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3775-Z900",
+   "to": "N-F1-X4875-Z900",
+   "kind": "walk",
+   "distance": 11,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X4875-Z900",
+   "to": "N-F1-X4925-Z900",
+   "kind": "walk",
+   "distance": 0.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X5600-Z900",
+   "to": "N-F1-X5600-Z1750",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X5600-Z900",
+   "to": "N-F1-X6125-Z900",
+   "kind": "walk",
+   "distance": 5.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X6125-Z900",
+   "to": "N-F1-X6275-Z900",
+   "kind": "walk",
+   "distance": 1.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X6275-Z900",
+   "to": "N-F1-X7375-Z900",
+   "kind": "walk",
+   "distance": 11,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X7375-Z900",
+   "to": "N-F1-X7425-Z900",
+   "kind": "walk",
+   "distance": 0.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X100-Z3720",
+   "to": "N-F1-X100-Z4600",
+   "kind": "walk",
+   "distance": 8.8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X100-Z4600",
+   "to": "N-F1-X450-Z4600",
+   "kind": "walk",
+   "distance": 3.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X450-Z4600",
+   "to": "N-F1-X767-Z4600",
+   "kind": "walk",
+   "distance": 3.17,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X767-Z4600",
+   "to": "N-F1-X1350-Z4600",
+   "kind": "walk",
+   "distance": 5.83,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X1350-Z4600",
+   "to": "N-F1-X1900-Z4600",
+   "kind": "walk",
+   "distance": 5.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X1900-Z4600",
+   "to": "N-F1-X2250-Z4600",
+   "kind": "walk",
+   "distance": 3.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X2250-Z4600",
+   "to": "N-F1-X3033-Z4600",
+   "kind": "walk",
+   "distance": 7.83,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3033-Z4600",
+   "to": "N-F1-X3150-Z4600",
+   "kind": "walk",
+   "distance": 1.17,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X5700-Z3720",
+   "to": "N-F1-X5700-Z4600",
+   "kind": "walk",
+   "distance": 8.8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X5700-Z4600",
+   "to": "N-F1-X6075-Z4600",
+   "kind": "walk",
+   "distance": 3.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X6075-Z4600",
+   "to": "N-F1-X6650-Z4600",
+   "kind": "walk",
+   "distance": 5.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X6650-Z4600",
+   "to": "N-F1-X7025-Z4600",
+   "kind": "walk",
+   "distance": 3.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X975-Z900",
+   "to": "N-F2-X975-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X1925-Z900",
+   "to": "N-F2-X1925-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X2875-Z900",
+   "to": "N-F2-X2875-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X3825-Z900",
+   "to": "N-F2-X3825-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X1300-Z900",
+   "to": "N-F2-X1300-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X2500-Z900",
+   "to": "N-F2-X2500-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X3700-Z900",
+   "to": "N-F2-X3700-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X4763-Z900",
+   "to": "N-F2-X4763-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X5688-Z900",
+   "to": "N-F2-X5688-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X6613-Z900",
+   "to": "N-F2-X6613-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X7538-Z900",
+   "to": "N-F2-X7538-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X5083-Z900",
+   "to": "N-F2-X5083-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X6250-Z900",
+   "to": "N-F2-X6250-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X7417-Z900",
+   "to": "N-F2-X7417-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X1900-Z4600",
+   "to": "N-F2-X1900-Z4798",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X1100-Z4600",
+   "to": "N-F2-X1100-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X2900-Z4600",
+   "to": "N-F2-X2900-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X5650-Z4600",
+   "to": "N-F2-X5650-Z4798",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X4875-Z4600",
+   "to": "N-F2-X4875-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X6625-Z4600",
+   "to": "N-F2-X6625-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X2550-Z1750",
+   "to": "N-F2-X2550-Z1998",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X2550-Z3720",
+   "to": "N-F2-X2550-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X5450-Z1750",
+   "to": "N-F2-X5450-Z1998",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X5450-Z3720",
+   "to": "N-F2-X5450-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X1750-Z2325",
+   "to": "N-F2-X1502-Z2325",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X1750-Z3175",
+   "to": "N-F2-X1502-Z3175",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X6250-Z2325",
+   "to": "N-F2-X6498-Z2325",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X6250-Z3175",
+   "to": "N-F2-X6498-Z3175",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X250-Z1750",
+   "to": "N-F2-X250-Z1500",
+   "kind": "walk",
+   "distance": 2.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X7750-Z3720",
+   "to": "N-F2-X7750-Z4000",
+   "kind": "walk",
+   "distance": 2.8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X3400-Z1750",
+   "to": "N-F2-X3400-Z2200",
+   "kind": "walk",
+   "distance": 4.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X3800-Z1750",
+   "to": "N-F2-X3800-Z2200",
+   "kind": "walk",
+   "distance": 4.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X4400-Z1750",
+   "to": "N-F2-X4400-Z1980",
+   "kind": "walk",
+   "distance": 2.3,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X3400-Z3720",
+   "to": "N-F2-X3400-Z3200",
+   "kind": "walk",
+   "distance": 5.2,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X3800-Z3720",
+   "to": "N-F2-X3800-Z3200",
+   "kind": "walk",
+   "distance": 5.2,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X4125-Z3720",
+   "to": "N-F2-X4125-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X4375-Z3720",
+   "to": "N-F2-X4375-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X4650-Z3720",
+   "to": "N-F2-X4650-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X250-Z1750",
+   "to": "N-F2-X600-Z1750",
+   "kind": "walk",
+   "distance": 3.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X600-Z1750",
+   "to": "N-F2-X1750-Z1750",
+   "kind": "walk",
+   "distance": 11.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X1750-Z1750",
+   "to": "N-F2-X2550-Z1750",
+   "kind": "walk",
+   "distance": 8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X2550-Z1750",
+   "to": "N-F2-X3400-Z1750",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X3400-Z1750",
+   "to": "N-F2-X3800-Z1750",
+   "kind": "walk",
+   "distance": 4,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X3800-Z1750",
+   "to": "N-F2-X4400-Z1750",
+   "kind": "walk",
+   "distance": 6,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X4400-Z1750",
+   "to": "N-F2-X5450-Z1750",
+   "kind": "walk",
+   "distance": 10.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X5450-Z1750",
+   "to": "N-F2-X6250-Z1750",
+   "kind": "walk",
+   "distance": 8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X1750-Z1750",
+   "to": "N-F2-X1750-Z2325",
+   "kind": "walk",
+   "distance": 5.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X1750-Z2325",
+   "to": "N-F2-X1750-Z3175",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X1750-Z3175",
+   "to": "N-F2-X1750-Z3720",
+   "kind": "walk",
+   "distance": 5.45,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X100-Z3720",
+   "to": "N-F2-X1750-Z3720",
+   "kind": "walk",
+   "distance": 16.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X1750-Z3720",
+   "to": "N-F2-X2550-Z3720",
+   "kind": "walk",
+   "distance": 8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X2550-Z3720",
+   "to": "N-F2-X3400-Z3720",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X3400-Z3720",
+   "to": "N-F2-X3800-Z3720",
+   "kind": "walk",
+   "distance": 4,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X3800-Z3720",
+   "to": "N-F2-X3900-Z3720",
+   "kind": "walk",
+   "distance": 1,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X3900-Z3720",
+   "to": "N-F2-X4125-Z3720",
+   "kind": "walk",
+   "distance": 2.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X4125-Z3720",
+   "to": "N-F2-X4375-Z3720",
+   "kind": "walk",
+   "distance": 2.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X4375-Z3720",
+   "to": "N-F2-X4650-Z3720",
+   "kind": "walk",
+   "distance": 2.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X4650-Z3720",
+   "to": "N-F2-X4850-Z3720",
+   "kind": "walk",
+   "distance": 2,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X4850-Z3720",
+   "to": "N-F2-X5450-Z3720",
+   "kind": "walk",
+   "distance": 6,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X5450-Z3720",
+   "to": "N-F2-X6250-Z3720",
+   "kind": "walk",
+   "distance": 8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X6250-Z3720",
+   "to": "N-F2-X7750-Z3720",
+   "kind": "walk",
+   "distance": 15,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X6250-Z1750",
+   "to": "N-F2-X6250-Z2325",
+   "kind": "walk",
+   "distance": 5.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X6250-Z2325",
+   "to": "N-F2-X6250-Z3175",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X6250-Z3175",
+   "to": "N-F2-X6250-Z3720",
+   "kind": "walk",
+   "distance": 5.45,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X600-Z900",
+   "to": "N-F2-X600-Z1750",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X600-Z900",
+   "to": "N-F2-X975-Z900",
+   "kind": "walk",
+   "distance": 3.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X975-Z900",
+   "to": "N-F2-X1300-Z900",
+   "kind": "walk",
+   "distance": 3.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X1300-Z900",
+   "to": "N-F2-X1925-Z900",
+   "kind": "walk",
+   "distance": 6.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X1925-Z900",
+   "to": "N-F2-X2500-Z900",
+   "kind": "walk",
+   "distance": 5.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X2500-Z900",
+   "to": "N-F2-X2875-Z900",
+   "kind": "walk",
+   "distance": 3.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X2875-Z900",
+   "to": "N-F2-X3700-Z900",
+   "kind": "walk",
+   "distance": 8.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X3700-Z900",
+   "to": "N-F2-X3825-Z900",
+   "kind": "walk",
+   "distance": 1.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X4400-Z900",
+   "to": "N-F2-X4400-Z1750",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X4400-Z900",
+   "to": "N-F2-X4763-Z900",
+   "kind": "walk",
+   "distance": 3.63,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X4763-Z900",
+   "to": "N-F2-X5083-Z900",
+   "kind": "walk",
+   "distance": 3.21,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X5083-Z900",
+   "to": "N-F2-X5688-Z900",
+   "kind": "walk",
+   "distance": 6.04,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X5688-Z900",
+   "to": "N-F2-X6250-Z900",
+   "kind": "walk",
+   "distance": 5.63,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X6250-Z900",
+   "to": "N-F2-X6613-Z900",
+   "kind": "walk",
+   "distance": 3.63,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X6613-Z900",
+   "to": "N-F2-X7417-Z900",
+   "kind": "walk",
+   "distance": 8.04,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X7417-Z900",
+   "to": "N-F2-X7538-Z900",
+   "kind": "walk",
+   "distance": 1.21,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X100-Z3720",
+   "to": "N-F2-X100-Z4600",
+   "kind": "walk",
+   "distance": 8.8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X100-Z4600",
+   "to": "N-F2-X1100-Z4600",
+   "kind": "walk",
+   "distance": 10,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X1100-Z4600",
+   "to": "N-F2-X1900-Z4600",
+   "kind": "walk",
+   "distance": 8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X1900-Z4600",
+   "to": "N-F2-X2900-Z4600",
+   "kind": "walk",
+   "distance": 10,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X3900-Z3720",
+   "to": "N-F2-X3900-Z4600",
+   "kind": "walk",
+   "distance": 8.8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X3900-Z4600",
+   "to": "N-F2-X4875-Z4600",
+   "kind": "walk",
+   "distance": 9.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X4875-Z4600",
+   "to": "N-F2-X5650-Z4600",
+   "kind": "walk",
+   "distance": 7.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X5650-Z4600",
+   "to": "N-F2-X6625-Z4600",
+   "kind": "walk",
+   "distance": 9.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X875-Z900",
+   "to": "N-F3-X875-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X1625-Z900",
+   "to": "N-F3-X1625-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X2375-Z900",
+   "to": "N-F3-X2375-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X3125-Z900",
+   "to": "N-F3-X3125-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X3875-Z900",
+   "to": "N-F3-X3875-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X4625-Z900",
+   "to": "N-F3-X4625-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X1238-Z900",
+   "to": "N-F3-X1238-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X2313-Z900",
+   "to": "N-F3-X2313-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X3388-Z900",
+   "to": "N-F3-X3388-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X4463-Z900",
+   "to": "N-F3-X4463-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X5500-Z900",
+   "to": "N-F3-X5500-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X6500-Z900",
+   "to": "N-F3-X6500-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X7500-Z900",
+   "to": "N-F3-X7500-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X5900-Z900",
+   "to": "N-F3-X5900-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X7300-Z900",
+   "to": "N-F3-X7300-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X500-Z4600",
+   "to": "N-F3-X500-Z4798",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X1500-Z4600",
+   "to": "N-F3-X1500-Z4798",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X2500-Z4600",
+   "to": "N-F3-X2500-Z4798",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X667-Z4600",
+   "to": "N-F3-X667-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X1600-Z4600",
+   "to": "N-F3-X1600-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X2533-Z4600",
+   "to": "N-F3-X2533-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X4200-Z3720",
+   "to": "N-F3-X4200-Z3998",
+   "kind": "walk",
+   "distance": 2.78,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X5925-Z4600",
+   "to": "N-F3-X5925-Z4798",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X6975-Z4600",
+   "to": "N-F3-X6975-Z4798",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X6550-Z4600",
+   "to": "N-F3-X6550-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X2550-Z1750",
+   "to": "N-F3-X2550-Z1998",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X2550-Z3720",
+   "to": "N-F3-X2550-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X5450-Z1750",
+   "to": "N-F3-X5450-Z1998",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X5450-Z3720",
+   "to": "N-F3-X5450-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X1750-Z2325",
+   "to": "N-F3-X1502-Z2325",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X1750-Z3175",
+   "to": "N-F3-X1502-Z3175",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X6250-Z2325",
+   "to": "N-F3-X6498-Z2325",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X6250-Z3175",
+   "to": "N-F3-X6498-Z3175",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X250-Z1750",
+   "to": "N-F3-X250-Z1500",
+   "kind": "walk",
+   "distance": 2.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X7750-Z3720",
+   "to": "N-F3-X7750-Z4000",
+   "kind": "walk",
+   "distance": 2.8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X3400-Z1750",
+   "to": "N-F3-X3400-Z2200",
+   "kind": "walk",
+   "distance": 4.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X3800-Z1750",
+   "to": "N-F3-X3800-Z2200",
+   "kind": "walk",
+   "distance": 4.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X4400-Z1750",
+   "to": "N-F3-X4400-Z1980",
+   "kind": "walk",
+   "distance": 2.3,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X3400-Z3720",
+   "to": "N-F3-X3400-Z3200",
+   "kind": "walk",
+   "distance": 5.2,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X3800-Z3720",
+   "to": "N-F3-X3800-Z3200",
+   "kind": "walk",
+   "distance": 5.2,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X4125-Z3720",
+   "to": "N-F3-X4125-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X4375-Z3720",
+   "to": "N-F3-X4375-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X4650-Z3720",
+   "to": "N-F3-X4650-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X250-Z1750",
+   "to": "N-F3-X600-Z1750",
+   "kind": "walk",
+   "distance": 3.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X600-Z1750",
+   "to": "N-F3-X1750-Z1750",
+   "kind": "walk",
+   "distance": 11.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X1750-Z1750",
+   "to": "N-F3-X2550-Z1750",
+   "kind": "walk",
+   "distance": 8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X2550-Z1750",
+   "to": "N-F3-X3400-Z1750",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X3400-Z1750",
+   "to": "N-F3-X3800-Z1750",
+   "kind": "walk",
+   "distance": 4,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X3800-Z1750",
+   "to": "N-F3-X4400-Z1750",
+   "kind": "walk",
+   "distance": 6,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X4400-Z1750",
+   "to": "N-F3-X5100-Z1750",
+   "kind": "walk",
+   "distance": 7,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X5100-Z1750",
+   "to": "N-F3-X5450-Z1750",
+   "kind": "walk",
+   "distance": 3.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X5450-Z1750",
+   "to": "N-F3-X6250-Z1750",
+   "kind": "walk",
+   "distance": 8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X1750-Z1750",
+   "to": "N-F3-X1750-Z2325",
+   "kind": "walk",
+   "distance": 5.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X1750-Z2325",
+   "to": "N-F3-X1750-Z3175",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X1750-Z3175",
+   "to": "N-F3-X1750-Z3720",
+   "kind": "walk",
+   "distance": 5.45,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X100-Z3720",
+   "to": "N-F3-X1750-Z3720",
+   "kind": "walk",
+   "distance": 16.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X1750-Z3720",
+   "to": "N-F3-X2550-Z3720",
+   "kind": "walk",
+   "distance": 8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X2550-Z3720",
+   "to": "N-F3-X3400-Z3720",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X3400-Z3720",
+   "to": "N-F3-X3800-Z3720",
+   "kind": "walk",
+   "distance": 4,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X3800-Z3720",
+   "to": "N-F3-X4125-Z3720",
+   "kind": "walk",
+   "distance": 3.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X4125-Z3720",
+   "to": "N-F3-X4200-Z3720",
+   "kind": "walk",
+   "distance": 0.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X4200-Z3720",
+   "to": "N-F3-X4375-Z3720",
+   "kind": "walk",
+   "distance": 1.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X4375-Z3720",
+   "to": "N-F3-X4650-Z3720",
+   "kind": "walk",
+   "distance": 2.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X4650-Z3720",
+   "to": "N-F3-X4850-Z3720",
+   "kind": "walk",
+   "distance": 2,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X4850-Z3720",
+   "to": "N-F3-X5450-Z3720",
+   "kind": "walk",
+   "distance": 6,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X5450-Z3720",
+   "to": "N-F3-X5500-Z3720",
+   "kind": "walk",
+   "distance": 0.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X5500-Z3720",
+   "to": "N-F3-X6250-Z3720",
+   "kind": "walk",
+   "distance": 7.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X6250-Z3720",
+   "to": "N-F3-X7750-Z3720",
+   "kind": "walk",
+   "distance": 15,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X6250-Z1750",
+   "to": "N-F3-X6250-Z2325",
+   "kind": "walk",
+   "distance": 5.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X6250-Z2325",
+   "to": "N-F3-X6250-Z3175",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X6250-Z3175",
+   "to": "N-F3-X6250-Z3720",
+   "kind": "walk",
+   "distance": 5.45,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X600-Z900",
+   "to": "N-F3-X600-Z1750",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X600-Z900",
+   "to": "N-F3-X875-Z900",
+   "kind": "walk",
+   "distance": 2.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X875-Z900",
+   "to": "N-F3-X1238-Z900",
+   "kind": "walk",
+   "distance": 3.63,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X1238-Z900",
+   "to": "N-F3-X1625-Z900",
+   "kind": "walk",
+   "distance": 3.88,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X1625-Z900",
+   "to": "N-F3-X2313-Z900",
+   "kind": "walk",
+   "distance": 6.88,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X2313-Z900",
+   "to": "N-F3-X2375-Z900",
+   "kind": "walk",
+   "distance": 0.63,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X2375-Z900",
+   "to": "N-F3-X3125-Z900",
+   "kind": "walk",
+   "distance": 7.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X3125-Z900",
+   "to": "N-F3-X3388-Z900",
+   "kind": "walk",
+   "distance": 2.63,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X3388-Z900",
+   "to": "N-F3-X3875-Z900",
+   "kind": "walk",
+   "distance": 4.88,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X3875-Z900",
+   "to": "N-F3-X4463-Z900",
+   "kind": "walk",
+   "distance": 5.88,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X4463-Z900",
+   "to": "N-F3-X4625-Z900",
+   "kind": "walk",
+   "distance": 1.63,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X5100-Z900",
+   "to": "N-F3-X5100-Z1750",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X5100-Z900",
+   "to": "N-F3-X5500-Z900",
+   "kind": "walk",
+   "distance": 4,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X5500-Z900",
+   "to": "N-F3-X5900-Z900",
+   "kind": "walk",
+   "distance": 4,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X5900-Z900",
+   "to": "N-F3-X6500-Z900",
+   "kind": "walk",
+   "distance": 6,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X6500-Z900",
+   "to": "N-F3-X7300-Z900",
+   "kind": "walk",
+   "distance": 8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X7300-Z900",
+   "to": "N-F3-X7500-Z900",
+   "kind": "walk",
+   "distance": 2,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X100-Z3720",
+   "to": "N-F3-X100-Z4600",
+   "kind": "walk",
+   "distance": 8.8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X100-Z4600",
+   "to": "N-F3-X500-Z4600",
+   "kind": "walk",
+   "distance": 4,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X500-Z4600",
+   "to": "N-F3-X667-Z4600",
+   "kind": "walk",
+   "distance": 1.67,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X667-Z4600",
+   "to": "N-F3-X1500-Z4600",
+   "kind": "walk",
+   "distance": 8.33,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X1500-Z4600",
+   "to": "N-F3-X1600-Z4600",
+   "kind": "walk",
+   "distance": 1,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X1600-Z4600",
+   "to": "N-F3-X2500-Z4600",
+   "kind": "walk",
+   "distance": 9,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X2500-Z4600",
+   "to": "N-F3-X2533-Z4600",
+   "kind": "walk",
+   "distance": 0.33,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X5500-Z3720",
+   "to": "N-F3-X5500-Z4600",
+   "kind": "walk",
+   "distance": 8.8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X5500-Z4600",
+   "to": "N-F3-X5925-Z4600",
+   "kind": "walk",
+   "distance": 4.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X5925-Z4600",
+   "to": "N-F3-X6550-Z4600",
+   "kind": "walk",
+   "distance": 6.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X6550-Z4600",
+   "to": "N-F3-X6975-Z4600",
+   "kind": "walk",
+   "distance": 4.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X1450-Z900",
+   "to": "N-F4-X1450-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X1125-Z900",
+   "to": "N-F4-X1125-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X1975-Z900",
+   "to": "N-F4-X1975-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X3350-Z900",
+   "to": "N-F4-X3350-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X3025-Z900",
+   "to": "N-F4-X3025-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X3875-Z900",
+   "to": "N-F4-X3875-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X5250-Z900",
+   "to": "N-F4-X5250-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X4925-Z900",
+   "to": "N-F4-X4925-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X5775-Z900",
+   "to": "N-F4-X5775-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X7100-Z900",
+   "to": "N-F4-X7100-Z702",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X6800-Z900",
+   "to": "N-F4-X6800-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X7600-Z900",
+   "to": "N-F4-X7600-Z1098",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X2000-Z4600",
+   "to": "N-F4-X2000-Z4798",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X1150-Z4600",
+   "to": "N-F4-X1150-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X3050-Z4600",
+   "to": "N-F4-X3050-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X5750-Z4600",
+   "to": "N-F4-X5750-Z4798",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X5025-Z4600",
+   "to": "N-F4-X5025-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X6675-Z4600",
+   "to": "N-F4-X6675-Z4402",
+   "kind": "walk",
+   "distance": 1.98,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X2550-Z1750",
+   "to": "N-F4-X2550-Z1998",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X2550-Z3720",
+   "to": "N-F4-X2550-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X5450-Z1750",
+   "to": "N-F4-X5450-Z1998",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X5450-Z3720",
+   "to": "N-F4-X5450-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X1750-Z2325",
+   "to": "N-F4-X1502-Z2325",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X1750-Z3175",
+   "to": "N-F4-X1502-Z3175",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X6250-Z2325",
+   "to": "N-F4-X6498-Z2325",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X6250-Z3175",
+   "to": "N-F4-X6498-Z3175",
+   "kind": "walk",
+   "distance": 2.48,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X250-Z1750",
+   "to": "N-F4-X250-Z1500",
+   "kind": "walk",
+   "distance": 2.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X7750-Z3720",
+   "to": "N-F4-X7750-Z4000",
+   "kind": "walk",
+   "distance": 2.8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X3400-Z1750",
+   "to": "N-F4-X3400-Z2200",
+   "kind": "walk",
+   "distance": 4.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X3800-Z1750",
+   "to": "N-F4-X3800-Z2200",
+   "kind": "walk",
+   "distance": 4.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X4400-Z1750",
+   "to": "N-F4-X4400-Z1980",
+   "kind": "walk",
+   "distance": 2.3,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X3400-Z3720",
+   "to": "N-F4-X3400-Z3200",
+   "kind": "walk",
+   "distance": 5.2,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X3800-Z3720",
+   "to": "N-F4-X3800-Z3200",
+   "kind": "walk",
+   "distance": 5.2,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X4125-Z3720",
+   "to": "N-F4-X4125-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X4375-Z3720",
+   "to": "N-F4-X4375-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X4650-Z3720",
+   "to": "N-F4-X4650-Z3502",
+   "kind": "walk",
+   "distance": 2.18,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X250-Z1750",
+   "to": "N-F4-X600-Z1750",
+   "kind": "walk",
+   "distance": 3.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X600-Z1750",
+   "to": "N-F4-X1750-Z1750",
+   "kind": "walk",
+   "distance": 11.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X1750-Z1750",
+   "to": "N-F4-X2500-Z1750",
+   "kind": "walk",
+   "distance": 7.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X2500-Z1750",
+   "to": "N-F4-X2550-Z1750",
+   "kind": "walk",
+   "distance": 0.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X2550-Z1750",
+   "to": "N-F4-X3400-Z1750",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X3400-Z1750",
+   "to": "N-F4-X3800-Z1750",
+   "kind": "walk",
+   "distance": 4,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X3800-Z1750",
+   "to": "N-F4-X4400-Z1750",
+   "kind": "walk",
+   "distance": 6,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X4400-Z1750",
+   "to": "N-F4-X5450-Z1750",
+   "kind": "walk",
+   "distance": 10.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X5450-Z1750",
+   "to": "N-F4-X6250-Z1750",
+   "kind": "walk",
+   "distance": 8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X6250-Z1750",
+   "to": "N-F4-X6300-Z1750",
+   "kind": "walk",
+   "distance": 0.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X1750-Z1750",
+   "to": "N-F4-X1750-Z2325",
+   "kind": "walk",
+   "distance": 5.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X1750-Z2325",
+   "to": "N-F4-X1750-Z3175",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X1750-Z3175",
+   "to": "N-F4-X1750-Z3720",
+   "kind": "walk",
+   "distance": 5.45,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X100-Z3720",
+   "to": "N-F4-X1750-Z3720",
+   "kind": "walk",
+   "distance": 16.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X1750-Z3720",
+   "to": "N-F4-X2550-Z3720",
+   "kind": "walk",
+   "distance": 8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X2550-Z3720",
+   "to": "N-F4-X3400-Z3720",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X3400-Z3720",
+   "to": "N-F4-X3800-Z3720",
+   "kind": "walk",
+   "distance": 4,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X3800-Z3720",
+   "to": "N-F4-X4100-Z3720",
+   "kind": "walk",
+   "distance": 3,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X4100-Z3720",
+   "to": "N-F4-X4125-Z3720",
+   "kind": "walk",
+   "distance": 0.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X4125-Z3720",
+   "to": "N-F4-X4375-Z3720",
+   "kind": "walk",
+   "distance": 2.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X4375-Z3720",
+   "to": "N-F4-X4650-Z3720",
+   "kind": "walk",
+   "distance": 2.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X4650-Z3720",
+   "to": "N-F4-X4850-Z3720",
+   "kind": "walk",
+   "distance": 2,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X4850-Z3720",
+   "to": "N-F4-X5450-Z3720",
+   "kind": "walk",
+   "distance": 6,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X5450-Z3720",
+   "to": "N-F4-X6250-Z3720",
+   "kind": "walk",
+   "distance": 8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X6250-Z3720",
+   "to": "N-F4-X7750-Z3720",
+   "kind": "walk",
+   "distance": 15,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X6250-Z1750",
+   "to": "N-F4-X6250-Z2325",
+   "kind": "walk",
+   "distance": 5.75,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X6250-Z2325",
+   "to": "N-F4-X6250-Z3175",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X6250-Z3175",
+   "to": "N-F4-X6250-Z3720",
+   "kind": "walk",
+   "distance": 5.45,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X600-Z900",
+   "to": "N-F4-X600-Z1750",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X600-Z900",
+   "to": "N-F4-X1125-Z900",
+   "kind": "walk",
+   "distance": 5.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X1125-Z900",
+   "to": "N-F4-X1450-Z900",
+   "kind": "walk",
+   "distance": 3.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X1450-Z900",
+   "to": "N-F4-X1975-Z900",
+   "kind": "walk",
+   "distance": 5.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X2500-Z900",
+   "to": "N-F4-X2500-Z1750",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X2500-Z900",
+   "to": "N-F4-X3025-Z900",
+   "kind": "walk",
+   "distance": 5.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X3025-Z900",
+   "to": "N-F4-X3350-Z900",
+   "kind": "walk",
+   "distance": 3.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X3350-Z900",
+   "to": "N-F4-X3875-Z900",
+   "kind": "walk",
+   "distance": 5.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X4400-Z900",
+   "to": "N-F4-X4400-Z1750",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X4400-Z900",
+   "to": "N-F4-X4925-Z900",
+   "kind": "walk",
+   "distance": 5.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X4925-Z900",
+   "to": "N-F4-X5250-Z900",
+   "kind": "walk",
+   "distance": 3.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X5250-Z900",
+   "to": "N-F4-X5775-Z900",
+   "kind": "walk",
+   "distance": 5.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X6300-Z900",
+   "to": "N-F4-X6300-Z1750",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X6300-Z900",
+   "to": "N-F4-X6800-Z900",
+   "kind": "walk",
+   "distance": 5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X6800-Z900",
+   "to": "N-F4-X7100-Z900",
+   "kind": "walk",
+   "distance": 3,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X7100-Z900",
+   "to": "N-F4-X7600-Z900",
+   "kind": "walk",
+   "distance": 5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X100-Z3720",
+   "to": "N-F4-X100-Z4600",
+   "kind": "walk",
+   "distance": 8.8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X100-Z4600",
+   "to": "N-F4-X1150-Z4600",
+   "kind": "walk",
+   "distance": 10.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X1150-Z4600",
+   "to": "N-F4-X2000-Z4600",
+   "kind": "walk",
+   "distance": 8.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X2000-Z4600",
+   "to": "N-F4-X3050-Z4600",
+   "kind": "walk",
+   "distance": 10.5,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X4100-Z3720",
+   "to": "N-F4-X4100-Z4600",
+   "kind": "walk",
+   "distance": 8.8,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X4100-Z4600",
+   "to": "N-F4-X5025-Z4600",
+   "kind": "walk",
+   "distance": 9.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X5025-Z4600",
+   "to": "N-F4-X5750-Z4600",
+   "kind": "walk",
+   "distance": 7.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F4-X5750-Z4600",
+   "to": "N-F4-X6675-Z4600",
+   "kind": "walk",
+   "distance": 9.25,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X250-Z1500",
+   "to": "N-F1-X250-Z1500",
+   "kind": "stairs",
+   "via": "Stair A",
+   "waypoints": [
+    [
+     -37.5,
+     -12.5
+    ],
+    [
+     -38.5,
+     -12.5
+    ],
+    [
+     -38.5,
+     -26.7
+    ],
+    [
+     -36.5,
+     -26.7
+    ],
+    [
+     -36.5,
+     -12.5
+    ],
+    [
+     -37.5,
+     -12.5
+    ]
+   ],
+   "distance": 0,
+   "stepFree": false,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X7750-Z4000",
+   "to": "N-F1-X7750-Z4000",
+   "kind": "stairs",
+   "via": "Stair B",
+   "waypoints": [
+    [
+     37.5,
+     12.5
+    ],
+    [
+     36.5,
+     12.5
+    ],
+    [
+     36.5,
+     26.700000000000003
+    ],
+    [
+     38.5,
+     26.700000000000003
+    ],
+    [
+     38.5,
+     12.5
+    ],
+    [
+     37.5,
+     12.5
+    ]
+   ],
+   "distance": 0,
+   "stepFree": false,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3400-Z2200",
+   "to": "N-F1-X3400-Z2200",
+   "kind": "lift",
+   "via": "Bed lift L3",
+   "distance": 0,
+   "stepFree": true,
+   "visitor": false
+  },
+  {
+   "from": "N-F0-X3800-Z2200",
+   "to": "N-F1-X3800-Z2200",
+   "kind": "lift",
+   "via": "Bed lift L4",
+   "distance": 0,
+   "stepFree": true,
+   "visitor": false
+  },
+  {
+   "from": "N-F0-X4400-Z1980",
+   "to": "N-F1-X4400-Z1980",
+   "kind": "stairs",
+   "via": "Stair C",
+   "waypoints": [
+    [
+     4,
+     -7.699999999999999
+    ],
+    [
+     2.3999999999999986,
+     -7.699999999999999
+    ],
+    [
+     2.3999999999999986,
+     -3.3000000000000007
+    ],
+    [
+     5.600000000000001,
+     -3.3000000000000007
+    ],
+    [
+     5.600000000000001,
+     -7.699999999999999
+    ],
+    [
+     4,
+     -7.699999999999999
+    ]
+   ],
+   "distance": 0,
+   "stepFree": false,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3400-Z3200",
+   "to": "N-F1-X3400-Z3200",
+   "kind": "lift",
+   "via": "Public lift L1",
+   "distance": 0,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F0-X3800-Z3200",
+   "to": "N-F1-X3800-Z3200",
+   "kind": "lift",
+   "via": "Public lift L2",
+   "distance": 0,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X250-Z1500",
+   "to": "N-F2-X250-Z1500",
+   "kind": "stairs",
+   "via": "Stair A",
+   "waypoints": [
+    [
+     -37.5,
+     -12.5
+    ],
+    [
+     -38.5,
+     -12.5
+    ],
+    [
+     -38.5,
+     -26.7
+    ],
+    [
+     -36.5,
+     -26.7
+    ],
+    [
+     -36.5,
+     -12.5
+    ],
+    [
+     -37.5,
+     -12.5
+    ]
+   ],
+   "distance": 0,
+   "stepFree": false,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X7750-Z4000",
+   "to": "N-F2-X7750-Z4000",
+   "kind": "stairs",
+   "via": "Stair B",
+   "waypoints": [
+    [
+     37.5,
+     12.5
+    ],
+    [
+     36.5,
+     12.5
+    ],
+    [
+     36.5,
+     26.700000000000003
+    ],
+    [
+     38.5,
+     26.700000000000003
+    ],
+    [
+     38.5,
+     12.5
+    ],
+    [
+     37.5,
+     12.5
+    ]
+   ],
+   "distance": 0,
+   "stepFree": false,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3400-Z2200",
+   "to": "N-F2-X3400-Z2200",
+   "kind": "lift",
+   "via": "Bed lift L3",
+   "distance": 0,
+   "stepFree": true,
+   "visitor": false
+  },
+  {
+   "from": "N-F1-X3800-Z2200",
+   "to": "N-F2-X3800-Z2200",
+   "kind": "lift",
+   "via": "Bed lift L4",
+   "distance": 0,
+   "stepFree": true,
+   "visitor": false
+  },
+  {
+   "from": "N-F1-X4400-Z1980",
+   "to": "N-F2-X4400-Z1980",
+   "kind": "stairs",
+   "via": "Stair C",
+   "waypoints": [
+    [
+     4,
+     -7.699999999999999
+    ],
+    [
+     2.3999999999999986,
+     -7.699999999999999
+    ],
+    [
+     2.3999999999999986,
+     -3.3000000000000007
+    ],
+    [
+     5.600000000000001,
+     -3.3000000000000007
+    ],
+    [
+     5.600000000000001,
+     -7.699999999999999
+    ],
+    [
+     4,
+     -7.699999999999999
+    ]
+   ],
+   "distance": 0,
+   "stepFree": false,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3400-Z3200",
+   "to": "N-F2-X3400-Z3200",
+   "kind": "lift",
+   "via": "Public lift L1",
+   "distance": 0,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F1-X3800-Z3200",
+   "to": "N-F2-X3800-Z3200",
+   "kind": "lift",
+   "via": "Public lift L2",
+   "distance": 0,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X250-Z1500",
+   "to": "N-F3-X250-Z1500",
+   "kind": "stairs",
+   "via": "Stair A",
+   "waypoints": [
+    [
+     -37.5,
+     -12.5
+    ],
+    [
+     -38.5,
+     -12.5
+    ],
+    [
+     -38.5,
+     -26.7
+    ],
+    [
+     -36.5,
+     -26.7
+    ],
+    [
+     -36.5,
+     -12.5
+    ],
+    [
+     -37.5,
+     -12.5
+    ]
+   ],
+   "distance": 0,
+   "stepFree": false,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X7750-Z4000",
+   "to": "N-F3-X7750-Z4000",
+   "kind": "stairs",
+   "via": "Stair B",
+   "waypoints": [
+    [
+     37.5,
+     12.5
+    ],
+    [
+     36.5,
+     12.5
+    ],
+    [
+     36.5,
+     26.700000000000003
+    ],
+    [
+     38.5,
+     26.700000000000003
+    ],
+    [
+     38.5,
+     12.5
+    ],
+    [
+     37.5,
+     12.5
+    ]
+   ],
+   "distance": 0,
+   "stepFree": false,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X3400-Z2200",
+   "to": "N-F3-X3400-Z2200",
+   "kind": "lift",
+   "via": "Bed lift L3",
+   "distance": 0,
+   "stepFree": true,
+   "visitor": false
+  },
+  {
+   "from": "N-F2-X3800-Z2200",
+   "to": "N-F3-X3800-Z2200",
+   "kind": "lift",
+   "via": "Bed lift L4",
+   "distance": 0,
+   "stepFree": true,
+   "visitor": false
+  },
+  {
+   "from": "N-F2-X4400-Z1980",
+   "to": "N-F3-X4400-Z1980",
+   "kind": "stairs",
+   "via": "Stair C",
+   "waypoints": [
+    [
+     4,
+     -7.699999999999999
+    ],
+    [
+     2.3999999999999986,
+     -7.699999999999999
+    ],
+    [
+     2.3999999999999986,
+     -3.3000000000000007
+    ],
+    [
+     5.600000000000001,
+     -3.3000000000000007
+    ],
+    [
+     5.600000000000001,
+     -7.699999999999999
+    ],
+    [
+     4,
+     -7.699999999999999
+    ]
+   ],
+   "distance": 0,
+   "stepFree": false,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X3400-Z3200",
+   "to": "N-F3-X3400-Z3200",
+   "kind": "lift",
+   "via": "Public lift L1",
+   "distance": 0,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F2-X3800-Z3200",
+   "to": "N-F3-X3800-Z3200",
+   "kind": "lift",
+   "via": "Public lift L2",
+   "distance": 0,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X250-Z1500",
+   "to": "N-F4-X250-Z1500",
+   "kind": "stairs",
+   "via": "Stair A",
+   "waypoints": [
+    [
+     -37.5,
+     -12.5
+    ],
+    [
+     -38.5,
+     -12.5
+    ],
+    [
+     -38.5,
+     -26.7
+    ],
+    [
+     -36.5,
+     -26.7
+    ],
+    [
+     -36.5,
+     -12.5
+    ],
+    [
+     -37.5,
+     -12.5
+    ]
+   ],
+   "distance": 0,
+   "stepFree": false,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X7750-Z4000",
+   "to": "N-F4-X7750-Z4000",
+   "kind": "stairs",
+   "via": "Stair B",
+   "waypoints": [
+    [
+     37.5,
+     12.5
+    ],
+    [
+     36.5,
+     12.5
+    ],
+    [
+     36.5,
+     26.700000000000003
+    ],
+    [
+     38.5,
+     26.700000000000003
+    ],
+    [
+     38.5,
+     12.5
+    ],
+    [
+     37.5,
+     12.5
+    ]
+   ],
+   "distance": 0,
+   "stepFree": false,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X3400-Z2200",
+   "to": "N-F4-X3400-Z2200",
+   "kind": "lift",
+   "via": "Bed lift L3",
+   "distance": 0,
+   "stepFree": true,
+   "visitor": false
+  },
+  {
+   "from": "N-F3-X3800-Z2200",
+   "to": "N-F4-X3800-Z2200",
+   "kind": "lift",
+   "via": "Bed lift L4",
+   "distance": 0,
+   "stepFree": true,
+   "visitor": false
+  },
+  {
+   "from": "N-F3-X4400-Z1980",
+   "to": "N-F4-X4400-Z1980",
+   "kind": "stairs",
+   "via": "Stair C",
+   "waypoints": [
+    [
+     4,
+     -7.699999999999999
+    ],
+    [
+     2.3999999999999986,
+     -7.699999999999999
+    ],
+    [
+     2.3999999999999986,
+     -3.3000000000000007
+    ],
+    [
+     5.600000000000001,
+     -3.3000000000000007
+    ],
+    [
+     5.600000000000001,
+     -7.699999999999999
+    ],
+    [
+     4,
+     -7.699999999999999
+    ]
+   ],
+   "distance": 0,
+   "stepFree": false,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X3400-Z3200",
+   "to": "N-F4-X3400-Z3200",
+   "kind": "lift",
+   "via": "Public lift L1",
+   "distance": 0,
+   "stepFree": true,
+   "visitor": true
+  },
+  {
+   "from": "N-F3-X3800-Z3200",
+   "to": "N-F4-X3800-Z3200",
+   "kind": "lift",
+   "via": "Public lift L2",
+   "distance": 0,
+   "stepFree": true,
+   "visitor": true
+  }
+ ],
+ "destinations": [
+  {
+   "name": "Reception",
+   "node": "N-F0-X2650-Z4690"
+  },
+  {
+   "name": "Information desk",
+   "node": "N-F0-X3100-Z4260"
+  },
+  {
+   "name": "Billing counter",
+   "node": "N-F0-X4850-Z5220"
+  },
+  {
+   "name": "ATM",
+   "node": "N-F0-X5180-Z4200"
+  },
+  {
+   "name": "Wheelchair station",
+   "node": "N-F0-X3100-Z5280"
+  },
+  {
+   "name": "Main entrance",
+   "node": "N-F0-X3700-Z5400"
+  },
+  {
+   "name": "Drinking water, ground floor",
+   "node": "N-F0-X4850-Z3720"
+  },
+  {
+   "name": "Drinking water, floor 1",
+   "node": "N-F1-X4850-Z3720"
+  },
+  {
+   "name": "Drinking water, floor 2",
+   "node": "N-F2-X4850-Z3720"
+  },
+  {
+   "name": "Drinking water, floor 3",
+   "node": "N-F3-X4850-Z3720"
+  },
+  {
+   "name": "Drinking water, floor 4",
+   "node": "N-F4-X4850-Z3720"
+  },
+  {
+   "name": "Emergency",
+   "node": "N-F0-X1167-Z1098"
+  },
+  {
+   "name": "Radiology",
+   "node": "N-F0-X5025-Z1098"
+  },
+  {
+   "name": "Laboratory",
+   "node": "N-F0-X650-Z4402"
+  },
+  {
+   "name": "Pharmacy",
+   "node": "N-F0-X6550-Z4402"
+  },
+  {
+   "name": "Consultation rooms",
+   "node": "N-F1-X450-Z4798"
+  },
+  {
+   "name": "Patient wards",
+   "node": "N-F1-X1125-Z702"
+  },
+  {
+   "name": "Cardiology",
+   "node": "N-F2-X1300-Z1098"
+  },
+  {
+   "name": "Neurology",
+   "node": "N-F2-X5083-Z1098"
+  },
+  {
+   "name": "ICU (family waiting)",
+   "node": "N-F3-X4200-Z3998"
+  },
+  {
+   "name": "Surgery (relatives’ waiting)",
+   "node": "N-F4-X5450-Z3502"
+  },
+  {
+   "name": "Emergency bay 1 (G-002)",
+   "node": "N-F0-X2000-Z702"
+  },
+  {
+   "name": "Emergency bay 2 (G-003)",
+   "node": "N-F0-X3000-Z702"
+  },
+  {
+   "name": "Triage (G-004)",
+   "node": "N-F0-X1167-Z1098"
+  },
+  {
+   "name": "Exam 1 (G-005)",
+   "node": "N-F0-X2100-Z1098"
+  },
+  {
+   "name": "Exam 2 (G-006)",
+   "node": "N-F0-X3033-Z1098"
+  },
+  {
+   "name": "Ultrasound (G-011)",
+   "node": "N-F0-X7550-Z702"
+  },
+  {
+   "name": "Imaging reception (G-012)",
+   "node": "N-F0-X5025-Z1098"
+  },
+  {
+   "name": "Sample collection (G-017)",
+   "node": "N-F0-X650-Z4402"
+  },
+  {
+   "name": "Lab reception (G-018)",
+   "node": "N-F0-X1550-Z4402"
+  },
+  {
+   "name": "Pharmacy counter (G-021)",
+   "node": "N-F0-X6550-Z4402"
+  },
+  {
+   "name": "Cafeteria (G-023)",
+   "node": "N-F0-X2550-Z3502"
+  },
+  {
+   "name": "Emergency observation (G-027)",
+   "node": "N-F0-X1502-Z3175"
+  },
+  {
+   "name": "Imaging waiting (G-028)",
+   "node": "N-F0-X6498-Z2325"
+  },
+  {
+   "name": "Male washroom (G-038)",
+   "node": "N-F0-X4125-Z3502"
+  },
+  {
+   "name": "Female washroom (G-039)",
+   "node": "N-F0-X4375-Z3502"
+  },
+  {
+   "name": "Accessible WC (G-040)",
+   "node": "N-F0-X4650-Z3502"
+  },
+  {
+   "name": "Ward A (4 beds) (1-001)",
+   "node": "N-F1-X1125-Z702"
+  },
+  {
+   "name": "Ward B (4 beds) (1-002)",
+   "node": "N-F1-X2375-Z702"
+  },
+  {
+   "name": "Toilets (1-003)",
+   "node": "N-F1-X1275-Z1098"
+  },
+  {
+   "name": "Ward C (4 beds) (1-005)",
+   "node": "N-F1-X3625-Z702"
+  },
+  {
+   "name": "Ward D (4 beds) (1-006)",
+   "node": "N-F1-X4875-Z702"
+  },
+  {
+   "name": "Toilets (1-007)",
+   "node": "N-F1-X3775-Z1098"
+  },
+  {
+   "name": "Treatment (1-008)",
+   "node": "N-F1-X4925-Z1098"
+  },
+  {
+   "name": "Ward E (4 beds) (1-009)",
+   "node": "N-F1-X6125-Z702"
+  },
+  {
+   "name": "Ward F (4 beds) (1-010)",
+   "node": "N-F1-X7375-Z702"
+  },
+  {
+   "name": "Toilets (1-011)",
+   "node": "N-F1-X6275-Z1098"
+  },
+  {
+   "name": "Consult 1 (1-013)",
+   "node": "N-F1-X450-Z4798"
+  },
+  {
+   "name": "Consult 2 (1-014)",
+   "node": "N-F1-X1350-Z4798"
+  },
+  {
+   "name": "Consult 3 (1-015)",
+   "node": "N-F1-X2250-Z4798"
+  },
+  {
+   "name": "Consult 4 (1-016)",
+   "node": "N-F1-X3150-Z4798"
+  },
+  {
+   "name": "Exam 1 (1-017)",
+   "node": "N-F1-X767-Z4402"
+  },
+  {
+   "name": "Exam 2 (1-018)",
+   "node": "N-F1-X1900-Z4402"
+  },
+  {
+   "name": "Exam 3 (1-019)",
+   "node": "N-F1-X3033-Z4402"
+  },
+  {
+   "name": "Outpatient waiting (1-020)",
+   "node": "N-F1-X4600-Z3998"
+  },
+  {
+   "name": "Prayer and quiet room (1-025)",
+   "node": "N-F1-X2550-Z3502"
+  },
+  {
+   "name": "Male washroom (1-040)",
+   "node": "N-F1-X4125-Z3502"
+  },
+  {
+   "name": "Female washroom (1-041)",
+   "node": "N-F1-X4375-Z3502"
+  },
+  {
+   "name": "Accessible WC (1-042)",
+   "node": "N-F1-X4650-Z3502"
+  },
+  {
+   "name": "ECG (2-001)",
+   "node": "N-F2-X975-Z702"
+  },
+  {
+   "name": "Echo (2-002)",
+   "node": "N-F2-X1925-Z702"
+  },
+  {
+   "name": "Stress test (2-003)",
+   "node": "N-F2-X2875-Z702"
+  },
+  {
+   "name": "Holter (2-004)",
+   "node": "N-F2-X3825-Z702"
+  },
+  {
+   "name": "Cardiac consult 1 (2-005)",
+   "node": "N-F2-X1300-Z1098"
+  },
+  {
+   "name": "Cardiac consult 2 (2-006)",
+   "node": "N-F2-X2500-Z1098"
+  },
+  {
+   "name": "Cardiac exam (2-007)",
+   "node": "N-F2-X3700-Z1098"
+  },
+  {
+   "name": "EEG (2-008)",
+   "node": "N-F2-X4763-Z702"
+  },
+  {
+   "name": "EMG (2-009)",
+   "node": "N-F2-X5688-Z702"
+  },
+  {
+   "name": "Sleep study (2-010)",
+   "node": "N-F2-X6613-Z702"
+  },
+  {
+   "name": "Neuro diagnostics (2-011)",
+   "node": "N-F2-X7538-Z702"
+  },
+  {
+   "name": "Neuro consult 1 (2-012)",
+   "node": "N-F2-X5083-Z1098"
+  },
+  {
+   "name": "Neuro consult 2 (2-013)",
+   "node": "N-F2-X6250-Z1098"
+  },
+  {
+   "name": "Neuro exam (2-014)",
+   "node": "N-F2-X7417-Z1098"
+  },
+  {
+   "name": "Cardiac observation (6 beds) (2-015)",
+   "node": "N-F2-X1900-Z4798"
+  },
+  {
+   "name": "Neuro observation (6 beds) (2-018)",
+   "node": "N-F2-X5650-Z4798"
+  },
+  {
+   "name": "Specialist waiting (2-022)",
+   "node": "N-F2-X2550-Z3502"
+  },
+  {
+   "name": "Procedure room (2-023)",
+   "node": "N-F2-X5450-Z1998"
+  },
+  {
+   "name": "Specialist reception (2-024)",
+   "node": "N-F2-X5450-Z3502"
+  },
+  {
+   "name": "Cardiac rehab (2-025)",
+   "node": "N-F2-X1502-Z2325"
+  },
+  {
+   "name": "Neuro rehab (2-027)",
+   "node": "N-F2-X6498-Z2325"
+  },
+  {
+   "name": "Male washroom (2-037)",
+   "node": "N-F2-X4125-Z3502"
+  },
+  {
+   "name": "Female washroom (2-038)",
+   "node": "N-F2-X4375-Z3502"
+  },
+  {
+   "name": "Accessible WC (2-039)",
+   "node": "N-F2-X4650-Z3502"
+  },
+  {
+   "name": "Family waiting and counselling (3-022)",
+   "node": "N-F3-X4200-Z3998"
+  },
+  {
+   "name": "Male washroom (3-042)",
+   "node": "N-F3-X4125-Z3502"
+  },
+  {
+   "name": "Female washroom (3-043)",
+   "node": "N-F3-X4375-Z3502"
+  },
+  {
+   "name": "Accessible WC (3-044)",
+   "node": "N-F3-X4650-Z3502"
+  },
+  {
+   "name": "Relatives’ waiting (4-022)",
+   "node": "N-F4-X5450-Z3502"
+  },
+  {
+   "name": "Male washroom (4-035)",
+   "node": "N-F4-X4125-Z3502"
+  },
+  {
+   "name": "Female washroom (4-036)",
+   "node": "N-F4-X4375-Z3502"
+  },
+  {
+   "name": "Accessible WC (4-037)",
+   "node": "N-F4-X4650-Z3502"
+  }
+ ]
+}

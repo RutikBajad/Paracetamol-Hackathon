@@ -8,6 +8,9 @@ import AiClinicalCopilot from './pages/AiClinicalCopilot';
 import ClinicalTimeline from './pages/ClinicalTimeline';
 import ClinicalAlerts from './pages/ClinicalAlerts';
 import AuditEvaluation from './pages/AuditEvaluation';
+import { lazy, Suspense } from 'react';
+
+const SmartHospital = lazy(() => import('./pages/SmartHospital'));
 
 export default function App() {
   const pages = [
@@ -16,6 +19,7 @@ export default function App() {
     ['/doctors', 'Doctors'],
     ['/appointments', 'Appointments'],
     ['/departments', 'Departments'],
+    ['/smart-hospital', 'Smart Hospital'],
     ['/copilot', 'AI Clinical Copilot'],
     ['/timeline', 'Clinical Timeline'],
     ['/alerts', 'Clinical Alerts'],
@@ -37,8 +41,16 @@ export default function App() {
         <Route path="/alerts" element={<ClinicalAlerts />} />
         <Route path="/alerts/:id" element={<ClinicalAlerts />} />
         <Route path="/audit" element={<AuditEvaluation />} />
+        <Route
+          path="/smart-hospital"
+          element={
+            <Suspense fallback={<div className="smart-hospital-loading">Loading Smart Hospital…</div>}>
+              <SmartHospital />
+            </Suspense>
+          }
+        />
         {pages.map(([path, title]) => (
-          path === '/dashboard' || path === '/patients' || path === '/copilot' || path === '/timeline' || path === '/alerts' || path === '/audit' ? null : <Route key={path} path={path} element={<PlaceholderPage title={title} />} />
+          path === '/dashboard' || path === '/patients' || path === '/copilot' || path === '/timeline' || path === '/alerts' || path === '/audit' || path === '/smart-hospital' ? null : <Route key={path} path={path} element={<PlaceholderPage title={title} />} />
         ))}
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Route>
