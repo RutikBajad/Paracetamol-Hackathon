@@ -12,7 +12,7 @@
 
 .smart-hospital-header h1 {
   margin: 2px 0 2px;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-headline);
   font-size: 24px;
   line-height: 1.2;
 }
@@ -266,7 +266,7 @@
 
 .smart-hospital-selection h2 {
   margin: 0;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-title);
   font-size: 15px;
 }
 

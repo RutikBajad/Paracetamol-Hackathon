@@ -1,10 +1,10 @@
 import { NavLink } from 'react-router-dom';
 import {
   Accessibility,
-  Activity,
   Building2,
   CalendarDays,
   ClipboardCheck,
+  Info,
   LayoutDashboard,
   Stethoscope,
   Settings,
@@ -127,15 +127,13 @@ export default function Sidebar({ mobileOpen = false, onClose }) {
         <div className="rounded-md border border-outline-variant bg-surface-container p-gutter-md">
           <div className="flex items-center justify-between gap-gutter-sm">
             <span className="flex items-center gap-gutter-xs font-label text-label-sm text-primary">
-              <Activity size={13} aria-hidden="true" />
-              {isDashboard ? 'Illustrative dataset' : 'HL7 FHIR Sync'}
+              <Info size={13} aria-hidden="true" />
+              Demo environment
             </span>
-            {isDashboard
-              ? <span className="rounded-full border border-outline-variant px-1.5 py-0.5 font-label text-[9px] text-on-surface-variant">DEMO</span>
-              : <span className="h-2 w-2 rounded-full bg-success" aria-label="Connected" />}
+            <span className="rounded-full border border-outline-variant px-1.5 py-0.5 font-label text-[9px] text-on-surface-variant">DEMO</span>
           </div>
-          <p className="mt-gutter-xs font-body text-body-sm text-on-surface-variant tabular-nums">
-            {isDashboard ? 'Static sample data · no live sync' : 'All 6 wings connected · 14ms'}
+          <p className="mt-gutter-xs font-body text-body-sm text-on-surface-variant">
+            Static sample data · no live clinical connection
           </p>
         </div>
       </aside>
