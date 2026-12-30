@@ -1,231 +1,167 @@
 import { Canvas, useThree } from '@react-three/fiber';
 import { Line, OrbitControls, useGLTF } from '@react-three/drei';
 import { Suspense, useEffect, useMemo, useRef } from 'react';
-import { Box3, Vector3 } from 'three';
+import { MeshStandardMaterial } from 'three';
+
 const glbUrl = '/3d_navigation/clinixai-medical-center.glb';
+const highlight = new MeshStandardMaterial({ color: '#16d9cb', emissive: '#0b6e66' });
 
-function nearestFloor(position, floorHeights) {
-  let nearest = 0;
-  let distance = Infinity;
-  floorHeights.forEach((height, floor) => {
-    const nextDistance = Math.abs(position.y - height);
-    if (nextDistance < distance) {
-      distance = nextDistance;
-      nearest = floor;
-    }
+function getRoute(data, destination, stepFree) {
+  const start = data.nodes.find((n) => n.name === 'Main entrance');
+  if (!start || !destination) return [];
+  const byId = new Map(data.nodes.map((n) => [n.id, n]));
+  const next = new Map();
+  const add = (a, b, edge, reverse) => next.set(a, [...(next.get(a) ?? []), { to: b, edge, reverse }]);
+  data.edges.forEach((e) => {
+    if (!e.visitor || (stepFree && !e.stepFree)) return;
+    add(e.from, e.to, e, false);
+    add(e.to, e.from, e, true);
   });
-  return nearest;
-}
-
-function getRoute(navigationData, destinationNode) {
-  if (!destinationNode) return [];
-  const start = navigationData.nodes.find((node) => node.name === 'Main entrance');
-  if (!start) return [];
-
-  const adjacency = new Map();
-  navigationData.edges.forEach((edge) => {
-    if (!adjacency.has(edge.from)) adjacency.set(edge.from, []);
-    if (!adjacency.has(edge.to)) adjacency.set(edge.to, []);
-    adjacency.get(edge.from).push({ id: edge.to, edge });
-    adjacency.get(edge.to).push({ id: edge.from, edge });
-  });
-
-  const queue = [start.id];
-  const visited = new Set(queue);
+  const cost = new Map([[start.id, 0]]);
   const previous = new Map();
-  while (queue.length) {
-    const current = queue.shift();
-    if (current === destinationNode.id) break;
-    for (const neighbor of adjacency.get(current) ?? []) {
-      if (!visited.has(neighbor.id)) {
-        visited.add(neighbor.id);
-        previous.set(neighbor.id, { id: current, edge: neighbor.edge });
-        queue.push(neighbor.id);
+  const open = new Set([start.id]);
+  while (open.size) {
+    let current;
+    open.forEach((id) => { if (current === undefined || cost.get(id) < cost.get(current)) current = id; });
+    open.delete(current);
+    if (current === destination.id) break;
+    for (const step of next.get(current) ?? []) {
+      const penalty = step.edge.kind === 'lift' ? 14 : step.edge.kind === 'stairs' ? 25 : 0;
+      const total = cost.get(current) + step.edge.distance + penalty;
+      if (total < (cost.get(step.to) ?? Infinity)) {
+        cost.set(step.to, total);
+        previous.set(step.to, { id: current, step });
+        open.add(step.to);
       }
     }
   }
-
-  if (!visited.has(destinationNode.id)) return [];
-  const path = [];
-  let cursor = destinationNode.id;
-  while (cursor) {
-    path.unshift(cursor);
-    if (cursor === start.id) break;
-    cursor = previous.get(cursor)?.id;
+  if (destination.id !== start.id && !previous.has(destination.id)) return [];
+  const points = [];
+  for (let id = destination.id; id !== undefined; id = previous.get(id)?.id) {
+    const node = byId.get(id);
+    points.unshift({ x: node.x, y: node.y, z: node.z, floor: node.floor });
+    const prior = previous.get(id);
+    if (prior?.step.edge.waypoints) {
+      const { edge, reverse } = prior.step;
+      const low = byId.get(edge.from);
+      const rise = byId.get(edge.to).y - low.y;
+      const heights = [0, 0, 0.5, 0.5, 1, 1];
+      const via = edge.waypoints.map(([x, z], i) => ({ x, z, y: low.y + rise * heights[i], floor: low.floor }));
+      if (reverse) via.reverse();
+      points.unshift(...via);
+    }
   }
-  const nodeById = new Map(navigationData.nodes.map((node) => [node.id, node]));
-  const points = path.map((id) => {
-    const node = nodeById.get(id);
-    return [node.x, node.y + 0.12, node.z];
-  });
   return points;
 }
 
-function Model({ navigationData, activeFloor, selectedNode, onSelectObject, onReady }) {
-  const gltf = useGLTF(glbUrl);
-  const sceneRef = useRef(gltf.scene);
-  const floorBuckets = useMemo(() => new Map(), []);
-
-  useEffect(() => {
-    if (!navigationData?.floorHeights) return;
-    const box = new Box3();
-    gltf.scene.traverse((object) => {
-      if (!object.isMesh) return;
-      box.setFromObject(object);
-      const center = box.getCenter(new Vector3());
-      floorBuckets.set(object, nearestFloor(center, navigationData.floorHeights));
-    });
-  }, [gltf.scene, floorBuckets, navigationData]);
-
-  useEffect(() => {
-    gltf.scene.traverse((object) => {
-      if (!object.isMesh) return;
-      object.visible = activeFloor === null || floorBuckets.get(object) === activeFloor;
-    });
-  }, [activeFloor, floorBuckets, gltf.scene]);
-
-  useEffect(() => {
-    let selectedObject = null;
-    if (selectedNode?.name) {
-      const key = selectedNode.name.toLowerCase().replace(/[^a-z0-9]/gi, '');
-      gltf.scene.traverse((object) => {
-        if (!selectedObject && object.name && object.name.toLowerCase().replace(/[^a-z0-9]/gi, '').includes(key)) {
-          selectedObject = object;
-        }
-      });
-    }
-    gltf.scene.traverse((object) => {
-      if (!object.isMesh) return;
-      object.material?.emissive?.setHex?.(0x000000);
-      object.material?.emissiveIntensity && (object.material.emissiveIntensity = 0);
-    });
-    if (selectedObject) {
-      selectedObject.traverse((object) => {
-        if (!object.isMesh) return;
-        if (object.material?.clone) object.material = object.material.clone();
-        object.material?.emissive?.setHex?.(0x1bbbad);
-        if ('emissiveIntensity' in object.material) object.material.emissiveIntensity = 0.65;
-      });
-    }
-  }, [gltf.scene, selectedNode]);
-
-  useEffect(() => {
-    onReady?.();
-  }, [onReady]);
-
-  const routePoints = useMemo(
-    () => navigationData ? getRoute(navigationData, selectedNode) : [],
-    [navigationData, selectedNode],
+function Model({ navigationData, activeFloor, selectedNode, selectedRoom, stepFree, onSelectRoom }) {
+  const { scene } = useGLTF(glbUrl);
+  const originals = useRef(new Map());
+  const route = useMemo(
+    () => (navigationData && selectedNode ? getRoute(navigationData, selectedNode, stepFree) : []),
+    [navigationData, selectedNode, stepFree],
   );
+  const exploded = activeFloor === null && route.length > 1;
+  const lift = (floor) => (exploded ? floor * 9 : 0);
+
+  useEffect(() => {
+    const heights = navigationData?.floorHeights ?? [];
+    scene.traverse((object) => {
+      const match = /^FLOOR_(G|\d|ROOF)$/.exec(object.name);
+      if (match) {
+        const floor = match[1] === 'G' ? 0 : match[1] === 'ROOF' ? 5 : Number(match[1]);
+        object.userData.baseY ??= object.position.y;
+        object.position.y = object.userData.baseY + (exploded ? floor * 9 : 0);
+        object.visible = activeFloor === null || floor === activeFloor;
+      }
+      if (object.name.startsWith('CEILING_')) object.visible = false;
+      if (object.isMesh && object.userData.hi) object.visible = activeFloor === null;
+    });
+    return undefined;
+  }, [scene, navigationData, activeFloor, exploded]);
+
+  useEffect(() => {
+    const saved = originals.current;
+    if (selectedRoom) {
+      scene.traverse((object) => {
+        if (object.userData.roomId !== selectedRoom || object.userData.door) return;
+        object.traverse((mesh) => {
+          if (!mesh.isMesh || saved.has(mesh)) return;
+          saved.set(mesh, mesh.material);
+          mesh.material = highlight;
+        });
+      });
+    }
+    return () => {
+      saved.forEach((material, mesh) => { mesh.material = material; });
+      saved.clear();
+    };
+  }, [scene, selectedRoom]);
+
+  const points = route
+    .filter((p) => activeFloor === null || p.floor === activeFloor)
+    .map((p) => [p.x, p.y + lift(p.floor) + 0.25, p.z]);
+  const end = points[points.length - 1];
 
   return (
     <group
-      ref={sceneRef}
       onClick={(event) => {
         event.stopPropagation();
         let object = event.object;
-        while (object?.parent && !object.name) object = object.parent;
-        onSelectObject?.(object?.name ?? '');
+        while (object && !object.userData.roomId) object = object.parent;
+        if (object) onSelectRoom?.(object.userData);
       }}
-      onPointerOver={(event) => {
-        event.stopPropagation();
-        document.body.style.cursor = 'pointer';
-      }}
-      onPointerOut={() => { document.body.style.cursor = 'auto'; }}
     >
-      <primitive object={gltf.scene} />
-      {routePoints.length > 1 && (
-        <Line
-          points={routePoints}
-          color="#16d9cb"
-          lineWidth={2}
-          transparent
-          opacity={0.92}
-        />
+      <primitive object={scene} />
+      {points.length > 1 && (
+        <>
+          <Line points={points} color="#ffffff" lineWidth={9} depthTest={false} renderOrder={1} />
+          <Line points={points} color="#0a84ff" lineWidth={5} depthTest={false} renderOrder={2} />
+          {[[points[0], '#22c55e'], [end, '#ef4444']].map(([position, color]) => (
+            <mesh key={color} position={position} renderOrder={3}>
+              <sphereGeometry args={[0.8, 16, 12]} />
+              <meshBasicMaterial color={color} depthTest={false} />
+            </mesh>
+          ))}
+        </>
       )}
     </group>
   );
 }
 
-function CameraControls({ resetKey, onContextLost }) {
-  const controlsRef = useRef(null);
-  const { camera, gl, invalidate } = useThree();
-
+function CameraControls({ view }) {
+  const controls = useRef(null);
+  const { camera } = useThree();
   useEffect(() => {
-    const lost = (event) => {
-      event.preventDefault();
-      onContextLost?.();
-    };
-    gl.domElement.addEventListener('webglcontextlost', lost);
-    return () => gl.domElement.removeEventListener('webglcontextlost', lost);
-  }, [gl, onContextLost]);
-
-  useEffect(() => {
-    camera.position.set(52, 38, 58);
-    controlsRef.current?.target.set(0, 6, 0);
-    controlsRef.current?.update();
-    invalidate();
-  }, [camera, invalidate, resetKey]);
-
-  return (
-    <OrbitControls
-      ref={controlsRef}
-      makeDefault
-      target={[0, 6, 0]}
-      enableDamping
-      dampingFactor={0.08}
-      enablePan
-      enableZoom
-      minDistance={12}
-      maxDistance={150}
-      maxPolarAngle={Math.PI * 0.88}
-    />
-  );
+    const [position, target] = view === 'floor' ? [[0, 125, 76], [0, 4, 0]]
+      : view === 'route' ? [[95, 75, 115], [0, 22, 0]]
+      : [[75, 55, 90], [0, 8, 0]];
+    camera.position.set(...position);
+    controls.current?.target.set(...target);
+    controls.current?.update();
+  }, [camera, view]);
+  return <OrbitControls ref={controls} makeDefault enableDamping minDistance={12} maxDistance={220} maxPolarAngle={Math.PI * 0.49} />;
 }
 
-function Scene({ navigationData, activeFloor, selectedNode, onSelectObject, onError, resetKey }) {
-  return (
-    <>
-      <color attach="background" args={['#0b1522']} />
-      <ambientLight intensity={1.4} />
-      <hemisphereLight intensity={1.1} color="#d9f4ef" groundColor="#26364a" />
-      <directionalLight
-        position={[35, 55, 35]}
-        intensity={2.4}
-        castShadow
-        shadow-mapSize-width={1024}
-        shadow-mapSize-height={1024}
-      />
-      <directionalLight position={[-40, 24, -30]} intensity={0.8} color="#87b7c6" />
-      <mesh position={[0, -0.5, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[180, 180]} />
-        <meshStandardMaterial color="#101d2b" roughness={0.92} />
-      </mesh>
-      <Suspense fallback={null}>
-        <Model
-          navigationData={navigationData}
-          activeFloor={activeFloor}
-          selectedNode={selectedNode}
-          onSelectObject={onSelectObject}
-        />
-      </Suspense>
-      <CameraControls resetKey={resetKey} onContextLost={onError} />
-    </>
-  );
-}
-
-export default function SmartHospital3D(props) {
+export default function SmartHospital3D({ resetKey, onError, ...props }) {
+  const view = props.activeFloor !== null ? 'floor' : props.selectedNode ? 'route' : 'all';
   return (
     <Canvas
-      aria-label="Interactive 3D ClinixAI Medical Center. Drag to orbit, scroll to zoom, and right-drag to pan."
-      camera={{ position: [52, 38, 58], fov: 38, near: 0.1, far: 500 }}
+      aria-label="Interactive 3D ClinixAI Medical Center. Drag to orbit, scroll to zoom, right-drag to pan."
+      camera={{ position: [75, 55, 90], fov: 40, near: 0.5, far: 600 }}
       dpr={[1, 1.25]}
-      frameloop="always"
+      flat
       gl={{ antialias: true, powerPreference: 'low-power' }}
-      shadows
+      onCreated={({ gl }) => gl.domElement.addEventListener('webglcontextlost', () => onError?.())}
       fallback={<div className="smart-hospital-error">WebGL is unavailable.</div>}
     >
-      <Scene {...props} />
+      <color attach="background" args={['#0b1522']} />
+      <hemisphereLight intensity={2} color="#fff7ea" groundColor="#5d6570" />
+      <directionalLight position={[35, 55, 35]} intensity={0.9} />
+      <Suspense fallback={null}>
+        <Model {...props} />
+      </Suspense>
+      <CameraControls key={resetKey} view={view} />
     </Canvas>
   );
 }

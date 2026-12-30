@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { RotateCcw, Route, Search } from 'lucide-react';
 import '../styles/smart-hospital.css';
 
@@ -21,6 +21,12 @@ export default function SmartHospital() {
   const [selectedNode, setSelectedNode] = useState(null);
   const [query, setQuery] = useState('');
   const [loadError, setLoadError] = useState(false);
+  const [room, setRoom] = useState(null);
+  const [walking, setWalking] = useState(false);
+  const frame = useRef(null);
+  const [frameReady, setFrameReady] = useState(false);
+  const [stepFree, setStepFree] = useState(true);
+  const [resetCount, setResetCount] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -54,6 +60,7 @@ export default function SmartHospital() {
     const node = nodeById.get(destination.node);
     setSelectedDestination(destination);
     setSelectedNode(node ?? null);
+    setRoom(destination.name.match(/\(([^()]+-\d+)\)$/)?.[1] ?? null);
     if (node) setActiveFloor(node.floor);
   };
 
@@ -61,17 +68,27 @@ export default function SmartHospital() {
     setSelectedDestination(null);
     setSelectedNode(null);
     setActiveFloor(null);
+    setRoom(null);
+    setResetCount((n) => n + 1);
   };
 
-  const selectFromModel = (objectName) => {
-    if (!objectName) return;
-    const nameKey = normalize(objectName);
-    const match = (navigationData?.destinations ?? []).find((destination) => {
-      const destinationKey = normalize(destination.name);
-      return destinationKey && nameKey.includes(destinationKey);
-    });
-    if (match) selectDestination(match);
+  const [roomInfo, setRoomInfo] = useState(null);
+  const selectFromModel = (data) => {
+    setSelectedDestination(null);
+    setSelectedNode(null);
+    setRoom(data.roomId);
+    setRoomInfo(data);
   };
+
+  useEffect(() => {
+    if (!walking) setFrameReady(false);
+    else if (frameReady && selectedDestination) {
+      frame.current?.contentWindow.postMessage(
+        { type: 'clinix-nav', destination: selectedDestination.name, stepFree },
+        window.location.origin,
+      );
+    }
+  }, [walking, frameReady, selectedDestination, stepFree]);
 
   return (
     <div className="smart-hospital-page">
@@ -85,9 +102,18 @@ export default function SmartHospital() {
           <RotateCcw size={15} aria-hidden="true" />
           Reset view
         </button>
+        <button type="button" className="smart-hospital-reset" aria-pressed={walking} onClick={() => setWalking(!walking)}>
+          {walking ? 'Back to overview' : 'Walk inside'}
+        </button>
+        <button type="button" className="smart-hospital-reset" aria-pressed={stepFree} onClick={() => setStepFree(!stepFree)}>
+          {stepFree ? 'Step-free route' : 'Stairs allowed'}
+        </button>
       </header>
 
-      <div className="smart-hospital-layout">
+      {walking && (
+        <iframe ref={frame} onLoad={() => setFrameReady(true)} title="Walk inside the hospital" src="/clinixai-walk.html" style={{ width: '100%', height: '80vh', border: 0, borderRadius: 16 }} />
+      )}
+      <div className="smart-hospital-layout" style={walking ? { display: 'none' } : undefined}>
         <aside className="smart-hospital-sidebar" aria-label="Hospital navigation controls">
           <label className="smart-hospital-search">
             <Search size={15} aria-hidden="true" />
@@ -151,14 +177,16 @@ export default function SmartHospital() {
             </div>
           ) : (
             <Suspense fallback={<div className="smart-hospital-loading" role="status">Loading 19 MB 3D model…</div>}>
-              <SmartHospital3D
+              {!walking && <SmartHospital3D
+                stepFree={stepFree}
+                selectedRoom={room}
                 navigationData={navigationData}
                 activeFloor={activeFloor}
                 selectedNode={selectedNode}
-                resetKey={`${activeFloor ?? 'all'}-${selectedDestination?.name ?? 'none'}`}
-                onSelectObject={selectFromModel}
+                resetKey={resetCount}
+                onSelectRoom={selectFromModel}
                 onError={() => setLoadError(true)}
-              />
+              />}
             </Suspense>
           )}
         </main>
@@ -177,6 +205,17 @@ export default function SmartHospital() {
                 <div><dt>Node</dt><dd>{selectedNode.id}</dd></div>
                 <div><dt>Type</dt><dd>{selectedNode.type}</dd></div>
                 <div><dt>Route</dt><dd>Calculated from Main entrance</dd></div>
+              </dl>
+              <button type="button" onClick={() => setWalking(true)}>Start 3D navigation</button>
+              <button type="button" onClick={resetSelection}>Clear selection</button>
+            </div>
+          ) : room && roomInfo ? (
+            <div className="smart-hospital-selection">
+              <h2>{roomInfo.room}</h2>
+              <p>{roomInfo.roomId}</p>
+              <dl>
+                <div><dt>Department</dt><dd>{roomInfo.department?.replace('DEPT_', '')}</dd></div>
+                <div><dt>Access</dt><dd>{roomInfo.access}</dd></div>
               </dl>
               <button type="button" onClick={resetSelection}>Clear selection</button>
             </div>
