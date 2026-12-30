@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { RotateCcw, Route, Search } from 'lucide-react';
+import { Maximize2, Minimize2, RotateCcw, Route, Search } from 'lucide-react';
 import '../styles/smart-hospital.css';
 
 const SmartHospital3D = lazy(() => import('../components/visualization/SmartHospital3D'));
@@ -24,7 +24,10 @@ export default function SmartHospital() {
   const [room, setRoom] = useState(null);
   const [walking, setWalking] = useState(false);
   const frame = useRef(null);
+  const walkView = useRef(null);
   const [frameReady, setFrameReady] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [fullscreenError, setFullscreenError] = useState('');
   const [stepFree, setStepFree] = useState(true);
   const [resetCount, setResetCount] = useState(0);
 
@@ -90,6 +93,34 @@ export default function SmartHospital() {
     }
   }, [walking, frameReady, selectedDestination, stepFree]);
 
+  useEffect(() => {
+    const updateFullscreen = () => {
+      setIsFullscreen(document.fullscreenElement === walkView.current);
+    };
+    document.addEventListener('fullscreenchange', updateFullscreen);
+    return () => document.removeEventListener('fullscreenchange', updateFullscreen);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    const target = walkView.current;
+    if (!target || !document.fullscreenEnabled) {
+      setFullscreenError('Full-screen mode is not supported by this browser.');
+      return;
+    }
+
+    try {
+      setFullscreenError('');
+      if (document.fullscreenElement === target) {
+        await document.exitFullscreen();
+      } else {
+        await target.requestFullscreen();
+      }
+    } catch (error) {
+      console.error('Unable to change Smart Hospital full-screen mode.', error);
+      setFullscreenError('The browser could not open full-screen mode. Check its permissions and try again.');
+    }
+  };
+
   return (
     <div className="smart-hospital-page">
       <header className="smart-hospital-header">
@@ -111,7 +142,25 @@ export default function SmartHospital() {
       </header>
 
       {walking && (
-        <iframe ref={frame} onLoad={() => setFrameReady(true)} title="Walk inside the hospital" src="/clinixai-walk.html" style={{ width: '100%', height: '80vh', border: 0, borderRadius: 16 }} />
+        <section ref={walkView} className="smart-hospital-walk-view" aria-label="Hospital walk-through navigation">
+          <div className="smart-hospital-walk-toolbar">
+            <span>Hospital walk-through</span>
+            <div>
+              <button type="button" onClick={toggleFullscreen} aria-pressed={isFullscreen}>
+                {isFullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}
+                {isFullscreen ? 'Exit full screen' : 'Full screen'}
+              </button>
+              <button type="button" onClick={() => setWalking(false)}>Back to 3D overview</button>
+            </div>
+          </div>
+          {fullscreenError && <p className="smart-hospital-fullscreen-error" role="alert">{fullscreenError}</p>}
+          <iframe
+            ref={frame}
+            onLoad={() => setFrameReady(true)}
+            title="Walk inside the hospital"
+            src="/clinixai-walk.html"
+          />
+        </section>
       )}
       <div className="smart-hospital-layout" style={walking ? { display: 'none' } : undefined}>
         <aside className="smart-hospital-sidebar" aria-label="Hospital navigation controls">

@@ -181,6 +181,73 @@
   display: block;
 }
 
+.smart-hospital-walk-view {
+  display: flex;
+  height: min(80vh, 900px);
+  min-height: 420px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(159, 190, 216, 0.14);
+  border-radius: 16px;
+  background: #0b1522;
+}
+
+.smart-hospital-walk-view:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.smart-hospital-walk-toolbar {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 12px;
+  border-bottom: 1px solid rgba(159, 190, 216, 0.14);
+  background: #101d2b;
+  color: #dce7f4;
+  font-size: 12px;
+}
+
+.smart-hospital-walk-toolbar > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.smart-hospital-walk-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid rgba(22, 217, 203, 0.28);
+  border-radius: 7px;
+  background: rgba(22, 217, 203, 0.08);
+  color: #cffff9;
+  padding: 7px 9px;
+  font-size: 11px;
+}
+
+.smart-hospital-walk-view iframe {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  border: 0;
+}
+
+.smart-hospital-fullscreen-error {
+  margin: 0;
+  padding: 7px 12px;
+  background: rgba(255, 100, 124, 0.12);
+  color: #ffb1bd;
+  font-size: 11px;
+}
+
 .smart-hospital-selection {
   margin-top: 12px;
   border: 1px solid rgba(159, 190, 216, 0.13);
